@@ -1,0 +1,192 @@
+"""Generate GPT-5.1 step-by-step math trajectories.
+
+Only <out_dir>/raw.jsonl is written: one line per problem {id, question, gold, pred, correct, response}.
+CRV-format steps are rebuilt in memory with load_crv(out_dir).
+
+Usage (from gpt51_crv/):
+  python -m extract.gen_traj --n 20                     # first 20 AIME problems
+  python -m extract.gen_traj --dataset aime --start 700 --n 100 --reasoning_effort none
+  python -m extract.gen_traj --n 200 --reasoning_effort high --workers 8
+"""
+import argparse
+import itertools
+import json
+import os
+import re
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from math_verify import parse, verify
+from openai import OpenAI
+
+ROOT = Path(__file__).resolve().parents[2]  # RSICODER/ (holds CRV/ and .env)
+sys.path.insert(0, str(ROOT / "CRV" / "data" / "processing"))
+from process_cot_steps import parse_cot_steps  # noqa: E402
+
+# Hard competition sets; answers are graded with math-verify
+HF_DATASETS = {
+    "aime": ("di-zhang-fdu/AIME_1983_2024", "Question", "Answer"),    # 933 problems
+    "aime2025": ("MathArena/aime_2025", "problem", "answer"),          # 30
+    "hmmt2025": ("MathArena/hmmt_feb_2025", "problem", "answer"),      # 30
+}
+
+# System prompt used by CRV for Llama (kept verbatim in the Llama template below)
+CRV_SYSTEM = "Solve the following math problem step by step."
+# What we actually send to GPT, so its output matches the Llama "## Step N:" format CRV parses
+GPT_SYSTEM = (
+    "Solve the following math problem step by step.\n"
+    "Format requirements:\n"
+    "- Write each step as '## Step N: <short title>' on its own line, followed by the work for that step.\n"
+    "- Keep each step to a single small calculation or deduction.\n"
+    "- Finish with a final line exactly of the form: The final answer is: $\\boxed{<number>}$"
+)
+
+LLAMA_PREFIX = (
+    "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system}<|eot_id|>"
+    "<|start_header_id|>user<|end_header_id|>\n\n{question}<|eot_id|>"
+    "<|start_header_id|>assistant<|end_header_id|>\n\n"
+)
+
+
+def load_env():
+    env_path = ROOT / ".env"
+    if env_path.exists():
+        for line in env_path.read_text().splitlines():
+            if "=" in line and not line.startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip())
+    keys = [k for k in os.environ.get("OPENAI_API_KEYS", os.environ.get("OPENAI_API_KEY", "")).split(",") if k]
+    if not keys:
+        sys.exit("No API key: set OPENAI_API_KEYS in ../.env")
+    return os.environ.get("OPENAI_BASE_URL"), keys
+
+
+def grade(rec):
+    """Fill pred/correct with math-verify (uses signal timeouts, so call from the main thread)."""
+    p = parse(rec["response"])
+    rec["pred"] = p[-1] if p else None
+    rec["correct"] = verify(parse(f"${rec['gold']}$"), p)
+    return rec
+
+
+def load_problems(name):
+    """Return [{expression_id, original_expression, correct_value}] in CRV field names."""
+    from datasets import load_dataset
+    repo, q_col, a_col = HF_DATASETS[name]
+    ds = load_dataset(repo, split="train")
+    return [{"expression_id": i, "original_expression": d[q_col], "correct_value": str(d[a_col])}
+            for i, d in enumerate(ds)]
+
+
+def to_crv_entry(rec):
+    steps = parse_cot_steps(rec["response"])
+    prefix = LLAMA_PREFIX.format(system=CRV_SYSTEM, question=rec["question"])
+    out, prev = [], ""
+    for i, st in enumerate(steps):
+        after = st["content"] if not prev else prev + "\n\n" + st["content"]
+        out.append({
+            "step_number": i,
+            "step_content": st["content"],
+            "assistant_content_before": prev,
+            "assistant_content_after": after,
+            "step_label": None,  # fill with judge_steps.py
+            "formatted_assistant_content_before": prefix + prev,
+            "formatted_assistant_content_after": prefix + after,
+        })
+        prev = after
+    return {
+        "expression_id": rec["id"],
+        "original_expression": rec["question"],
+        "correct_value": rec["gold"],
+        "predicted_value": rec["pred"],
+        "total_steps": len(out),
+        "step_expressions": out,
+    }
+
+
+ANSWER = re.compile(r"\\boxed|final answer", re.I)
+
+
+def answer_step(entry):
+    """Index (= step_number) of the first step that states the final answer; len(steps) if none does."""
+    steps = entry["step_expressions"]
+    return next((i for i, s in enumerate(steps) if ANSWER.search(s["step_content"])), len(steps))
+
+
+def load_crv(out_dir):
+    """CRV-style entries (schema of CRV's gsm8k.annotated.json) built from <out_dir>/raw.jsonl."""
+    recs = sorted((json.loads(l) for l in open(Path(out_dir) / "raw.jsonl")), key=lambda r: r["id"])
+    return [to_crv_entry(r) for r in recs]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default="aime", choices=list(HF_DATASETS))
+    ap.add_argument("--model", default="gpt-5.1")
+    ap.add_argument("--reasoning_effort", default="medium", choices=["none", "low", "medium", "high"])
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--out_dir", default=None, help="default: out/<dataset>_<model>_<effort>")
+    args = ap.parse_args()
+
+    out_dir = Path(args.out_dir or Path(__file__).resolve().parents[1] / "out"
+                   / f"{args.dataset}_{args.model}_{args.reasoning_effort}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = out_dir / "raw.jsonl"
+
+    base_url, keys = load_env()
+    clients = itertools.cycle([OpenAI(api_key=k, base_url=base_url, timeout=600) for k in keys])
+    lock = threading.Lock()
+
+    data = load_problems(args.dataset)[args.start:args.start + args.n]
+    done = set()
+    if raw_path.exists():
+        done = {json.loads(l)["id"] for l in open(raw_path)}
+    todo = [d for d in data if d["expression_id"] not in done]
+    print(f"{len(todo)} to generate ({len(done)} already in {raw_path})")
+
+    def run(item):
+        with lock:
+            client = next(clients)
+        for attempt in range(5):
+            try:
+                kw = {} if args.reasoning_effort == "none" else {"reasoning_effort": args.reasoning_effort}
+                r = client.chat.completions.create(
+                    model=args.model,
+                    messages=[{"role": "system", "content": GPT_SYSTEM},
+                              {"role": "user", "content": item["original_expression"]}],
+                    **kw,
+                )
+                text = r.choices[0].message.content or ""
+                return {
+                    "id": item["expression_id"],
+                    "question": item["original_expression"],
+                    "gold": item["correct_value"],
+                    "response": text,
+                }
+            except Exception as e:
+                print(f"[id {item['expression_id']}] attempt {attempt}: {e}")
+                time.sleep(2 ** attempt)
+        return None
+
+    with ThreadPoolExecutor(args.workers) as ex, open(raw_path, "a") as f:
+        for fut in as_completed([ex.submit(run, d) for d in todo]):
+            rec = fut.result()
+            if rec:
+                rec = grade(rec)
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.flush()
+                print(f"id {rec['id']}: pred={rec['pred']} gold={rec['gold']} correct={rec['correct']}")
+
+    crv = load_crv(out_dir)
+    acc = sum(json.loads(l)["correct"] for l in open(raw_path)) / max(len(crv), 1)
+    print(f"{len(crv)} trajectories, acc={acc:.3f}, avg steps={sum(c['total_steps'] for c in crv)/max(len(crv),1):.1f}")
+    print(f"saved {raw_path}")
+
+
+if __name__ == "__main__":
+    main()
