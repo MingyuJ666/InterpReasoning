@@ -27,10 +27,24 @@ sys.path.insert(0, str(ROOT / "CRV" / "data" / "processing"))
 from process_cot_steps import parse_cot_steps  # noqa: E402
 
 # Hard competition sets; answers are graded with math-verify
+# name: (repo, question col, answer col[, split])
 HF_DATASETS = {
     "aime": ("di-zhang-fdu/AIME_1983_2024", "Question", "Answer"),    # 933 problems
     "aime2025": ("MathArena/aime_2025", "problem", "answer"),          # 30
     "hmmt2025": ("MathArena/hmmt_feb_2025", "problem", "answer"),      # 30
+    "aime2026": ("MathArena/aime_2026", "problem", "answer"),          # 30
+    "hmmt_feb2026": ("MathArena/hmmt_feb_2026", "problem", "answer"),  # 33
+    "hmmt_nov2025": ("MathArena/hmmt_nov_2025", "problem", "answer"),  # 30
+    "smt2025": ("MathArena/smt_2025", "problem", "answer"),            # 53
+    "cmimc2025": ("MathArena/cmimc_2025", "problem", "answer"),        # 40
+    "brumo2025": ("MathArena/brumo_2025", "problem", "answer"),        # 30
+    "beyondaime": ("ByteDance-Seed/BeyondAIME", "problem", "answer", "test"),  # 100
+}
+# Competitions from 2025 on, pooled into one held-out set (ids run over the concatenation, in this order).
+# Only integer-answer problems are kept, so grading is unambiguous (ids keep their place in the concatenation).
+COMPOSITES = {
+    "fresh": ["aime2025", "hmmt2025", "aime2026", "hmmt_feb2026", "hmmt_nov2025", "smt2025", "cmimc2025",
+              "brumo2025", "beyondaime"],
 }
 
 # System prompt used by CRV for Llama (kept verbatim in the Llama template below)
@@ -75,10 +89,15 @@ def grade(rec):
 def load_problems(name):
     """Return [{expression_id, original_expression, correct_value}] in CRV field names."""
     from datasets import load_dataset
-    repo, q_col, a_col = HF_DATASETS[name]
-    ds = load_dataset(repo, split="train")
-    return [{"expression_id": i, "original_expression": d[q_col], "correct_value": str(d[a_col])}
-            for i, d in enumerate(ds)]
+    out = []
+    for src in COMPOSITES.get(name, [name]):
+        repo, q_col, a_col, split = (*HF_DATASETS[src], "train")[:4]
+        for d in load_dataset(repo, split=split):
+            out.append({"expression_id": len(out), "original_expression": d[q_col],
+                        "correct_value": str(d[a_col]), "source": src})
+    if name in COMPOSITES:
+        out = [p for p in out if re.fullmatch(r"-?\d+", p["correct_value"].strip())]
+    return out
 
 
 def to_crv_entry(rec):
@@ -124,7 +143,7 @@ def load_crv(out_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="aime", choices=list(HF_DATASETS))
+    ap.add_argument("--dataset", default="aime", choices=list(HF_DATASETS) + list(COMPOSITES))
     ap.add_argument("--model", default="gpt-5.1")
     ap.add_argument("--reasoning_effort", default="medium", choices=["none", "low", "medium", "high"])
     ap.add_argument("--start", type=int, default=0)
@@ -166,6 +185,7 @@ def main():
                     "id": item["expression_id"],
                     "question": item["original_expression"],
                     "gold": item["correct_value"],
+                    "source": item["source"],
                     "response": text,
                 }
             except Exception as e:
