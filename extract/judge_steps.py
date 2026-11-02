@@ -1,5 +1,5 @@
 """Label each step of load_crv(out_dir) as CORRECT/INCORRECT with an LLM judge,
-using CRV's own GSM8K judge prompt (CRV/data/annotation/gsm8k_judge_prompt.py).
+using CRV's own GSM8K judge prompt (extract/gsm8k_judge_prompt.py).
 
 Writes step_label (True/False) + judge_output into <out_dir>/crv_steps.labeled.json.
 
@@ -21,7 +21,7 @@ from openai import OpenAI
 
 from extract.gen_traj import ROOT, load_crv, load_env
 
-PROMPT_FILE = ROOT / "CRV" / "data" / "annotation" / "gsm8k_judge_prompt.py"
+PROMPT_FILE = Path(__file__).parent / "gsm8k_judge_prompt.py"  # copied from facebookresearch/CRV
 
 
 def load_judge_prompt():

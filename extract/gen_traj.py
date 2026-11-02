@@ -7,11 +7,13 @@ Usage (from gpt51_crv/):
   python -m extract.gen_traj --n 20                     # first 20 AIME problems
   python -m extract.gen_traj --dataset aime --start 700 --n 100 --reasoning_effort none
   python -m extract.gen_traj --n 200 --reasoning_effort high --workers 8
+  python -m extract.gen_traj --dataset omnimath --n 1000 --reasoning_effort none   # random 1000 of Omni-MATH (gradable subset)
 """
 import argparse
 import itertools
 import json
 import os
+import random
 import re
 import sys
 import threading
@@ -22,9 +24,8 @@ from pathlib import Path
 from math_verify import parse, verify
 from openai import OpenAI
 
-ROOT = Path(__file__).resolve().parents[2]  # RSICODER/ (holds CRV/ and .env)
-sys.path.insert(0, str(ROOT / "CRV" / "data" / "processing"))
-from process_cot_steps import parse_cot_steps  # noqa: E402
+ROOT = Path(__file__).resolve().parents[2]  # RSICODER/ (holds .env)
+from extract.process_cot_steps import parse_cot_steps  # copied from facebookresearch/CRV
 
 # Hard competition sets; answers are graded with math-verify
 # name: (repo, question col, answer col[, split])
@@ -39,7 +40,20 @@ HF_DATASETS = {
     "cmimc2025": ("MathArena/cmimc_2025", "problem", "answer"),        # 40
     "brumo2025": ("MathArena/brumo_2025", "problem", "answer"),        # 30
     "beyondaime": ("ByteDance-Seed/BeyondAIME", "problem", "answer", "test"),  # 100
+    "omnimath": ("KbsdJames/Omni-MATH", "problem", "answer", "test"),  # 4428, olympiad-level, mostly non-integer answers
 }
+# Sets stored grouped by source: shuffled once (seed 0) so --start/--n slices are random samples.
+# Their rows also keep `difficulty` and `domain`, and only problems with a gradable gold answer are kept (gradable_gold).
+SHUFFLED = {"omnimath"}
+
+
+def gradable_gold(a):
+    """Gold is one math object math-verify can grade: no prose / \\text, no multi-line or long answers
+    (where a partial answer could be parsed as a match), and \\boxed{gold} verifies against itself."""
+    a = a.strip()
+    if not a or "\n" in a or "$" in a or len(a) > 60 or re.search(r"[a-zA-Z]{3,}", re.sub(r"\\[a-zA-Z]+", " ", a)):
+        return False
+    return verify(parse(f"${a}$"), parse(f"\\boxed{{{a}}}"))
 # Competitions from 2025 on, pooled into one held-out set (ids run over the concatenation, in this order).
 # Only integer-answer problems are kept, so grading is unambiguous (ids keep their place in the concatenation).
 COMPOSITES = {
@@ -92,9 +106,14 @@ def load_problems(name):
     out = []
     for src in COMPOSITES.get(name, [name]):
         repo, q_col, a_col, split = (*HF_DATASETS[src], "train")[:4]
-        for d in load_dataset(repo, split=split):
+        rows = list(load_dataset(repo, split=split))
+        if src in SHUFFLED:
+            random.Random(0).shuffle(rows)
+            rows = [d for d in rows if gradable_gold(str(d[a_col]))]
+        for d in rows:
             out.append({"expression_id": len(out), "original_expression": d[q_col],
-                        "correct_value": str(d[a_col]), "source": src})
+                        "correct_value": str(d[a_col]), "source": src,
+                        **{k: d[k] for k in ("difficulty", "domain") if src in SHUFFLED}})
     if name in COMPOSITES:
         out = [p for p in out if re.fullmatch(r"-?\d+", p["correct_value"].strip())]
     return out
@@ -124,15 +143,6 @@ def to_crv_entry(rec):
         "total_steps": len(out),
         "step_expressions": out,
     }
-
-
-ANSWER = re.compile(r"\\boxed|final answer", re.I)
-
-
-def answer_step(entry):
-    """Index (= step_number) of the first step that states the final answer; len(steps) if none does."""
-    steps = entry["step_expressions"]
-    return next((i for i, s in enumerate(steps) if ANSWER.search(s["step_content"])), len(steps))
 
 
 def load_crv(out_dir):
@@ -186,6 +196,7 @@ def main():
                     "question": item["original_expression"],
                     "gold": item["correct_value"],
                     "source": item["source"],
+                    **{k: item[k] for k in ("difficulty", "domain") if k in item},
                     "response": text,
                 }
             except Exception as e:

@@ -3,7 +3,7 @@
 Trajectory-level outcome probes (same CV / classifier as train_probe.py), per layer:
   question only   : Llama prefills just the chat prompt with the question (no GPT reasoning);
                     hidden state at the prompt's last token, and mean over the question's tokens
-  full            : hidden_last at the last step before the answer is written (as in train_probe.py)
+  full            : hidden_last at the trajectory's last token, answer included (as in train_probe.py)
   question + full : both concatenated (does the trajectory add anything beyond the question?)
 
 Usage (from gpt51_crv/):
@@ -72,7 +72,7 @@ def main():
         print(f"-- L{l}")
         row(f"question only (last tok) L{l}", y, cv_scores(q_last[:, li], y, g), True)
         row(f"question only (mean) L{l}", y, cv_scores(q_mean[:, li], y, g), True)
-        row(f"full, pre-answer L{l}", y, cv_scores(full, y, g), True)
+        row(f"full L{l}", y, cv_scores(full, y, g), True)
         row(f"question(mean) + full L{l}", y, cv_scores(np.concatenate([q_mean[:, li], full], 1), y, g), True)
 
 
