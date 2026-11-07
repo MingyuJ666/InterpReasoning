@@ -9,9 +9,14 @@ Evaluated per trajectory only, at the trajectory's last token with the final ans
 Probes use only hidden_last (residual stream at a step's last token); nll/ent are raw-score baselines.
 CV is grouped by problem. With two dirs, also reports transfer (train on one, test on the other).
 
+--prm_subset: CV is still fit on all trajectories, but every metric is computed only on the trajectories
+Qwen2.5-Math-PRM scored (ids in <dir>/prm_scores.jsonl from baseline/prm.py; long ones are skipped there),
+and the PRM's own scores are added as rows, so probe and PRM are compared on the same rows.
+
 Usage:
   python train_probe.py out/aime_gpt-5.1_none
   python train_probe.py out/aime_gpt-5.1_none out/aime2025_gpt-5.1_none
+  python train_probe.py out/aime_gpt-5.1_none --prm_subset
 """
 import argparse
 import json
@@ -96,11 +101,15 @@ def traj_sets(T, layers):
         yield f"hidden_last@final L{l}", T["hidden_last@final"][:, li], True
 
 
-def report(title, sets, y, groups):
-    print(f"\n== {title}: {len(y)} rows, {y.sum()} wrong ({y.mean():.1%}), {len(set(groups))} problems ==")
+def report(title, sets, y, groups, mask=None, extra=()):
+    """mask: evaluate only these rows (fit still uses all). extra: (name, scores-on-masked-rows) raw-score rows."""
+    m = np.ones(len(y), bool) if mask is None else mask
+    print(f"\n== {title}: {m.sum()}/{len(y)} rows, {y[m].sum()} wrong ({y[m].mean():.1%}), {len(set(groups[m]))} problems ==")
     print(f"{'features':32s} ACC    AUROC  AUPR   FPR@95")
+    for name, s in extra:
+        row(name, y[m], s, False)
     for name, X, learned in sets:
-        row(name, y, cv_scores(X, y, groups) if learned else X[:, 0], learned)
+        row(name, y[m], (cv_scores(X, y, groups) if learned else X[:, 0])[m], learned)
 
 
 def transfer(title, sets_a, sets_b, ya, yb):
@@ -115,11 +124,20 @@ def transfer(title, sets_a, sets_b, ya, yb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", nargs="+", help="first dir = train/CV set; optional second = transfer test set")
+    ap.add_argument("--prm_subset", action="store_true", help="evaluate only on PRM-scored trajectories, with PRM rows")
     args = ap.parse_args()
 
     S, layers = load_steps(args.dirs[0])
     T = to_traj(S)
-    report(f"trajectory-level CV on {Path(args.dirs[0]).name}", traj_sets(T, layers), T["y"], T["group"])
+    name = Path(args.dirs[0]).name
+    report(f"trajectory-level CV on {name}", traj_sets(T, layers), T["y"], T["group"])
+    if args.prm_subset:
+        prm = {f"{name}:{r['id']}": r for r in map(json.loads, open(Path(args.dirs[0]) / "prm_scores.jsonl"))}
+        mask = np.array([g in prm for g in T["group"]])
+        kept = T["group"][mask]
+        assert all(prm[g]["wrong"] == yv for g, yv in zip(kept, T["y"][mask])), "PRM labels disagree with raw.jsonl"
+        extra = [(f"PRM {k} (raw score)", np.array([prm[g][f"prm_{k}"] for g in kept])) for k in ["min", "last"]]
+        report(f"trajectory-level CV on {name}, PRM-scored subset", traj_sets(T, layers), T["y"], T["group"], mask, extra)
 
     if len(args.dirs) > 1:
         T2 = to_traj(load_steps(args.dirs[1])[0])

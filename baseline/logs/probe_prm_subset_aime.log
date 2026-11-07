@@ -1,0 +1,38 @@
+
+== trajectory-level CV on aime_gpt-5.1_none: 933/933 rows, 447 wrong (47.9%), 933 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+answer-invalid rule                -    0.628  0.612  1.000
+n_steps (raw score)                -    0.544  0.533  0.981
+nll_mean@final (raw score)         -    0.670  0.648  0.833
+ent_mean@final (raw score)         -    0.689  0.675  0.825
+nll_mean@avg (raw score)           -    0.754  0.730  0.774
+ent_mean@avg (raw score)           -    0.769  0.745  0.751
+hidden_last@final L0             0.542  0.483  0.498  0.996
+hidden_last@final L4             0.760  0.833  0.856  0.730
+hidden_last@final L8             0.757  0.835  0.852  0.706
+hidden_last@final L12            0.760  0.841  0.857  0.679
+hidden_last@final L16            0.780  0.861  0.873  0.660
+hidden_last@final L20            0.756  0.844  0.856  0.615
+hidden_last@final L24            0.759  0.837  0.849  0.667
+hidden_last@final L28            0.756  0.837  0.850  0.673
+hidden_last@final L32            0.760  0.840  0.852  0.710
+
+== trajectory-level CV on aime_gpt-5.1_none, PRM-scored subset: 831/933 rows, 376 wrong (45.2%), 831 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+PRM min (raw score)                -    0.813  0.730  0.563
+PRM last (raw score)               -    0.823  0.802  0.655
+answer-invalid rule                -    0.637  0.602  1.000
+n_steps (raw score)                -    0.508  0.479  0.980
+nll_mean@final (raw score)         -    0.667  0.628  0.840
+ent_mean@final (raw score)         -    0.685  0.660  0.859
+nll_mean@avg (raw score)           -    0.770  0.727  0.725
+ent_mean@avg (raw score)           -    0.782  0.742  0.692
+hidden_last@final L0             0.564  0.473  0.465  0.996
+hidden_last@final L4             0.769  0.833  0.847  0.730
+hidden_last@final L8             0.764  0.836  0.842  0.725
+hidden_last@final L12            0.763  0.843  0.848  0.679
+hidden_last@final L16            0.783  0.860  0.863  0.659
+hidden_last@final L20            0.757  0.844  0.846  0.613
+hidden_last@final L24            0.763  0.836  0.838  0.699
+hidden_last@final L28            0.762  0.840  0.843  0.684
+hidden_last@final L32            0.758  0.840  0.844  0.719
