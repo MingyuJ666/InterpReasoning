@@ -95,17 +95,26 @@ GPT_MEDICAL_SYSTEM = (
 )
 
 
-def parse_medical_answer(response):
-    """Accept an explicit final A-J choice, never a letter mentioned in the reasoning."""
+# Answer parsers per task. Only the response's last line is read (never a choice mentioned mid-reasoning).
+# GPT varies the wrapper around the box ("Die final answer is:", "**...**", "\(...\)") and sometimes writes
+# \boxed{\text{C}}, so we take the last \boxed{...} on that line and validate its content per task.
+BOXED = re.compile(r"\\boxed\{\s*(?:\\(?:text|mathrm|textbf)\{)?\s*\(?([^{}()]*?)\)?\s*\}?\s*\}")
+
+
+def _last_line(response):
     lines = response.strip().splitlines()
-    if not lines:
-        return None
-    last = lines[-1].strip()
-    boxed = re.fullmatch(r"(?:The final answer is:\s*)?\$?\\boxed\{([A-J])\}\$?\.?", last, re.I)
-    plain = re.fullmatch(r"(?:The final answer is:|Final answer:)\s*\(?([A-J])\)?[.]?", last, re.I)
-    bare = re.fullmatch(r"([A-J])", last, re.I)
-    match = boxed or plain or bare
-    return match.group(1).upper() if match else None
+    return lines[-1].strip() if lines else ""
+
+
+def parse_medical_answer(response):
+    """MedXpertQA: one choice letter A-J."""
+    last = _last_line(response)
+    boxed = BOXED.findall(last)
+    cand = boxed[-1] if boxed else None
+    if cand is None:  # unboxed: "Final answer: C" / "C"
+        m = re.fullmatch(r"\W*(?:(?:the\s+)?final answer(?: is)?\s*:?\s*)?\(?([A-J])\)?\W*", last, re.I)
+        cand = m and m.group(1)
+    return cand.upper() if cand and re.fullmatch(r"[A-Ja-j]", cand) else None
 
 
 LEGAL_SYSTEM = "Solve the following legal multiple-choice question step by step."
@@ -119,17 +128,15 @@ GPT_LEGAL_SYSTEM = (
 
 
 def parse_legal_answer(response, n_choices):
-    lines = response.strip().splitlines()
-    if not lines:
-        return None
-    last = lines[-1].strip()
-    match = re.fullmatch(r"(?:The final answer is:\s*)?\$?\\boxed\{(\d+)\}\$?\.?", last, re.I)
-    if not match:
-        match = re.fullmatch(r"(?:The final answer is:|Final answer:)\s*(\d+)\.?", last, re.I)
-    if not match:
-        match = re.fullmatch(r"(\d+)", last)
-    if match and 0 <= int(match.group(1)) < n_choices:
-        return str(int(match.group(1)))
+    """LEXam MCQ: one option index 0..n_choices-1."""
+    last = _last_line(response)
+    boxed = BOXED.findall(last)
+    cand = boxed[-1] if boxed else None
+    if cand is None:  # unboxed: "Final answer: 2" / "2"
+        m = re.fullmatch(r"\W*(?:(?:the\s+)?final answer(?: is)?\s*:?\s*)?(\d+)\W*", last, re.I)
+        cand = m and m.group(1)
+    if cand and re.fullmatch(r"\d+", cand) and int(cand) < n_choices:
+        return str(int(cand))
     return None
 
 
