@@ -8,8 +8,10 @@ Usage (from gpt51_crv/):
   python -m extract.gen_traj --dataset aime --start 700 --n 100 --reasoning_effort none
   python -m extract.gen_traj --n 200 --reasoning_effort high --workers 8
   python -m extract.gen_traj --dataset omnimath --n 1000 --reasoning_effort none   # random 1000 of Omni-MATH (gradable subset)
+  python -m extract.gen_traj --dataset theoremqa --n 1000 --reasoning_effort none  # all text-only numeric TheoremQA (OOD)
 """
 import argparse
+import ast
 import itertools
 import json
 import os
@@ -30,6 +32,7 @@ from extract.process_cot_steps import parse_cot_steps  # copied from facebookres
 # Hard competition sets; answers are graded with math-verify
 # name: (repo, question col, answer col[, split])
 HF_DATASETS = {
+    "lexam": ("LEXam-Benchmark/LEXam", "question", "gold", "test"),
     "aime": ("di-zhang-fdu/AIME_1983_2024", "Question", "Answer"),    # 933 problems
     "aime2025": ("MathArena/aime_2025", "problem", "answer"),          # 30
     "hmmt2025": ("MathArena/hmmt_feb_2025", "problem", "answer"),      # 30
@@ -41,10 +44,20 @@ HF_DATASETS = {
     "brumo2025": ("MathArena/brumo_2025", "problem", "answer"),        # 30
     "beyondaime": ("ByteDance-Seed/BeyondAIME", "problem", "answer", "test"),  # 100
     "omnimath": ("KbsdJames/Omni-MATH", "problem", "answer", "test"),  # 4428, olympiad-level, mostly non-integer answers
+    "medxpertqa": ("TsinghuaC3I/MedXpertQA", "question", "label", "test"),
+    "theoremqa": ("TIGER-Lab/TheoremQA", "Question", "Answer", "test"),  # 800, STEM theorem application (OOD)
 }
-# Sets stored grouped by source: shuffled once (seed 0) so --start/--n slices are random samples.
-# Their rows also keep `difficulty` and `domain`, and only problems with a gradable gold answer are kept (gradable_gold).
-SHUFFLED = {"omnimath"}
+# Sets stored grouped by source: shuffled once (seed 0) so --start/--n slices are random samples,
+# filtered to problems we can grade reliably, and keeping these extra columns in raw.jsonl.
+SHUFFLED = {"omnimath", "theoremqa"}
+KEEP_ROW = {
+    "omnimath": lambda d: gradable_gold(str(d["answer"])),
+    # text-only, numeric answers (drops bool = coin-flip labels, lists/options = unreliable grading, images)
+    "theoremqa": lambda d: d["Picture"] is None and d["Answer_type"] in ("integer", "float"),
+}
+META = {"medxpertqa": ("medical_task", "body_system", "question_type"), "omnimath": ("difficulty", "domain"), "theoremqa": ("Answer_type",)}
+# Relative tolerance for numeric answers (gold floats are rounded, GPT's may be more or less precise)
+REL_TOL = {"theoremqa": 0.01}
 
 
 def gradable_gold(a):
@@ -72,6 +85,73 @@ GPT_SYSTEM = (
     "- Finish with a final line exactly of the form: The final answer is: $\\boxed{<number>}$"
 )
 
+
+MEDICAL_SYSTEM = "Solve the following medical multiple-choice question step by step."
+GPT_MEDICAL_SYSTEM = (
+    MEDICAL_SYSTEM + "\n"
+    "Write each step as '## Step N: <short title>' on its own line, followed by the explanation.\n"
+    "Keep each step to a single small deduction. Select exactly one option A through J.\n"
+    "Finish with a final line exactly of the form: The final answer is: $\\boxed{<letter>}$"
+)
+
+
+def parse_medical_answer(response):
+    """Accept an explicit final A-J choice, never a letter mentioned in the reasoning."""
+    lines = response.strip().splitlines()
+    if not lines:
+        return None
+    last = lines[-1].strip()
+    boxed = re.fullmatch(r"(?:The final answer is:\s*)?\$?\\boxed\{([A-J])\}\$?\.?", last, re.I)
+    plain = re.fullmatch(r"(?:The final answer is:|Final answer:)\s*\(?([A-J])\)?[.]?", last, re.I)
+    bare = re.fullmatch(r"([A-J])", last, re.I)
+    match = boxed or plain or bare
+    return match.group(1).upper() if match else None
+
+
+LEGAL_SYSTEM = "Solve the following legal multiple-choice question step by step."
+GPT_LEGAL_SYSTEM = (
+    LEGAL_SYSTEM + "\n"
+    "Use the question's language. Apply its stated jurisdiction and legal context.\n"
+    "Write each step as '## Step N: <short title>' followed by a small deduction.\n"
+    "Select exactly one numbered answer choice. Option numbers are zero-based.\n"
+    "Finish with: The final answer is: $\\boxed{<option number>}$"
+)
+
+
+def parse_legal_answer(response, n_choices):
+    lines = response.strip().splitlines()
+    if not lines:
+        return None
+    last = lines[-1].strip()
+    match = re.fullmatch(r"(?:The final answer is:\s*)?\$?\\boxed\{(\d+)\}\$?\.?", last, re.I)
+    if not match:
+        match = re.fullmatch(r"(?:The final answer is:|Final answer:)\s*(\d+)\.?", last, re.I)
+    if not match:
+        match = re.fullmatch(r"(\d+)", last)
+    if match and 0 <= int(match.group(1)) < n_choices:
+        return str(int(match.group(1)))
+    return None
+
+
+def load_lexam():
+    from datasets import load_dataset
+    out = []
+    for n in (4, 8, 16, 32):
+        subset = f"mcq_{n}_choices"
+        for row in load_dataset("LEXam-Benchmark/LEXam", subset, split="test"):
+            choices = ast.literal_eval(row["choices"])
+            if not isinstance(choices, list) or len(choices) != n or not 0 <= row["gold"] < n:
+                raise ValueError(f"Invalid LEXam row: {subset}/{row['id']}")
+            question = row["question"] + "\n\nAnswer choices (zero-based option numbers):\n" + "\n".join(
+                f"({i}) {choice}" for i, choice in enumerate(choices))
+            out.append({"expression_id": len(out), "original_expression": question,
+                        "correct_value": str(row["gold"]), "source": "lexam",
+                        "dataset_id": row["id"], "subset": subset, "n_choices": n,
+                        **{k: row[k] for k in ("course", "language", "area", "jurisdiction", "year",
+                                               "n_statements", "none_as_an_option", "negative_question")}})
+    return out
+
+
 LLAMA_PREFIX = (
     "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system}<|eot_id|>"
     "<|start_header_id|>user<|end_header_id|>\n\n{question}<|eot_id|>"
@@ -94,26 +174,56 @@ def load_env():
 
 def grade(rec):
     """Fill pred/correct with math-verify (uses signal timeouts, so call from the main thread)."""
+    if rec.get("source") == "lexam":
+        rec["pred"] = parse_legal_answer(rec["response"], rec["n_choices"])
+        rec["correct"] = rec["pred"] == rec["gold"]
+        return rec
+    if rec.get("source") == "medxpertqa":
+        rec["pred"] = parse_medical_answer(rec["response"])
+        rec["correct"] = rec["pred"] == rec["gold"]
+        return rec
     p = parse(rec["response"])
     rec["pred"] = p[-1] if p else None
     rec["correct"] = verify(parse(f"${rec['gold']}$"), p)
+    tol = REL_TOL.get(rec.get("source"))
+    if tol and not rec["correct"] and p:
+        try:
+            g, v = float(rec["gold"]), float(p[0].evalf())
+            rec["correct"] = abs(v - g) <= tol * max(abs(g), 1e-9)
+        except (TypeError, ValueError, AttributeError):
+            pass
     return rec
 
 
 def load_problems(name):
     """Return [{expression_id, original_expression, correct_value}] in CRV field names."""
+    if name == "lexam":
+        return load_lexam()
     from datasets import load_dataset
     out = []
     for src in COMPOSITES.get(name, [name]):
         repo, q_col, a_col, split = (*HF_DATASETS[src], "train")[:4]
-        rows = list(load_dataset(repo, split=split))
+        if src == "medxpertqa":
+            rows = list(load_dataset("json", data_files={"test":
+                "https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA/resolve/main/Text/test.jsonl"},
+                split="test"))
+        else:
+            rows = list(load_dataset(repo, split=split))
         if src in SHUFFLED:
             random.Random(0).shuffle(rows)
-            rows = [d for d in rows if gradable_gold(str(d[a_col]))]
+            rows = [d for d in rows if KEEP_ROW[src](d)]
         for d in rows:
+            if src == "medxpertqa":
+                if set(d["options"]) != set("ABCDEFGHIJ") or d[a_col] not in "ABCDEFGHIJ":
+                    raise ValueError(f"Invalid MedXpertQA options/label: {d['id']}")
+                if "Answer Choices:" not in d[q_col]:
+                    d = dict(d)
+                    d[q_col] += "\nAnswer Choices:\n" + "\n".join(
+                        f"({letter}) {d['options'][letter]}" for letter in "ABCDEFGHIJ")
             out.append({"expression_id": len(out), "original_expression": d[q_col],
                         "correct_value": str(d[a_col]), "source": src,
-                        **{k: d[k] for k in ("difficulty", "domain") if src in SHUFFLED}})
+                        **{k: d[k] for k in META.get(src, ())},
+                        **({"dataset_id": d["id"]} if src == "medxpertqa" else {})})
     if name in COMPOSITES:
         out = [p for p in out if re.fullmatch(r"-?\d+", p["correct_value"].strip())]
     return out
@@ -121,7 +231,9 @@ def load_problems(name):
 
 def to_crv_entry(rec):
     steps = parse_cot_steps(rec["response"])
-    prefix = LLAMA_PREFIX.format(system=CRV_SYSTEM, question=rec["question"])
+    prefix = LLAMA_PREFIX.format(
+        system=LEGAL_SYSTEM if rec.get("source") == "lexam" else (MEDICAL_SYSTEM if rec.get("source") == "medxpertqa" else CRV_SYSTEM),
+        question=rec["question"])
     out, prev = [], ""
     for i, st in enumerate(steps):
         after = st["content"] if not prev else prev + "\n\n" + st["content"]
@@ -130,7 +242,7 @@ def to_crv_entry(rec):
             "step_content": st["content"],
             "assistant_content_before": prev,
             "assistant_content_after": after,
-            "step_label": None,  # fill with judge_steps.py
+            "step_label": None,
             "formatted_assistant_content_before": prefix + prev,
             "formatted_assistant_content_after": prefix + after,
         })
@@ -186,7 +298,7 @@ def main():
                 kw = {} if args.reasoning_effort == "none" else {"reasoning_effort": args.reasoning_effort}
                 r = client.chat.completions.create(
                     model=args.model,
-                    messages=[{"role": "system", "content": GPT_SYSTEM},
+                    messages=[{"role": "system", "content": GPT_LEGAL_SYSTEM if item["source"] == "lexam" else (GPT_MEDICAL_SYSTEM if item["source"] == "medxpertqa" else GPT_SYSTEM)},
                               {"role": "user", "content": item["original_expression"]}],
                     **kw,
                 )
@@ -196,7 +308,7 @@ def main():
                     "question": item["original_expression"],
                     "gold": item["correct_value"],
                     "source": item["source"],
-                    **{k: item[k] for k in ("difficulty", "domain") if k in item},
+                    **{k: item[k] for k in ("difficulty", "domain", "Answer_type", "dataset_id", "medical_task", "body_system", "question_type", "subset", "n_choices", "course", "language", "area", "jurisdiction", "year", "n_statements", "none_as_an_option", "negative_question") if k in item},
                     "response": text,
                 }
             except Exception as e:

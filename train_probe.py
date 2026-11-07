@@ -1,10 +1,8 @@
 """Train correctness probes on prefill features (extract_prefill.py). Prints only; saves nothing.
 
-Labels (positive class = WRONG, as in CRV):
-  --label outcome  final answer != gold (from raw.jsonl; no judge needed)
-                   evaluated per trajectory (hidden state at the last token of the trajectory, answer included)
-                   and per step (every step inherits its trajectory's label: "will this end wrong?")
-  --label step     per-step judge labels from crv_steps.labeled.json (judge_steps.py)
+Label (positive class = WRONG, as in CRV): final answer != gold (from raw.jsonl; no judge needed).
+Evaluated per trajectory only, at the trajectory's last token with the final answer included
+(no pre-answer read positions: intermediate steps are used only for the nll/ent @avg baselines).
 
 "answer-invalid rule" scores pred = 0, non-integer or > 999 as wrong: what a probe could learn from the answer alone.
 
@@ -29,8 +27,12 @@ from sklearn.preprocessing import StandardScaler
 SCALARS = ["rel_pos", "nll_mean", "nll_max", "ent_mean"]
 
 
-def answer_invalid(pred):
+def answer_invalid(pred, source=None, n_choices=None):
     """1 if pred can't be an AIME answer we'd accept: 0, non-integer, or outside 1..999."""
+    if source == "lexam":
+        return int(str(pred) not in {str(i) for i in range(n_choices)})
+    if source == "medxpertqa":
+        return int(pred not in tuple("ABCDEFGHIJ"))
     try:
         v = float(str(pred))
         return int(not (v.is_integer() and 1 <= v <= 999))
@@ -38,30 +40,14 @@ def answer_invalid(pred):
         return 1
 
 
-def step_labels(d, label, expr_id, step_number):
-    """y per step (1 = wrong) and a keep mask (step has a label)."""
-    d = Path(d)
-    if label == "outcome":
-        wrong = {r["id"]: not r["correct"] for r in map(json.loads, open(d / "raw.jsonl"))}
-        y = np.array([wrong[e] for e in expr_id], dtype=object)
-    else:
-        lab = {(e["expression_id"], s["step_number"]): s.get("step_label")
-               for e in json.load(open(d / "crv_steps.labeled.json")) for s in e["step_expressions"]}
-        y = np.array([None if lab.get((e, s)) is None else not lab[(e, s)]
-                      for e, s in zip(expr_id, step_number)], dtype=object)
-    keep = np.array([v is not None for v in y])
-    return y, keep
-
-
-def load_steps(d, label):
-    """Per-step rows: features from prefill_feats.npz, y per --label."""
+def load_steps(d):
+    """Per-step rows from prefill_feats.npz; y = trajectory outcome (1 = final answer wrong). Feed to to_traj."""
     d = Path(d)
     f = np.load(d / "prefill_feats.npz")
     raw = {r["id"]: r for r in map(json.loads, open(d / "raw.jsonl"))}
-    y, keep = step_labels(d, label, f["expr_id"], f["step_number"])
-    out = {k: f[k][keep] for k in f.files if k != "layers"}
-    out["ans_invalid"] = np.array([answer_invalid(raw[e]["pred"]) for e in out["expr_id"]], dtype=np.float32)
-    out["y"] = y[keep].astype(int)
+    out = {k: f[k] for k in f.files if k != "layers"}
+    out["ans_invalid"] = np.array([answer_invalid(raw[e]["pred"], raw[e].get("source"), raw[e].get("n_choices")) for e in out["expr_id"]], dtype=np.float32)
+    out["y"] = np.array([not raw[e]["correct"] for e in out["expr_id"]], dtype=int)
     out["group"] = np.array([f"{d.name}:{e}" for e in out["expr_id"]])
     return out, f["layers"]
 
@@ -100,14 +86,6 @@ def cv_scores(X, y, groups, k=5, make=clf):
     return s
 
 
-def step_sets(D, layers):
-    for k in SCALARS:
-        yield f"{k} (raw score)", D[k][:, None], False
-    yield "nll+ent+pos (LR)", np.stack([D[k] for k in SCALARS], 1), True
-    for li, l in enumerate(layers):
-        yield f"hidden_last L{l}", D["hidden_last"][:, li].astype(np.float32), True
-
-
 def traj_sets(T, layers):
     yield "answer-invalid rule", T["ans_invalid"][:, None], False
     yield "n_steps (raw score)", T["n_steps"][:, None], False
@@ -136,23 +114,17 @@ def transfer(title, sets_a, sets_b, ya, yb):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--label", default="outcome", choices=["outcome", "step"])
     ap.add_argument("dirs", nargs="+", help="first dir = train/CV set; optional second = transfer test set")
     args = ap.parse_args()
 
-    S, layers = load_steps(args.dirs[0], args.label)
-    if args.label == "outcome":
-        T = to_traj(S)
-        report(f"trajectory-level CV on {Path(args.dirs[0]).name}", traj_sets(T, layers), T["y"], T["group"])
-    report(f"step-level CV on {Path(args.dirs[0]).name}", step_sets(S, layers), S["y"], S["group"])
+    S, layers = load_steps(args.dirs[0])
+    T = to_traj(S)
+    report(f"trajectory-level CV on {Path(args.dirs[0]).name}", traj_sets(T, layers), T["y"], T["group"])
 
     if len(args.dirs) > 1:
-        S2, _ = load_steps(args.dirs[1], args.label)
-        name = f"{Path(args.dirs[0]).name} -> {Path(args.dirs[1]).name}"
-        if args.label == "outcome":
-            T2 = to_traj(S2)
-            transfer(f"(trajectory) {name}", traj_sets(T, layers), traj_sets(T2, layers), T["y"], T2["y"])
-        transfer(f"(step) {name}", step_sets(S, layers), step_sets(S2, layers), S["y"], S2["y"])
+        T2 = to_traj(load_steps(args.dirs[1])[0])
+        transfer(f"(trajectory) {Path(args.dirs[0]).name} -> {Path(args.dirs[1]).name}",
+                 traj_sets(T, layers), traj_sets(T2, layers), T["y"], T2["y"])
 
 
 if __name__ == "__main__":

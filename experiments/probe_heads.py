@@ -25,6 +25,7 @@ from train_probe import clf, cv_scores
 
 MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 N_LAYERS, N_HEADS, HEAD_DIM = 32, 32, 128
+K_HEADS = [5, 10, 20, 30, 50, 100]  # top-K sizes tried, both in A-CV and A -> B
 
 tok = AutoTokenizer.from_pretrained(MODEL)
 model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, device_map="cuda").eval()
@@ -84,7 +85,7 @@ rng = np.random.default_rng(0)
 folds = list(StratifiedKFold(5, shuffle=True, random_state=0).split(Xa[:, 0, 0], ya))
 fold_order = [rank_heads(Xa[tr], ya[tr]) for tr, _ in folds]
 print(f"\ntop-K heads, 5-fold CV on {name_a} (heads picked inside each training fold)")
-for K in [1, 5, 10, 20, 50, 100]:
+for K in K_HEADS:
     def cv_auc(pick):
         s = np.zeros(len(ya))
         for (tr, te), o in zip(folds, fold_order):
@@ -103,7 +104,7 @@ if len(sys.argv) > 2:
     print(f"\n{name_b}: n={len(yb)}, {yb.mean():.1%} wrong")
     print(f"same heads matter on both sets? corr over 1024 heads = {np.corrcoef(auc_cv.ravel(), auc_b.ravel())[0, 1]:.3f}")
     print(f"\ntop-K heads, train {name_a} -> test {name_b}")
-    for K in [1, 5, 10, 20, 50, 100]:
+    for K in K_HEADS:
         def b_auc(heads):
             return roc_auc_score(yb, clf().fit(cat(Xa, heads), ya).predict_proba(cat(Xb, heads))[:, 1])
         rand = np.mean([b_auc(rng.choice(N_LAYERS * N_HEADS, K, replace=False)) for _ in range(5)])
