@@ -1,0 +1,50 @@
+[     8s] mmluproall_dsv4: 7933 solutions of 7933 problems, 442368 neurons, 1152 heads x 128
+[   188s] fold 0 done; held-out R2 neuron2560|head20 0.84  neuron2560|headrand20 0.79  neuron512|head20 0.85  neuron512|headrand20 0.80  head20|neuron2560 0.80  head20|neuronrand2560 0.78  head20|neuron512 0.71
+[   369s] fold 1 done; held-out R2 neuron2560|head20 0.84  neuron2560|headrand20 0.76  neuron512|head20 0.85  neuron512|headrand20 0.77  head20|neuron2560 0.82  head20|neuronrand2560 0.79  head20|neuron512 0.72
+[   549s] fold 2 done; held-out R2 neuron2560|head20 0.82  neuron2560|headrand20 0.78  neuron512|head20 0.79  neuron512|headrand20 0.74  head20|neuron2560 0.81  head20|neuronrand2560 0.79  head20|neuron512 0.63
+[   731s] fold 3 done; held-out R2 neuron2560|head20 0.85  neuron2560|headrand20 0.80  neuron512|head20 0.86  neuron512|headrand20 0.81  head20|neuron2560 0.81  head20|neuronrand2560 0.78  head20|neuron512 0.71
+[   913s] fold 4 done; held-out R2 neuron2560|head20 0.83  neuron2560|headrand20 0.80  neuron512|head20 0.85  neuron512|headrand20 0.81  head20|neuron2560 0.81  head20|neuronrand2560 0.79  head20|neuron512 0.70
+[   919s] resid                    AUROC 0.846 [0.835,0.857]
+[   926s] head20                   AUROC 0.851 [0.840,0.861]
+[   931s] head20b                  AUROC 0.855 [0.844,0.865]
+[   937s] headrand20               AUROC 0.835 [0.824,0.846]
+[   942s] neuron512                AUROC 0.851 [0.841,0.862]
+[   948s] neuron2560               AUROC 0.852 [0.842,0.862]
+[   953s] neuron2560b              AUROC 0.845 [0.835,0.856]
+[   960s] neuronrand2560           AUROC 0.840 [0.829,0.850]
+[   965s] head20+neuron2560        AUROC 0.849 [0.839,0.859]
+[   971s] head20+neuron512         AUROC 0.851 [0.841,0.861]
+[   976s] neuron2560|head20        AUROC 0.543 [0.527,0.560]   held-out R2 0.84
+[   982s] neuron2560|headrand20    AUROC 0.568 [0.553,0.584]   held-out R2 0.78
+[   987s] neuron512|head20         AUROC 0.543 [0.528,0.559]   held-out R2 0.84
+[   994s] neuron512|headrand20     AUROC 0.560 [0.544,0.576]   held-out R2 0.79
+[  1000s] head20|neuron2560        AUROC 0.560 [0.543,0.575]   held-out R2 0.81
+[  1005s] head20|neuronrand2560    AUROC 0.562 [0.546,0.579]   held-out R2 0.79
+[  1010s] head20|neuron512         AUROC 0.579 [0.563,0.595]   held-out R2 0.69
+[  1022s] diff head20+neuron2560 - head20: -0.001 [-0.006,+0.003]
+[  1034s] diff head20+neuron2560 - neuron2560: -0.003 [-0.008,+0.002]
+[  1045s] diff head20+neuron512 - head20: +0.001 [-0.002,+0.003]
+[  1057s] diff head20+neuron512 - neuron512: +0.000 [-0.007,+0.007]
+[  1068s] diff neuron2560 - head20: +0.002 [-0.005,+0.009]
+[  1079s] diff head20 - resid: +0.005 [-0.002,+0.011]
+[  1091s] diff neuron2560|head20 - neuron2560|headrand20: -0.025 [-0.038,-0.011]
+[  1102s] diff head20|neuron2560 - head20|neuronrand2560: -0.002 [-0.014,+0.009]
+[  1119s] removed neuron2560|head20        0.88 [0.83,0.92]
+[  1136s] removed neuron2560|headrand20    0.81 [0.76,0.85]
+[  1153s] removed neuron512|head20         0.88 [0.83,0.92]
+[  1170s] removed neuron512|headrand20     0.83 [0.79,0.87]
+[  1187s] removed head20|neuron2560        0.83 [0.79,0.88]
+[  1204s] removed head20|neuronrand2560    0.82 [0.78,0.87]
+[  1221s] removed head20|neuron512         0.78 [0.73,0.82]
+[  1227s] within-class Spearman head20 ~ neuron2560: 0.82 [0.81,0.83]
+[  1232s] within-class Spearman head20 ~ neuron512: 0.79 [0.78,0.80]
+[  1236s] within-class Spearman head20 ~ head20b: 0.84 [0.83,0.85]
+[  1241s] within-class Spearman neuron2560 ~ neuron2560b: 0.85 [0.84,0.86]
+[  1246s] within-class Spearman head20 ~ headrand20: 0.75 [0.74,0.77]
+[  1251s] within-class Spearman neuron2560 ~ neuronrand2560: 0.81 [0.80,0.82]
+[  1256s] within-class Spearman head20 ~ resid: 0.82 [0.81,0.83]
+[  1262s] within-class Spearman neuron2560 ~ resid: 0.86 [0.85,0.87]
+[  1262s] layers head20     mean layer 27.8; per layer 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 1 1 1 0 3 2 2 1 1 3 0 0 2
+[  1262s] layers neuron512  mean layer 26.4; per layer 0 0 1 0 0 2 0 0 0 0 0 0 0 0 0 0 2 0 2 16 36 30 22 29 34 39 32 46 40 39 33 28 27 17 14 18
+[  1262s] layers neuron2560 mean layer 25.9; per layer 9 3 20 7 7 9 2 1 6 2 4 2 4 2 2 5 19 15 29 85 131 122 127 148 165 174 162 209 206 174 169 145 138 93 87 79
+[  1262s] HEAD_NEURON_DONE

@@ -1,0 +1,30 @@
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+DL14 /workspace/.hf_home/hub/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18
+T 4802 hidden maxdiff 0.0 nll maxdiff 0.0 ent maxdiff 0.0
+EQ_DONE
+saved 27107 steps -> out/aime_gpt-5.1_none/prefill_feats.npz
+PREFILLED q14 aime 0 MiB
+=== chain2 start Tue Nov  3 09:50:11 UTC 2026
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+SKIP q14 aime
+saved 6925 steps -> out/fresh_gpt-5.1_none/prefill_feats.npz
+PREFILLED q14 fresh 0 MiB
+saved 25236 steps -> out/omnimath_gpt-5.1_none/prefill_feats.npz
+PREFILLED q14 omnimath 0 MiB
+PROBEDONE q14
+HEAD q14 aime:fresh
+HEAD q14 aime:omnimath
+HEAD q14 fresh:
+HEAD q14 omnimath:
+Q14ALLDONE
+DL32_OK
+saved 27107 steps -> out/aime_gpt-5.1_none/prefill_feats.npz
+PREFILLED q32 aime 0 MiB
+saved 6925 steps -> out/fresh_gpt-5.1_none/prefill_feats.npz
+PREFILLED q32 fresh 0 MiB
+saved 25236 steps -> out/omnimath_gpt-5.1_none/prefill_feats.npz
+PREFILLED q32 omnimath 0 MiB
+PROBEDONE q32
+HEAD q32 aime:fresh
+=== stopped by operator after 32B head OOM Tue Nov  3 12:18:59 UTC 2026

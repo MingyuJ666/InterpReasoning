@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.44 GiB. GPU 0 has a total capacity of 31.36 GiB of which 1.20 GiB is free. Including non-PyTorch memory, this process has 30.15 GiB memory in use. Of the allocated memory 29.49 GiB is allocated by PyTorch, and 63.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+EQ_DONE
+saved 27107 steps -> out/aime_gpt-5.1_none/prefill_feats.npz
+Q35PREFILLED aime
+saved 6925 steps -> out/fresh_gpt-5.1_none/prefill_feats.npz
+Q35PREFILLED fresh
+saved 25236 steps -> out/omnimath_gpt-5.1_none/prefill_feats.npz
+Q35PREFILLED omnimath
+Q35PROBEDONE
+Q35HEAD1
+Q35HEAD2
+Q35HEAD3
+Q35HEAD4
+Q35ALLDONE

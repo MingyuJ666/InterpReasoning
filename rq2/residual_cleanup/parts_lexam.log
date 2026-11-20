@@ -1,0 +1,7 @@
+[     3s] gpt/lexam_gpt-5.1_none.npz: 4696 solutions, 0.494 wrong, layer 36, 1152 heads
+[    40s] fold 0 done; ICA iterations 55
+[    79s] fold 1 done; ICA iterations 70
+[   117s] fold 2 done; ICA iterations 129
+[   155s] fold 3 done; ICA iterations 68
+[   193s] fold 4 done; ICA iterations 102
+[   207s] resid           AUROC 0.820 [0.809,0.832]  vs head20 +0.001 [-0.008,+0.009]

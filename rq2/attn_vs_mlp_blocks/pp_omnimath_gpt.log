@@ -1,0 +1,25 @@
+[     2s] omnimath_gpt-5.1_none: 1000 solutions of 1000 problems, 0.483 wrong, layer 24, 36 layers, 1152 heads
+[    38s] fold 0 done; layer picked on training rows: attn 22, mlp 22
+[    74s] fold 1 done; layer picked on training rows: attn 22, mlp 19
+[   109s] fold 2 done; layer picked on training rows: attn 22, mlp 25
+[   146s] fold 3 done; layer picked on training rows: attn 22, mlp 22
+[   181s] fold 4 done; layer picked on training rows: attn 23, mlp 16
+[   185s] resid      pooled 0.882 [0.860,0.902]
+[   190s] head20     pooled 0.881 [0.859,0.900]
+[   194s] rand20     pooled 0.870 [0.848,0.891]
+[   198s] attn_sum   pooled 0.886 [0.865,0.906]
+[   202s] mlp_sum    pooled 0.879 [0.857,0.899]
+[   206s] attn_best  pooled 0.873 [0.852,0.894]
+[   211s] mlp_best   pooled 0.869 [0.847,0.890]
+[   219s] diff attn_sum - mlp_sum: pooled +0.008 [+0.001,+0.014]
+[   227s] diff attn_best - mlp_best: pooled +0.005 [-0.009,+0.018]
+[   235s] diff head20 - mlp_best: pooled +0.012 [-0.000,+0.025]
+[   243s] diff head20 - attn_best: pooled +0.007 [-0.004,+0.019]
+[   251s] diff head20 - resid: pooled -0.001 [-0.011,+0.009]
+[   260s] diff attn_sum - resid: pooled +0.004 [-0.003,+0.011]
+[   268s] diff mlp_sum - resid: pooled -0.003 [-0.010,+0.003]
+[   276s] diff head20 - rand20: pooled +0.010 [-0.002,+0.024]
+[   276s] curve pooled  attn 0.83 0.82 0.83 0.83 0.84 0.82 0.82 0.84 0.83 0.83 0.84 0.82 0.84 0.82 0.85 0.84 0.85 0.86 0.85 0.87 0.87 0.87 0.88 0.87 0.86 0.87 0.86 0.87 0.86 0.84 0.84 0.84 0.86 0.82 0.83 0.85
+[   276s] curve pooled  mlp  0.82 0.81 0.82 0.82 0.83 0.84 0.83 0.83 0.83 0.84 0.84 0.83 0.84 0.83 0.84 0.83 0.85 0.86 0.86 0.87 0.87 0.87 0.87 0.88 0.87 0.88 0.87 0.87 0.86 0.86 0.86 0.86 0.86 0.85 0.85 0.85
+[   276s] curve pooled  attn - mlp: mean -0.004, attention higher in 15 of 36 layers
+[   276s] PARTS_PROBE_DONE

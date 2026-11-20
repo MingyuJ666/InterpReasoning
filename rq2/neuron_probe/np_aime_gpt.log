@@ -1,0 +1,29 @@
+[     5s] aime_gpt-5.1_none: 933 solutions of 933 problems, 0.479 wrong, 36 layers x 12288 neurons = 442368, 1152 heads
+[    40s] fold 0 done; best single neuron on training rows 0.827; layer picked 23
+[    76s] fold 1 done; best single neuron on training rows 0.840; layer picked 22
+[   110s] fold 2 done; best single neuron on training rows 0.839; layer picked 21
+[   144s] fold 3 done; best single neuron on training rows 0.849; layer picked 21
+[   179s] fold 4 done; best single neuron on training rows 0.854; layer picked 20
+[   183s] resid            pooled 0.881 [0.860,0.902]
+[   187s] head20           pooled 0.893 [0.873,0.913]
+[   191s] headrand20       pooled 0.876 [0.853,0.898]
+[   195s] neuron20         pooled 0.877 [0.856,0.899]
+[   198s] neuron128        pooled 0.893 [0.873,0.913]
+[   202s] neuron512        pooled 0.894 [0.873,0.914]
+[   206s] neuron2560       pooled 0.889 [0.867,0.909]
+[   210s] neuronrand2560   pooled 0.874 [0.851,0.896]
+[   214s] neuronlayer_best pooled 0.885 [0.864,0.906]
+[   222s] diff neuron20 - head20: pooled -0.016 [-0.029,-0.003]
+[   230s] diff neuron128 - head20: pooled +0.000 [-0.011,+0.012]
+[   237s] diff neuron512 - head20: pooled +0.001 [-0.009,+0.012]
+[   245s] diff neuron2560 - head20: pooled -0.004 [-0.016,+0.007]
+[   253s] diff neuronlayer_best - head20: pooled -0.008 [-0.019,+0.003]
+[   261s] diff neuron2560 - neuronrand2560: pooled +0.014 [+0.004,+0.025]
+[   268s] diff head20 - headrand20: pooled +0.017 [+0.005,+0.029]
+[   276s] diff neuron2560 - resid: pooled +0.007 [-0.003,+0.017]
+[   284s] diff head20 - resid: pooled +0.012 [+0.000,+0.023]
+[   284s] single neuron, held-out AUROC: max 0.841, top 0.1% 0.766, top 1% 0.725, median 0.571; share above 0.6: 0.3171, above 0.7: 0.02701
+[   284s] best neuron per layer 0.76 0.77 0.77 0.79 0.78 0.78 0.76 0.76 0.75 0.76 0.76 0.74 0.75 0.74 0.79 0.74 0.78 0.79 0.78 0.83 0.83 0.81 0.81 0.81 0.84 0.81 0.81 0.79 0.81 0.80 0.80 0.79 0.78 0.79 0.81 0.79
+[   284s] layers of the 20 selected neurons (mean count per fold) 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 2 2 2 3 2 2 1 0 1 1 0 0 0 0 1 0
+[   284s] layers of the 2560 selected neurons (mean count per fold) 15 17 9 306 35 42 16 12 8 8 8 2 1 1 3 2 9 20 52 129 148 173 143 234 200 163 132 132 114 93 89 70 72 38 30 34
+[   284s] NEURON_PROBE_DONE

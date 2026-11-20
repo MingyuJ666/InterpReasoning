@@ -1,0 +1,15 @@
+== omnimath: 1000 solutions; right 517, knowledge 152, reasoning 287, other 42, unlabelled wrong 2
+   probe        knowledge  reasoning
+   head20       0.904      0.882
+   head5        0.899      0.878
+   resid        0.896      0.886
+   neuron20     0.862      0.861
+   neuron128    0.886      0.880
+   neuron512    0.901      0.888
+   neuron2560   0.900      0.879
+   neuron5120   0.896      0.875
+   head20 - neuron20    on knowledge +0.042 [+0.024,+0.064]  on reasoning +0.021 [+0.001,+0.042]  reasoning minus knowledge -0.021 [-0.048,+0.001]
+   head20 - neuron128   on knowledge +0.018 [+0.002,+0.037]  on reasoning +0.002 [-0.014,+0.018]  reasoning minus knowledge -0.017 [-0.037,+0.004]
+   head20 - neuron512   on knowledge +0.004 [-0.011,+0.019]  on reasoning -0.006 [-0.020,+0.008]  reasoning minus knowledge -0.010 [-0.028,+0.008]
+   head20 - neuron2560  on knowledge +0.004 [-0.010,+0.019]  on reasoning +0.003 [-0.010,+0.016]  reasoning minus knowledge -0.001 [-0.018,+0.017]
+   head20 - neuron5120  on knowledge +0.009 [-0.006,+0.024]  on reasoning +0.007 [-0.006,+0.020]  reasoning minus knowledge -0.002 [-0.019,+0.016]

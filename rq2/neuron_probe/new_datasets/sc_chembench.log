@@ -1,0 +1,16 @@
+[     2s] chembench_dsv4: 1785 solutions of 1785 problems, 442368 neurons, 1152 heads x 128
+[    25s] fold 0 done
+[    57s] fold 1 done
+[    82s] fold 2 done
+[   113s] fold 3 done
+[   142s] fold 4 done
+[   143s] resid        inputs   4096  pooled 0.901 [0.884,0.916] | vs head20 +0.000 [-0.009,+0.008]
+[   146s] head1        inputs    128  pooled 0.893 [0.873,0.910] | vs head20 -0.007 [-0.020,+0.004] | vs resid -0.007 [-0.021,+0.004]
+[   148s] head5        inputs    640  pooled 0.905 [0.888,0.921] | vs head20 +0.005 [-0.002,+0.011] | vs resid +0.004 [-0.005,+0.015]
+[   150s] head20       inputs   2560  pooled 0.900 [0.884,0.916] | vs resid -0.000 [-0.008,+0.009]
+[   152s] neuron20     inputs     20  pooled 0.882 [0.863,0.900] | vs head20 -0.018 [-0.032,-0.006] | vs resid -0.018 [-0.031,-0.006]
+[   154s] neuron128    inputs    128  pooled 0.898 [0.880,0.914] | vs head20 -0.003 [-0.014,+0.006] | vs resid -0.003 [-0.013,+0.007]
+[   156s] neuron512    inputs    512  pooled 0.907 [0.890,0.922] | vs head20 +0.007 [-0.003,+0.015] | vs resid +0.006 [-0.002,+0.015]
+[   158s] neuron2560   inputs   2560  pooled 0.906 [0.891,0.920] | vs head20 +0.005 [-0.003,+0.012] | vs resid +0.005 [-0.002,+0.013]
+[   160s] neuron5120   inputs   5120  pooled 0.904 [0.889,0.919] | vs head20 +0.004 [-0.004,+0.011] | vs resid +0.004 [-0.003,+0.012]
+[   160s] SWEEP_DONE

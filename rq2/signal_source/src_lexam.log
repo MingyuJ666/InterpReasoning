@@ -1,0 +1,39 @@
+[     5s] lexam_gpt-5.1_none: 4696 solutions of 1847 groups, 0.494 wrong, text matched
+[   101s] fold 0 done
+[   198s] fold 1 done
+[   296s] fold 2 done
+[   394s] fold 3 done
+[   492s] fold 4 done
+[   496s] resid              pooled 0.800 [0.786,0.814]
+[   499s] head20             pooled 0.806 [0.792,0.819]
+[   502s] headL0             pooled 0.794 [0.779,0.808]
+[   505s] neuronL0           pooled 0.784 [0.769,0.799]
+[   509s] text_qr            pooled 0.826 [0.812,0.839]
+[   512s] text_q             pooled 0.807 [0.792,0.822]
+[   517s] text_r             pooled 0.827 [0.812,0.841]
+[   521s] length             pooled 0.649 [0.630,0.668]
+[   524s] head20&text_qr     pooled 0.862 [0.850,0.874]
+[   527s] head20&headL0      pooled 0.823 [0.810,0.836]
+[   531s] headL0&text_qr     pooled 0.858 [0.845,0.871]
+[   534s] text_q&text_r      pooled 0.830 [0.816,0.844]
+[   540s] diff head20 - text_qr: pooled -0.019 [-0.033,-0.006]
+[   547s] diff head20&text_qr - head20: pooled +0.056 [+0.048,+0.065]
+[   556s] diff head20&text_qr - text_qr: pooled +0.037 [+0.030,+0.044]
+[   562s] diff head20 - headL0: pooled +0.012 [+0.000,+0.025]
+[   568s] diff head20&headL0 - head20: pooled +0.017 [+0.011,+0.023]
+[   575s] diff headL0 - text_qr: pooled -0.032 [-0.046,-0.018]
+[   582s] diff headL0&text_qr - headL0: pooled +0.064 [+0.056,+0.073]
+[   590s] diff text_r - text_q: pooled +0.019 [+0.010,+0.028]
+[   596s] diff text_qr - text_q: pooled +0.018 [+0.014,+0.023]
+[   603s] diff head20 - text_r: pooled -0.020 [-0.034,-0.007]
+[   610s] diff head20 - length: pooled +0.157 [+0.139,+0.176]
+[   610s] within-class Spearman head20 ~ text_qr: 0.42
+[   610s] within-class Spearman head20 ~ headL0: 0.65
+[   610s] within-class Spearman headL0 ~ text_qr: 0.43
+[   610s] within-class Spearman head20 ~ text_q: 0.36
+[   610s] within-class Spearman head20 ~ text_r: 0.43
+[   610s] within-class Spearman head20 ~ resid: 0.81
+[   610s] curve pooled heads of layer 0..35: 0.79 0.79 0.80 0.80 0.79 0.79 0.80 0.78 0.79 0.79 0.80 0.79 0.79 0.78 0.78 0.79 0.79 0.79 0.79 0.79 0.78 0.79 0.80 0.79 0.80 0.80 0.79 0.79 0.79 0.81 0.80 0.80 0.81 0.80 0.81 0.81
+[   610s] curve pooled neurons of layers [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 35]: 0.78 0.76 0.78 0.79 0.79 0.79 0.79 0.79 0.79 0.79 0.79 0.80
+[   610s] first layer whose heads are within 0.01 of head20 (0.806): 2
+[   610s] SOURCE_DONE

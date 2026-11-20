@@ -1,0 +1,20 @@
+[     1s] gpt/aime_gpt-5.1_none.npz: 933 solutions, 0.479 wrong, layer 32, 1152 heads
+[    16s] fold 0 done; ICA iterations 51
+[    32s] fold 1 done; ICA iterations 54
+[    47s] fold 2 done; ICA iterations 50
+[    63s] fold 3 done; ICA iterations 44
+[    78s] fold 4 done; ICA iterations 40
+[    90s] resid           AUROC 0.888 [0.867,0.908]  vs head20 -0.017 [-0.029,-0.006]
+[   101s] head20          AUROC 0.905 [0.886,0.924]  vs resid +0.017 [+0.006,+0.029]
+[   119s] rand20          AUROC 0.886 [0.864,0.907]  vs resid -0.002 [-0.015,+0.012]  vs head20 -0.019 [-0.032,-0.007]
+[   137s] resid_all       AUROC 0.885 [0.863,0.906]  vs resid -0.004 [-0.013,+0.005]  vs head20 -0.021 [-0.033,-0.009]
+[   155s] resid+head20    AUROC 0.898 [0.877,0.917]  vs resid +0.010 [+0.003,+0.016]  vs head20 -0.007 [-0.014,-0.001]
+[   173s] pca16           AUROC 0.870 [0.846,0.892]  vs resid -0.019 [-0.035,-0.003]  vs head20 -0.036 [-0.053,-0.019]
+[   191s] pca64           AUROC 0.877 [0.854,0.899]  vs resid -0.011 [-0.022,+0.001]  vs head20 -0.028 [-0.041,-0.014]
+[   209s] pca256          AUROC 0.889 [0.868,0.909]  vs resid +0.001 [-0.008,+0.010]  vs head20 -0.016 [-0.030,-0.004]
+[   227s] pca256_sup20    AUROC 0.868 [0.846,0.890]  vs resid -0.020 [-0.035,-0.006]  vs head20 -0.037 [-0.052,-0.022]
+[   245s] ica256_sup20    AUROC 0.735 [0.701,0.765]  vs resid -0.153 [-0.184,-0.125]  vs head20 -0.170 [-0.201,-0.141]
+[   264s] ica256_kurt20   AUROC 0.526 [0.490,0.563]  vs resid -0.362 [-0.401,-0.322]  vs head20 -0.379 [-0.418,-0.339]
+[   282s] ica256_gauss20  AUROC 0.615 [0.578,0.648]  vs resid -0.273 [-0.311,-0.237]  vs head20 -0.291 [-0.329,-0.254]
+[   282s] kurtosis vs signal (Spearman, mean of folds): ICA -0.082, PCA 0.070; median |kurtosis| ICA 144.98, PCA 1.43
+[   282s] PARTS_DONE

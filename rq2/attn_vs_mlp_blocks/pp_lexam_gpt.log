@@ -1,0 +1,25 @@
+[    11s] lexam_gpt-5.1_none: 4696 solutions of 4696 problems, 0.494 wrong, layer 36, 36 layers, 1152 heads
+[   121s] fold 0 done; layer picked on training rows: attn 34, mlp 35
+[   231s] fold 1 done; layer picked on training rows: attn 29, mlp 35
+[   339s] fold 2 done; layer picked on training rows: attn 35, mlp 35
+[   447s] fold 3 done; layer picked on training rows: attn 34, mlp 33
+[   556s] fold 4 done; layer picked on training rows: attn 34, mlp 5
+[   566s] resid      pooled 0.821 [0.810,0.833]
+[   575s] head20     pooled 0.823 [0.811,0.834]
+[   585s] rand20     pooled 0.821 [0.810,0.833]
+[   595s] attn_sum   pooled 0.827 [0.816,0.838]
+[   605s] mlp_sum    pooled 0.816 [0.804,0.828]
+[   614s] attn_best  pooled 0.818 [0.807,0.830]
+[   624s] mlp_best   pooled 0.806 [0.795,0.818]
+[   643s] diff attn_sum - mlp_sum: pooled +0.011 [+0.004,+0.018]
+[   662s] diff attn_best - mlp_best: pooled +0.012 [+0.003,+0.021]
+[   681s] diff head20 - mlp_best: pooled +0.016 [+0.007,+0.025]
+[   699s] diff head20 - attn_best: pooled +0.005 [-0.004,+0.014]
+[   718s] diff head20 - resid: pooled +0.001 [-0.007,+0.010]
+[   737s] diff attn_sum - resid: pooled +0.006 [+0.001,+0.011]
+[   756s] diff mlp_sum - resid: pooled -0.005 [-0.010,-0.000]
+[   775s] diff head20 - rand20: pooled +0.002 [-0.007,+0.010]
+[   775s] curve pooled  attn 0.80 0.80 0.80 0.82 0.81 0.82 0.81 0.79 0.80 0.80 0.81 0.80 0.80 0.80 0.80 0.80 0.80 0.81 0.80 0.80 0.80 0.81 0.80 0.80 0.81 0.80 0.81 0.81 0.80 0.81 0.81 0.81 0.81 0.81 0.83 0.82
+[   775s] curve pooled  mlp  0.79 0.77 0.78 0.80 0.80 0.81 0.81 0.80 0.80 0.80 0.80 0.80 0.79 0.80 0.80 0.80 0.80 0.80 0.80 0.80 0.80 0.80 0.80 0.81 0.80 0.80 0.80 0.80 0.80 0.80 0.81 0.80 0.80 0.81 0.81 0.81
+[   775s] curve pooled  attn - mlp: mean +0.005, attention higher in 27 of 36 layers
+[   775s] PARTS_PROBE_DONE

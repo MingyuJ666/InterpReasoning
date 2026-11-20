@@ -1,0 +1,14 @@
+answers that could not be parsed (counted wrong): 108 -> excluded below
+subject     n/wrong        head1      head5     head20   neuron20  neuron128  neuron512 neuron2560 neuron5120      resid
+history      370/ 93      0.681      0.667      0.679      0.649      0.663      0.690      0.682      0.684      0.656
+psychology   775/128      0.810      0.805      0.800      0.795      0.806      0.809      0.797      0.805      0.794
+biology      705/ 56      0.801      0.826      0.823      0.816      0.838      0.835      0.819      0.806      0.814
+KNOWLEDGE   1850/277      0.800      0.802      0.800      0.786      0.801      0.809      0.803      0.804      0.793
+math         556/ 34      0.826      0.812      0.805      0.776      0.813      0.805      0.798      0.791      0.841
+physics      582/ 60      0.771      0.800      0.805      0.766      0.779      0.781      0.770      0.764      0.774
+REASONING   1138/ 94      0.798      0.809      0.808      0.774      0.797      0.794      0.787      0.780      0.805
+head20 - neuron20    knowledge +0.013 [-0.013,+0.040]  reasoning +0.033 [-0.011,+0.076]  reasoning minus knowledge +0.020 [-0.033,+0.070]
+head20 - neuron128   knowledge -0.001 [-0.025,+0.023]  reasoning +0.011 [-0.023,+0.045]  reasoning minus knowledge +0.012 [-0.030,+0.053]
+head20 - neuron512   knowledge -0.009 [-0.030,+0.011]  reasoning +0.014 [-0.016,+0.047]  reasoning minus knowledge +0.023 [-0.013,+0.062]
+head20 - neuron2560  knowledge -0.003 [-0.021,+0.016]  reasoning +0.022 [-0.010,+0.052]  reasoning minus knowledge +0.024 [-0.010,+0.059]
+head20 - neuron5120  knowledge -0.004 [-0.022,+0.015]  reasoning +0.028 [-0.004,+0.059]  reasoning minus knowledge +0.032 [-0.003,+0.067]

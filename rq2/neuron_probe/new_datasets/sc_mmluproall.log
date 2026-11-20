@@ -1,0 +1,16 @@
+[     6s] mmluproall_dsv4: 7933 solutions of 7933 problems, 442368 neurons, 1152 heads x 128
+[    69s] fold 0 done
+[   134s] fold 1 done
+[   197s] fold 2 done
+[   261s] fold 3 done
+[   327s] fold 4 done
+[   330s] resid        inputs   4096  pooled 0.846 [0.835,0.858] | vs head20 -0.005 [-0.011,+0.002]
+[   334s] head1        inputs    128  pooled 0.831 [0.819,0.841] | vs head20 -0.020 [-0.030,-0.012] | vs resid -0.015 [-0.026,-0.007]
+[   339s] head5        inputs    640  pooled 0.857 [0.846,0.867] | vs head20 +0.006 [+0.001,+0.012] | vs resid +0.011 [+0.003,+0.018]
+[   342s] head20       inputs   2560  pooled 0.851 [0.839,0.862] | vs resid +0.005 [-0.002,+0.011]
+[   346s] neuron20     inputs     20  pooled 0.819 [0.805,0.830] | vs head20 -0.032 [-0.042,-0.023] | vs resid -0.028 [-0.037,-0.018]
+[   351s] neuron128    inputs    128  pooled 0.839 [0.827,0.850] | vs head20 -0.012 [-0.021,-0.004] | vs resid -0.007 [-0.017,+0.001]
+[   355s] neuron512    inputs    512  pooled 0.851 [0.841,0.861] | vs head20 +0.001 [-0.007,+0.008] | vs resid +0.005 [-0.003,+0.012]
+[   360s] neuron2560   inputs   2560  pooled 0.852 [0.842,0.863] | vs head20 +0.002 [-0.006,+0.008] | vs resid +0.006 [-0.001,+0.012]
+[   364s] neuron5120   inputs   5120  pooled 0.847 [0.836,0.857] | vs head20 -0.004 [-0.011,+0.003] | vs resid +0.000 [-0.006,+0.007]
+[   364s] SWEEP_DONE

@@ -1,0 +1,60 @@
+
+== trajectory-level CV on aime_gpt-5.1_none: 933 rows, 447 wrong (47.9%), 933 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+answer-invalid rule                -    0.628  0.612  1.000
+n_steps (raw score)                -    0.544  0.533  0.981
+nll_mean@final (raw score)         -    0.621  0.620  0.926
+ent_mean@final (raw score)         -    0.692  0.740  0.959
+nll_mean@avg (raw score)           -    0.706  0.692  0.842
+ent_mean@avg (raw score)           -    0.765  0.752  0.776
+hidden_last@final L0             0.546  0.523  0.524  0.998
+hidden_last@final L8             0.771  0.846  0.867  0.712
+hidden_last@final L16            0.766  0.858  0.873  0.632
+hidden_last@final L24            0.778  0.859  0.875  0.642
+hidden_last@final L32            0.767  0.851  0.866  0.660
+hidden_last@final L40            0.775  0.857  0.869  0.669
+hidden_last@final L48            0.801  0.886  0.901  0.560
+hidden_last@final L56            0.801  0.882  0.895  0.595
+hidden_last@final L64            0.792  0.870  0.877  0.584
+
+== step-level CV on aime_gpt-5.1_none: 27107 rows, 13825 wrong (51.0%), 933 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+rel_pos (raw score)                -    0.500  0.508  0.949
+nll_mean (raw score)               -    0.565  0.569  0.944
+nll_max (raw score)                -    0.531  0.521  0.937
+ent_mean (raw score)               -    0.592  0.616  0.925
+nll+ent+pos (LR)                 0.567  0.597  0.616  0.926
+hidden_last L0                   0.525  0.524  0.539  0.960
+hidden_last L8                   0.637  0.673  0.658  0.916
+hidden_last L16                  0.633  0.670  0.653  0.900
+hidden_last L24                  0.635  0.676  0.667  0.862
+hidden_last L32                  0.636  0.682  0.673  0.857
+hidden_last L40                  0.642  0.690  0.676  0.840
+hidden_last L48                  0.648  0.695  0.684  0.833
+hidden_last L56                  0.644  0.691  0.684  0.853
+hidden_last L64                  0.648  0.701  0.688  0.821
+
+== transfer (trajectory) aime_gpt-5.1_none -> omnimath_gpt-5.1_none ==
+features                         ACC    AUROC  AUPR   FPR@95
+hidden_last@final L0             0.502  0.490  0.476  1.000
+hidden_last@final L8             0.615  0.752  0.708  0.698
+hidden_last@final L16            0.616  0.786  0.754  0.706
+hidden_last@final L24            0.648  0.790  0.758  0.652
+hidden_last@final L32            0.666  0.811  0.783  0.619
+hidden_last@final L40            0.667  0.802  0.778  0.634
+hidden_last@final L48            0.730  0.852  0.843  0.576
+hidden_last@final L56            0.710  0.829  0.805  0.563
+hidden_last@final L64            0.718  0.808  0.769  0.551
+
+== transfer (step) aime_gpt-5.1_none -> omnimath_gpt-5.1_none ==
+features                         ACC    AUROC  AUPR   FPR@95
+nll+ent+pos (LR)                 0.597  0.633  0.670  0.908
+hidden_last L0                   0.519  0.533  0.571  0.963
+hidden_last L8                   0.610  0.644  0.666  0.936
+hidden_last L16                  0.607  0.640  0.660  0.897
+hidden_last L24                  0.619  0.663  0.681  0.861
+hidden_last L32                  0.620  0.659  0.677  0.863
+hidden_last L40                  0.630  0.678  0.689  0.814
+hidden_last L48                  0.647  0.699  0.711  0.789
+hidden_last L56                  0.644  0.695  0.703  0.786
+hidden_last L64                  0.646  0.696  0.703  0.787

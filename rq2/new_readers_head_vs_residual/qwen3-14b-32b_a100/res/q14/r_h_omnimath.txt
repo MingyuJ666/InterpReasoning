@@ -1,0 +1,35 @@
+
+omnimath_gpt-5.1_none: n=1000, 48.3% wrong
+
+best head per layer (CV AUROC):
+L0:0.80  L1:0.81  L2:0.83  L3:0.83  L4:0.83  L5:0.83  L6:0.83  L7:0.85  L8:0.83  L9:0.84  L10:0.84  L11:0.84  L12:0.84  L13:0.85  L14:0.84  L15:0.84  L16:0.85  L17:0.85  L18:0.85  L19:0.86  L20:0.87  L21:0.88  L22:0.89  L23:0.89  L24:0.89  L25:0.89  L26:0.88  L27:0.89  L28:0.89  L29:0.88  L30:0.87  L31:0.88  L32:0.88  L33:0.88  L34:0.87  L35:0.86  L36:0.88  L37:0.87  L38:0.86  L39:0.88
+
+top 20 heads by CV AUROC
+  L23 H 1   0.892
+  L27 H23   0.890
+  L25 H13   0.888
+  L23 H 3   0.888
+  L25 H20   0.887
+  L22 H26   0.887
+  L24 H 6   0.887
+  L28 H29   0.886
+  L23 H 2   0.884
+  L25 H22   0.883
+  L25 H 9   0.883
+  L39 H 8   0.882
+  L27 H20   0.881
+  L27 H16   0.881
+  L31 H 0   0.881
+  L31 H37   0.881
+  L29 H16   0.881
+  L27 H22   0.880
+  L31 H32   0.880
+  L36 H34   0.880
+
+top-K heads, 5-fold CV on omnimath_gpt-5.1_none (heads picked inside each training fold)
+  K=  1   top 0.880   random 0.811
+  K=  5   top 0.886   random 0.865
+  K= 10   top 0.894   random 0.874
+  K= 20   top 0.891   random 0.876
+  K= 50   top 0.889   random 0.879
+  K=100   top 0.885   random 0.882

@@ -1,0 +1,46 @@
+
+aime_gpt-5.1_none: n=933, 47.9% wrong
+
+best head per layer (CV AUROC):
+L0:0.81  L1:0.84  L2:0.84  L3:0.86  L4:0.86  L5:0.86  L6:0.85  L7:0.86  L8:0.85  L9:0.87  L10:0.86  L11:0.86  L12:0.85  L13:0.85  L14:0.85  L15:0.86  L16:0.86  L17:0.86  L18:0.87  L19:0.87  L20:0.88  L21:0.88  L22:0.89  L23:0.90  L24:0.90  L25:0.90  L26:0.90  L27:0.90  L28:0.90  L29:0.90  L30:0.89  L31:0.90  L32:0.91  L33:0.89  L34:0.90  L35:0.89  L36:0.89  L37:0.89  L38:0.88  L39:0.89
+
+top 20 heads by CV AUROC
+  L32 H22   0.906
+  L25 H13   0.904
+  L25 H29   0.904
+  L27 H 0   0.902
+  L25 H22   0.902
+  L25 H 8   0.901
+  L27 H23   0.901
+  L27 H20   0.901
+  L25 H27   0.901
+  L25 H 9   0.900
+  L31 H 0   0.900
+  L25 H20   0.899
+  L25 H 5   0.899
+  L24 H 6   0.898
+  L26 H34   0.898
+  L23 H 1   0.898
+  L24 H35   0.897
+  L24 H31   0.897
+  L27 H 4   0.896
+  L28 H27   0.896
+
+top-K heads, 5-fold CV on aime_gpt-5.1_none (heads picked inside each training fold)
+  K=  1   top 0.894   random 0.824
+  K=  5   top 0.900   random 0.880
+  K= 10   top 0.896   random 0.889
+  K= 20   top 0.898   random 0.884
+  K= 50   top 0.896   random 0.886
+  K=100   top 0.897   random 0.889
+
+fresh_gpt-5.1_none: n=271, 68.6% wrong
+same heads matter on both sets? corr over 1024 heads = 0.871
+
+top-K heads, train aime_gpt-5.1_none -> test fresh_gpt-5.1_none
+  K=  1   top 0.849   random 0.749
+  K=  5   top 0.875   random 0.820
+  K= 10   top 0.873   random 0.845
+  K= 20   top 0.874   random 0.842
+  K= 50   top 0.875   random 0.838
+  K=100   top 0.877   random 0.842

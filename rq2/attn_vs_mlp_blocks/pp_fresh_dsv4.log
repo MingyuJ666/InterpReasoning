@@ -1,0 +1,31 @@
+[     2s] fresh_dsv4_s1 fresh_dsv4_s2 fresh_dsv4_s3 fresh_dsv4_s4 fresh_dsv4_s5: 1355 solutions of 271 problems, 0.628 wrong, layer 12, 36 layers, 1152 heads
+[    43s] fold 0 done; layer picked on training rows: attn 27, mlp 0
+[    84s] fold 1 done; layer picked on training rows: attn 22, mlp 19
+[   126s] fold 2 done; layer picked on training rows: attn 20, mlp 19
+[   167s] fold 3 done; layer picked on training rows: attn 19, mlp 0
+[   209s] fold 4 done; layer picked on training rows: attn 27, mlp 10
+[   222s] resid      pooled 0.818 [0.783,0.851]  within 0.646 [0.594,0.698]  problem 0.854 [0.807,0.896]
+[   235s] head20     pooled 0.851 [0.818,0.880]  within 0.712 [0.664,0.757]  problem 0.881 [0.836,0.921]
+[   248s] rand20     pooled 0.849 [0.817,0.879]  within 0.709 [0.664,0.756]  problem 0.880 [0.836,0.920]
+[   261s] attn_sum   pooled 0.818 [0.785,0.852]  within 0.655 [0.602,0.706]  problem 0.848 [0.801,0.892]
+[   274s] mlp_sum    pooled 0.822 [0.789,0.854]  within 0.650 [0.600,0.699]  problem 0.853 [0.807,0.896]
+[   287s] attn_best  pooled 0.821 [0.783,0.856]  within 0.686 [0.635,0.735]  problem 0.849 [0.797,0.895]
+[   300s] mlp_best   pooled 0.828 [0.792,0.860]  within 0.657 [0.606,0.707]  problem 0.867 [0.822,0.908]
+[   326s] diff attn_sum - mlp_sum: pooled -0.004 [-0.014,+0.006]  within +0.005 [-0.018,+0.027]  problem -0.005 [-0.018,+0.008]
+[   352s] diff attn_best - mlp_best: pooled -0.007 [-0.031,+0.015]  within +0.029 [-0.018,+0.076]  problem -0.019 [-0.052,+0.012]
+[   378s] diff head20 - mlp_best: pooled +0.023 [+0.003,+0.042]  within +0.055 [+0.009,+0.099]  problem +0.014 [-0.011,+0.039]
+[   404s] diff head20 - attn_best: pooled +0.030 [+0.012,+0.049]  within +0.026 [-0.010,+0.064]  problem +0.032 [+0.005,+0.062]
+[   430s] diff head20 - resid: pooled +0.032 [+0.007,+0.055]  within +0.066 [+0.016,+0.115]  problem +0.028 [-0.008,+0.061]
+[   456s] diff attn_sum - resid: pooled +0.000 [-0.014,+0.014]  within +0.009 [-0.022,+0.041]  problem -0.006 [-0.025,+0.013]
+[   482s] diff mlp_sum - resid: pooled +0.004 [-0.006,+0.013]  within +0.004 [-0.019,+0.029]  problem -0.001 [-0.014,+0.013]
+[   508s] diff head20 - rand20: pooled +0.002 [-0.014,+0.017]  within +0.003 [-0.041,+0.044]  problem +0.001 [-0.021,+0.024]
+[   509s] curve pooled  attn 0.82 0.81 0.83 0.80 0.80 0.81 0.80 0.79 0.79 0.82 0.82 0.82 0.80 0.81 0.81 0.80 0.81 0.83 0.83 0.84 0.81 0.83 0.83 0.82 0.84 0.84 0.81 0.84 0.83 0.81 0.82 0.82 0.83 0.80 0.82 0.82
+[   509s] curve pooled  mlp  0.82 0.81 0.83 0.81 0.81 0.82 0.81 0.81 0.80 0.81 0.82 0.84 0.80 0.80 0.80 0.82 0.82 0.82 0.82 0.84 0.82 0.83 0.85 0.84 0.85 0.84 0.84 0.84 0.84 0.84 0.83 0.85 0.84 0.84 0.82 0.83
+[   509s] curve pooled  attn - mlp: mean -0.009, attention higher in 8 of 36 layers
+[   509s] curve within  attn 0.65 0.64 0.66 0.64 0.60 0.62 0.63 0.64 0.61 0.63 0.66 0.64 0.63 0.62 0.64 0.65 0.66 0.67 0.67 0.69 0.66 0.66 0.69 0.67 0.69 0.70 0.65 0.70 0.70 0.70 0.69 0.69 0.68 0.66 0.69 0.70
+[   509s] curve within  mlp  0.65 0.67 0.67 0.65 0.64 0.64 0.65 0.65 0.62 0.65 0.65 0.68 0.62 0.62 0.64 0.65 0.67 0.66 0.67 0.70 0.68 0.69 0.70 0.70 0.72 0.71 0.72 0.69 0.71 0.69 0.70 0.71 0.69 0.70 0.69 0.70
+[   509s] curve within  attn - mlp: mean -0.013, attention higher in 10 of 36 layers
+[   509s] curve problem attn 0.87 0.87 0.87 0.84 0.86 0.86 0.84 0.82 0.83 0.85 0.86 0.87 0.82 0.85 0.83 0.84 0.84 0.85 0.86 0.86 0.84 0.85 0.86 0.86 0.87 0.86 0.85 0.88 0.86 0.85 0.87 0.86 0.88 0.83 0.86 0.84
+[   509s] curve problem mlp  0.87 0.86 0.88 0.85 0.86 0.86 0.85 0.84 0.84 0.85 0.85 0.87 0.83 0.85 0.82 0.84 0.85 0.86 0.85 0.87 0.85 0.86 0.88 0.87 0.87 0.86 0.87 0.87 0.87 0.88 0.85 0.89 0.89 0.89 0.87 0.87
+[   509s] curve problem attn - mlp: mean -0.008, attention higher in 9 of 36 layers
+[   509s] PARTS_PROBE_DONE

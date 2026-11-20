@@ -1,0 +1,25 @@
+[     5s] medxpertqa_gpt-5.1_none: 2450 solutions of 2450 problems, 0.575 wrong, layer 24, 36 layers, 1152 heads
+[    59s] fold 0 done; layer picked on training rows: attn 27, mlp 26
+[   114s] fold 1 done; layer picked on training rows: attn 25, mlp 21
+[   169s] fold 2 done; layer picked on training rows: attn 21, mlp 30
+[   224s] fold 3 done; layer picked on training rows: attn 25, mlp 27
+[   278s] fold 4 done; layer picked on training rows: attn 25, mlp 21
+[   284s] resid      pooled 0.683 [0.662,0.704]
+[   290s] head20     pooled 0.679 [0.657,0.700]
+[   297s] rand20     pooled 0.658 [0.637,0.680]
+[   303s] attn_sum   pooled 0.683 [0.661,0.705]
+[   309s] mlp_sum    pooled 0.671 [0.649,0.692]
+[   315s] attn_best  pooled 0.677 [0.657,0.699]
+[   322s] mlp_best   pooled 0.660 [0.639,0.682]
+[   334s] diff attn_sum - mlp_sum: pooled +0.012 [+0.001,+0.024]
+[   346s] diff attn_best - mlp_best: pooled +0.017 [-0.005,+0.039]
+[   358s] diff head20 - mlp_best: pooled +0.019 [-0.000,+0.038]
+[   370s] diff head20 - attn_best: pooled +0.002 [-0.018,+0.022]
+[   382s] diff head20 - resid: pooled -0.005 [-0.023,+0.013]
+[   394s] diff attn_sum - resid: pooled -0.000 [-0.014,+0.013]
+[   407s] diff mlp_sum - resid: pooled -0.012 [-0.026,+0.001]
+[   419s] diff head20 - rand20: pooled +0.021 [-0.001,+0.042]
+[   419s] curve pooled  attn 0.58 0.59 0.60 0.61 0.60 0.62 0.61 0.61 0.63 0.60 0.61 0.62 0.62 0.63 0.64 0.62 0.64 0.65 0.66 0.66 0.66 0.68 0.68 0.67 0.65 0.68 0.64 0.66 0.65 0.63 0.63 0.62 0.60 0.61 0.59 0.61
+[   419s] curve pooled  mlp  0.59 0.58 0.61 0.61 0.61 0.61 0.62 0.60 0.61 0.61 0.60 0.60 0.60 0.62 0.63 0.61 0.63 0.65 0.65 0.65 0.66 0.67 0.67 0.67 0.67 0.66 0.66 0.66 0.67 0.66 0.66 0.65 0.64 0.63 0.62 0.62
+[   419s] curve pooled  attn - mlp: mean -0.002, attention higher in 20 of 36 layers
+[   419s] PARTS_PROBE_DONE

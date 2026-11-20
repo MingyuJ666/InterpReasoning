@@ -1,0 +1,192 @@
+0/271 1s  T 553  batch 9  gpu 16 GB
+100/271 180s  T 856  batch 9  gpu 19 GB
+200/271 316s  T 1243  batch 9  gpu 19 GB
+saved out/fresh_dsv4s1_none/pk: 271 solutions, 60.9% wrong, 0 skipped, median tokens 1378, median question tokens 100, 414s
+PK_FEATS out/fresh_dsv4s1_none 22:21 saved out/fresh_dsv4s1_none/pk: 271 solutions, 60.9% wrong, 0 skipped, median tokens 1378, median question tokens 100, 414s
+0/271 1s  T 818  batch 9  gpu 16 GB
+100/271 146s  T 923  batch 9  gpu 19 GB
+200/271 306s  T 2341  batch 9  gpu 20 GB
+saved out/fresh_dsv4s2_none/pk: 271 solutions, 65.7% wrong, 0 skipped, median tokens 1424, median question tokens 100, 402s
+PK_FEATS out/fresh_dsv4s2_none 22:28 saved out/fresh_dsv4s2_none/pk: 271 solutions, 65.7% wrong, 0 skipped, median tokens 1424, median question tokens 100, 402s
+0/271 1s  T 432  batch 9  gpu 16 GB
+100/271 157s  T 840  batch 9  gpu 19 GB
+200/271 316s  T 974  batch 9  gpu 21 GB
+saved out/fresh_dsv4s3_none/pk: 271 solutions, 64.2% wrong, 0 skipped, median tokens 1450, median question tokens 100, 410s
+PK_FEATS out/fresh_dsv4s3_none 22:35 saved out/fresh_dsv4s3_none/pk: 271 solutions, 64.2% wrong, 0 skipped, median tokens 1450, median question tokens 100, 410s
+0/271 1s  T 511  batch 9  gpu 16 GB
+100/271 159s  T 868  batch 9  gpu 19 GB
+200/271 304s  T 979  batch 9  gpu 19 GB
+saved out/fresh_dsv4s4_none/pk: 271 solutions, 60.1% wrong, 0 skipped, median tokens 1419, median question tokens 100, 398s
+PK_FEATS out/fresh_dsv4s4_none 22:42 saved out/fresh_dsv4s4_none/pk: 271 solutions, 60.1% wrong, 0 skipped, median tokens 1419, median question tokens 100, 398s
+0/271 1s  T 532  batch 9  gpu 16 GB
+100/271 207s  T 1126  batch 9  gpu 22 GB
+200/271 340s  T 2014  batch 9  gpu 22 GB
+saved out/fresh_dsv4s5_none/pk: 271 solutions, 63.1% wrong, 0 skipped, median tokens 1388, median question tokens 100, 463s
+PK_FEATS out/fresh_dsv4s5_none 22:50 saved out/fresh_dsv4s5_none/pk: 271 solutions, 63.1% wrong, 0 skipped, median tokens 1388, median question tokens 100, 463s
+[     1s] 1355 solutions of 271 problems, 62.8% wrong, conditions ['clean', 'noQ@0', 'noQ@12', 'noQ@18', 'noQ@24', 'lastNoS@12', 'lastNoS@18', 'lastNoS@24', 'ctrl@0']; skipped 0; median tokens 1414, median question tokens 100
+[   117s] clean: probes done; mean layer of the reselected heads 23.7
+[   230s] noQ@0: probes done; mean layer of the reselected heads 21.7
+[   344s] noQ@12: probes done; mean layer of the reselected heads 23.5
+[   457s] noQ@18: probes done; mean layer of the reselected heads 25.1
+[   571s] noQ@24: probes done; mean layer of the reselected heads 24.6
+[   683s] lastNoS@12: probes done; mean layer of the reselected heads 6.0
+[   797s] lastNoS@18: probes done; mean layer of the reselected heads 8.5
+[   910s] lastNoS@24: probes done; mean layer of the reselected heads 15.7
+[  1021s] ctrl@0: probes done; mean layer of the reselected heads 21.2
+[  1313s] bootstrap done; 111 problems have both right and wrong solutions
+[  1313s] reselect|clean         pooled 0.849  within 0.710 | minus_ctrl pooled +0.009 [-0.004,+0.021] within +0.009 [-0.013,+0.031]
+[  1313s] refit|clean            pooled 0.849  within 0.710 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.009 [+0.001,+0.017] within +0.013 [-0.005,+0.031]
+[  1313s] transfer|clean         pooled 0.849  within 0.710 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.011 [+0.003,+0.019] within +0.007 [-0.009,+0.025]
+[  1313s] resid|clean            pooled 0.818  within 0.648 | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|noQ@0         pooled 0.856  within 0.700 | minus_clean pooled +0.007 [-0.009,+0.024] within -0.010 [-0.040,+0.020] | minus_ctrl pooled +0.016 [+0.000,+0.035] within -0.001 [-0.031,+0.029]
+[  1313s] refit|noQ@0            pooled 0.858  within 0.699 | minus_clean pooled +0.009 [-0.004,+0.025] within -0.011 [-0.035,+0.014] | minus_ctrl pooled +0.018 [+0.003,+0.035] within +0.002 [-0.028,+0.033]
+[  1313s] transfer|noQ@0         pooled 0.832  within 0.684 | minus_clean pooled -0.017 [-0.033,+0.000] within -0.026 [-0.051,-0.002] | minus_ctrl pooled -0.006 [-0.024,+0.012] within -0.018 [-0.045,+0.009]
+[  1313s] resid|noQ@0            pooled 0.824  within 0.653 | minus_clean pooled +0.006 [-0.006,+0.018] within +0.005 [-0.015,+0.024] | minus_ctrl pooled +0.009 [-0.006,+0.024] within -0.001 [-0.027,+0.025]
+[  1313s] reselect|noQ@12        pooled 0.853  within 0.708 | minus_clean pooled +0.005 [-0.008,+0.018] within -0.002 [-0.030,+0.023] | minus_ctrl pooled +0.014 [-0.001,+0.030] within +0.006 [-0.020,+0.034]
+[  1313s] refit|noQ@12           pooled 0.854  within 0.713 | minus_clean pooled +0.005 [-0.004,+0.016] within +0.003 [-0.015,+0.022] | minus_ctrl pooled +0.014 [+0.003,+0.027] within +0.016 [-0.008,+0.041]
+[  1313s] transfer|noQ@12        pooled 0.844  within 0.703 | minus_clean pooled -0.005 [-0.017,+0.010] within -0.007 [-0.025,+0.010] | minus_ctrl pooled +0.006 [-0.007,+0.021] within +0.001 [-0.022,+0.022]
+[  1313s] resid|noQ@12           pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|noQ@18        pooled 0.857  within 0.732 | minus_clean pooled +0.009 [+0.001,+0.016] within +0.023 [+0.004,+0.040] | minus_ctrl pooled +0.018 [+0.005,+0.031] within +0.031 [+0.007,+0.056]
+[  1313s] refit|noQ@18           pooled 0.853  within 0.721 | minus_clean pooled +0.005 [+0.000,+0.009] within +0.012 [-0.000,+0.024] | minus_ctrl pooled +0.013 [+0.005,+0.023] within +0.024 [+0.004,+0.045]
+[  1313s] transfer|noQ@18        pooled 0.850  within 0.705 | minus_clean pooled +0.001 [-0.004,+0.006] within -0.005 [-0.016,+0.006] | minus_ctrl pooled +0.012 [+0.003,+0.021] within +0.003 [-0.017,+0.021]
+[  1313s] resid|noQ@18           pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|noQ@24        pooled 0.853  within 0.714 | minus_clean pooled +0.004 [-0.001,+0.010] within +0.004 [-0.012,+0.019] | minus_ctrl pooled +0.014 [+0.000,+0.026] within +0.013 [-0.012,+0.038]
+[  1313s] refit|noQ@24           pooled 0.850  within 0.713 | minus_clean pooled +0.001 [-0.002,+0.004] within +0.004 [-0.002,+0.010] | minus_ctrl pooled +0.010 [+0.002,+0.018] within +0.016 [-0.002,+0.035]
+[  1313s] transfer|noQ@24        pooled 0.849  within 0.711 | minus_clean pooled +0.001 [-0.002,+0.003] within +0.001 [-0.004,+0.006] | minus_ctrl pooled +0.012 [+0.004,+0.019] within +0.008 [-0.009,+0.027]
+[  1313s] resid|noQ@24           pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|lastNoS@12    pooled 0.843  within 0.681 | minus_clean pooled -0.006 [-0.026,+0.017] within -0.029 [-0.070,+0.010] | minus_ctrl pooled +0.003 [-0.018,+0.028] within -0.020 [-0.057,+0.016]
+[  1313s] refit|lastNoS@12       pooled 0.779  within 0.586 | minus_clean pooled -0.069 [-0.099,-0.039] within -0.124 [-0.175,-0.072] | minus_ctrl pooled -0.060 [-0.090,-0.031] within -0.111 [-0.163,-0.055]
+[  1313s] transfer|lastNoS@12    pooled 0.577  within 0.561 | minus_clean pooled -0.271 [-0.322,-0.219] within -0.149 [-0.211,-0.086] | minus_ctrl pooled -0.260 [-0.310,-0.207] within -0.141 [-0.206,-0.078]
+[  1313s] resid|lastNoS@12       pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|lastNoS@18    pooled 0.845  within 0.693 | minus_clean pooled -0.004 [-0.022,+0.016] within -0.017 [-0.055,+0.019] | minus_ctrl pooled +0.006 [-0.013,+0.027] within -0.008 [-0.044,+0.028]
+[  1313s] refit|lastNoS@18       pooled 0.800  within 0.630 | minus_clean pooled -0.048 [-0.073,-0.025] within -0.079 [-0.129,-0.031] | minus_ctrl pooled -0.040 [-0.062,-0.017] within -0.067 [-0.118,-0.015]
+[  1313s] transfer|lastNoS@18    pooled 0.629  within 0.580 | minus_clean pooled -0.220 [-0.268,-0.173] within -0.130 [-0.185,-0.077] | minus_ctrl pooled -0.209 [-0.256,-0.161] within -0.123 [-0.183,-0.065]
+[  1313s] resid|lastNoS@18       pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|lastNoS@24    pooled 0.853  within 0.716 | minus_clean pooled +0.004 [-0.005,+0.014] within +0.006 [-0.015,+0.027] | minus_ctrl pooled +0.013 [+0.001,+0.027] within +0.015 [-0.011,+0.042]
+[  1313s] refit|lastNoS@24       pooled 0.851  within 0.733 | minus_clean pooled +0.002 [-0.009,+0.013] within +0.023 [+0.002,+0.044] | minus_ctrl pooled +0.011 [-0.000,+0.024] within +0.036 [+0.011,+0.063]
+[  1313s] transfer|lastNoS@24    pooled 0.677  within 0.644 | minus_clean pooled -0.171 [-0.217,-0.126] within -0.066 [-0.109,-0.021] | minus_ctrl pooled -0.160 [-0.207,-0.116] within -0.058 [-0.104,-0.012]
+[  1313s] resid|lastNoS@24       pooled 0.818  within 0.648 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.002 [-0.006,+0.014] within -0.006 [-0.025,+0.013]
+[  1313s] reselect|ctrl@0        pooled 0.840  within 0.701 | minus_clean pooled -0.009 [-0.021,+0.004] within -0.009 [-0.031,+0.013]
+[  1313s] refit|ctrl@0           pooled 0.840  within 0.697 | minus_clean pooled -0.009 [-0.017,-0.001] within -0.013 [-0.031,+0.005]
+[  1313s] transfer|ctrl@0        pooled 0.838  within 0.702 | minus_clean pooled -0.011 [-0.019,-0.003] within -0.007 [-0.025,+0.009]
+[  1313s] resid|ctrl@0           pooled 0.816  within 0.654 | minus_clean pooled -0.002 [-0.014,+0.006] within +0.006 [-0.013,+0.025]
+[  1313s] reselect|lastNoS@18 - reselect|noQ@18: within [-0.03959534569632739, -0.07750297108839768, -0.0020786871434164676]
+[  1313s] PK_EVAL_DONE
+0/933 1s  T 614  batch 9  gpu 16 GB
+100/933 115s  T 916  batch 9  gpu 19 GB
+200/933 229s  T 540  batch 9  gpu 19 GB
+300/933 359s  T 1091  batch 9  gpu 19 GB
+400/933 479s  T 963  batch 9  gpu 19 GB
+500/933 618s  T 1367  batch 9  gpu 19 GB
+600/933 773s  T 2493  batch 9  gpu 19 GB
+700/933 947s  T 1021  batch 9  gpu 19 GB
+800/933 1148s  T 1819  batch 9  gpu 20 GB
+900/933 1316s  T 1599  batch 9  gpu 20 GB
+saved out/aime_dsv4s1_none/pk: 933 solutions, 36.3% wrong, 0 skipped, median tokens 1302, median question tokens 94, 1382s
+PK_FEATS out/aime_dsv4s1_none 23:35 saved out/aime_dsv4s1_none/pk: 933 solutions, 36.3% wrong, 0 skipped, median tokens 1302, median question tokens 94, 1382s
+0/933 1s  T 838  batch 9  gpu 16 GB
+100/933 88s  T 1122  batch 9  gpu 18 GB
+200/933 198s  T 670  batch 9  gpu 19 GB
+300/933 346s  T 912  batch 9  gpu 19 GB
+400/933 471s  T 910  batch 9  gpu 19 GB
+500/933 624s  T 1129  batch 9  gpu 19 GB
+600/933 777s  T 2377  batch 9  gpu 19 GB
+700/933 956s  T 1033  batch 9  gpu 20 GB
+800/933 1129s  T 1725  batch 9  gpu 20 GB
+900/933 1289s  T 1151  batch 9  gpu 20 GB
+saved out/aime_dsv4s2_none/pk: 933 solutions, 34.6% wrong, 0 skipped, median tokens 1310, median question tokens 94, 1345s
+PK_FEATS out/aime_dsv4s2_none 23:58 saved out/aime_dsv4s2_none/pk: 933 solutions, 34.6% wrong, 0 skipped, median tokens 1310, median question tokens 94, 1345s
+0/933 1s  T 700  batch 9  gpu 16 GB
+100/933 105s  T 1159  batch 9  gpu 19 GB
+200/933 226s  T 595  batch 9  gpu 19 GB
+300/933 350s  T 1086  batch 9  gpu 19 GB
+400/933 472s  T 1041  batch 9  gpu 19 GB
+500/933 620s  T 1002  batch 9  gpu 19 GB
+600/933 789s  T 2833  batch 9  gpu 19 GB
+700/933 964s  T 920  batch 9  gpu 20 GB
+800/933 1123s  T 1213  batch 9  gpu 20 GB
+900/933 1308s  T 792  batch 9  gpu 20 GB
+saved out/aime_dsv4s3_none/pk: 933 solutions, 36.0% wrong, 0 skipped, median tokens 1319, median question tokens 94, 1379s
+PK_FEATS out/aime_dsv4s3_none 00:21 saved out/aime_dsv4s3_none/pk: 933 solutions, 36.0% wrong, 0 skipped, median tokens 1319, median question tokens 94, 1379s
+0/933 1s  T 747  batch 9  gpu 16 GB
+100/933 95s  T 1148  batch 9  gpu 18 GB
+200/933 205s  T 511  batch 9  gpu 18 GB
+300/933 342s  T 1055  batch 9  gpu 19 GB
+400/933 476s  T 941  batch 9  gpu 19 GB
+500/933 631s  T 1642  batch 9  gpu 19 GB
+600/933 776s  T 2476  batch 9  gpu 19 GB
+700/933 938s  T 987  batch 9  gpu 19 GB
+800/933 1142s  T 2218  batch 9  gpu 22 GB
+900/933 1301s  T 1457  batch 9  gpu 22 GB
+saved out/aime_dsv4s4_none/pk: 933 solutions, 36.2% wrong, 0 skipped, median tokens 1317, median question tokens 94, 1367s
+PK_FEATS out/aime_dsv4s4_none 00:44 saved out/aime_dsv4s4_none/pk: 933 solutions, 36.2% wrong, 0 skipped, median tokens 1317, median question tokens 94, 1367s
+0/933 1s  T 573  batch 9  gpu 16 GB
+100/933 90s  T 1142  batch 9  gpu 19 GB
+200/933 210s  T 633  batch 9  gpu 19 GB
+300/933 341s  T 1001  batch 9  gpu 19 GB
+400/933 464s  T 920  batch 9  gpu 19 GB
+500/933 631s  T 1511  batch 9  gpu 20 GB
+600/933 793s  T 3235  batch 8  gpu 20 GB
+700/933 937s  T 1803  batch 9  gpu 20 GB
+800/933 1133s  T 2192  batch 9  gpu 20 GB
+900/933 1337s  T 795  batch 9  gpu 22 GB
+saved out/aime_dsv4s5_none/pk: 933 solutions, 34.0% wrong, 0 skipped, median tokens 1340, median question tokens 94, 1410s
+PK_FEATS out/aime_dsv4s5_none 01:08 saved out/aime_dsv4s5_none/pk: 933 solutions, 34.0% wrong, 0 skipped, median tokens 1340, median question tokens 94, 1410s
+[     2s] 4665 solutions of 933 problems, 35.4% wrong, conditions ['clean', 'noQ@0', 'noQ@12', 'noQ@18', 'noQ@24', 'lastNoS@12', 'lastNoS@18', 'lastNoS@24', 'ctrl@0']; skipped 0; median tokens 1315, median question tokens 94
+[   203s] clean: probes done; mean layer of the reselected heads 23.4
+[   401s] noQ@0: probes done; mean layer of the reselected heads 24.1
+[   600s] noQ@12: probes done; mean layer of the reselected heads 24.0
+[   800s] noQ@18: probes done; mean layer of the reselected heads 22.9
+[  1000s] noQ@24: probes done; mean layer of the reselected heads 24.0
+[  1197s] lastNoS@12: probes done; mean layer of the reselected heads 6.0
+[  1397s] lastNoS@18: probes done; mean layer of the reselected heads 11.7
+[  1597s] lastNoS@24: probes done; mean layer of the reselected heads 21.7
+[  1797s] ctrl@0: probes done; mean layer of the reselected heads 24.3
+[  2386s] bootstrap done; 408 problems have both right and wrong solutions
+[  2386s] reselect|clean         pooled 0.883  within 0.751 | minus_ctrl pooled +0.009 [+0.002,+0.016] within +0.022 [+0.007,+0.037]
+[  2386s] refit|clean            pooled 0.883  within 0.751 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.009 [+0.003,+0.015] within +0.018 [+0.006,+0.030]
+[  2386s] transfer|clean         pooled 0.883  within 0.751 | minus_clean pooled +0.000 [+0.000,+0.000] within +0.000 [+0.000,+0.000] | minus_ctrl pooled +0.017 [+0.010,+0.023] within +0.015 [+0.004,+0.026]
+[  2386s] resid|clean            pooled 0.867  within 0.734 | minus_ctrl pooled +0.012 [+0.007,+0.017] within +0.019 [+0.008,+0.029]
+[  2386s] reselect|noQ@0         pooled 0.873  within 0.730 | minus_clean pooled -0.010 [-0.018,-0.001] within -0.022 [-0.041,-0.003] | minus_ctrl pooled -0.001 [-0.010,+0.008] within +0.000 [-0.020,+0.020]
+[  2386s] refit|noQ@0            pooled 0.865  within 0.704 | minus_clean pooled -0.018 [-0.026,-0.010] within -0.048 [-0.066,-0.030] | minus_ctrl pooled -0.009 [-0.018,-0.000] within -0.030 [-0.049,-0.012]
+[  2386s] transfer|noQ@0         pooled 0.831  within 0.683 | minus_clean pooled -0.052 [-0.063,-0.041] within -0.068 [-0.088,-0.048] | minus_ctrl pooled -0.036 [-0.048,-0.023] within -0.054 [-0.075,-0.032]
+[  2386s] resid|noQ@0            pooled 0.852  within 0.707 | minus_clean pooled -0.015 [-0.024,-0.006] within -0.026 [-0.045,-0.009] | minus_ctrl pooled -0.003 [-0.012,+0.007] within -0.008 [-0.028,+0.012]
+[  2386s] reselect|noQ@12        pooled 0.873  within 0.727 | minus_clean pooled -0.010 [-0.018,-0.003] within -0.024 [-0.041,-0.007] | minus_ctrl pooled -0.001 [-0.011,+0.007] within -0.002 [-0.021,+0.016]
+[  2386s] refit|noQ@12           pooled 0.871  within 0.720 | minus_clean pooled -0.012 [-0.019,-0.006] within -0.031 [-0.047,-0.017] | minus_ctrl pooled -0.003 [-0.012,+0.004] within -0.014 [-0.032,+0.004]
+[  2386s] transfer|noQ@12        pooled 0.856  within 0.693 | minus_clean pooled -0.027 [-0.035,-0.019] within -0.059 [-0.076,-0.043] | minus_ctrl pooled -0.010 [-0.021,-0.000] within -0.044 [-0.063,-0.026]
+[  2386s] resid|noQ@12           pooled 0.862  within 0.717 | minus_clean pooled -0.005 [-0.012,+0.002] within -0.016 [-0.031,-0.002] | minus_ctrl pooled +0.007 [-0.001,+0.015] within +0.002 [-0.016,+0.020]
+[  2386s] reselect|noQ@18        pooled 0.881  within 0.740 | minus_clean pooled -0.002 [-0.006,+0.003] within -0.011 [-0.021,-0.001] | minus_ctrl pooled +0.007 [-0.000,+0.015] within +0.011 [-0.006,+0.027]
+[  2386s] refit|noQ@18           pooled 0.881  within 0.748 | minus_clean pooled -0.002 [-0.006,+0.002] within -0.003 [-0.010,+0.004] | minus_ctrl pooled +0.007 [+0.001,+0.013] within +0.014 [+0.001,+0.027]
+[  2386s] transfer|noQ@18        pooled 0.880  within 0.741 | minus_clean pooled -0.003 [-0.007,+0.000] within -0.011 [-0.017,-0.004] | minus_ctrl pooled +0.013 [+0.006,+0.020] within +0.004 [-0.007,+0.015]
+[  2386s] resid|noQ@18           pooled 0.872  within 0.738 | minus_clean pooled +0.005 [-0.000,+0.010] within +0.004 [-0.008,+0.015] | minus_ctrl pooled +0.017 [+0.010,+0.024] within +0.023 [+0.007,+0.038]
+[  2386s] reselect|noQ@24        pooled 0.884  within 0.753 | minus_clean pooled +0.001 [-0.001,+0.004] within +0.002 [-0.005,+0.009] | minus_ctrl pooled +0.010 [+0.003,+0.018] within +0.024 [+0.009,+0.039]
+[  2386s] refit|noQ@24           pooled 0.883  within 0.751 | minus_clean pooled +0.000 [-0.001,+0.001] within -0.000 [-0.003,+0.002] | minus_ctrl pooled +0.009 [+0.004,+0.015] within +0.018 [+0.005,+0.030]
+[  2386s] transfer|noQ@24        pooled 0.884  within 0.749 | minus_clean pooled +0.001 [-0.000,+0.003] within -0.002 [-0.005,+0.000] | minus_ctrl pooled +0.018 [+0.011,+0.024] within +0.013 [+0.002,+0.024]
+[  2386s] resid|noQ@24           pooled 0.874  within 0.739 | minus_clean pooled +0.008 [+0.003,+0.012] within +0.005 [-0.003,+0.014] | minus_ctrl pooled +0.020 [+0.013,+0.026] within +0.024 [+0.010,+0.038]
+[  2386s] reselect|lastNoS@12    pooled 0.869  within 0.718 | minus_clean pooled -0.014 [-0.025,-0.002] within -0.033 [-0.059,-0.007] | minus_ctrl pooled -0.005 [-0.016,+0.007] within -0.011 [-0.039,+0.015]
+[  2386s] refit|lastNoS@12       pooled 0.776  within 0.602 | minus_clean pooled -0.107 [-0.125,-0.090] within -0.149 [-0.180,-0.120] | minus_ctrl pooled -0.099 [-0.117,-0.081] within -0.132 [-0.163,-0.102]
+[  2386s] transfer|lastNoS@12    pooled 0.585  within 0.511 | minus_clean pooled -0.298 [-0.327,-0.269] within -0.240 [-0.277,-0.205] | minus_ctrl pooled -0.281 [-0.311,-0.251] within -0.225 [-0.264,-0.189]
+[  2386s] resid|lastNoS@12       pooled 0.764  within 0.608 | minus_clean pooled -0.103 [-0.121,-0.085] within -0.126 [-0.157,-0.095] | minus_ctrl pooled -0.091 [-0.109,-0.073] within -0.107 [-0.138,-0.076]
+[  2386s] reselect|lastNoS@18    pooled 0.873  within 0.713 | minus_clean pooled -0.010 [-0.019,-0.001] within -0.038 [-0.060,-0.016] | minus_ctrl pooled -0.001 [-0.012,+0.010] within -0.016 [-0.040,+0.007]
+[  2386s] refit|lastNoS@18       pooled 0.830  within 0.669 | minus_clean pooled -0.053 [-0.066,-0.040] within -0.083 [-0.108,-0.059] | minus_ctrl pooled -0.044 [-0.057,-0.031] within -0.065 [-0.091,-0.042]
+[  2386s] transfer|lastNoS@18    pooled 0.593  within 0.524 | minus_clean pooled -0.290 [-0.317,-0.265] within -0.227 [-0.262,-0.194] | minus_ctrl pooled -0.273 [-0.301,-0.248] within -0.212 [-0.248,-0.178]
+[  2386s] resid|lastNoS@18       pooled 0.802  within 0.648 | minus_clean pooled -0.065 [-0.079,-0.050] within -0.086 [-0.109,-0.063] | minus_ctrl pooled -0.053 [-0.068,-0.038] within -0.067 [-0.091,-0.044]
+[  2386s] reselect|lastNoS@24    pooled 0.883  within 0.742 | minus_clean pooled -0.000 [-0.005,+0.004] within -0.010 [-0.020,+0.000] | minus_ctrl pooled +0.009 [+0.001,+0.016] within +0.012 [-0.004,+0.029]
+[  2386s] refit|lastNoS@24       pooled 0.877  within 0.743 | minus_clean pooled -0.006 [-0.010,-0.001] within -0.008 [-0.019,+0.002] | minus_ctrl pooled +0.003 [-0.004,+0.010] within +0.009 [-0.006,+0.025]
+[  2386s] transfer|lastNoS@24    pooled 0.790  within 0.683 | minus_clean pooled -0.093 [-0.110,-0.078] within -0.069 [-0.088,-0.049] | minus_ctrl pooled -0.077 [-0.093,-0.060] within -0.054 [-0.075,-0.032]
+[  2386s] resid|lastNoS@24       pooled 0.858  within 0.724 | minus_clean pooled -0.009 [-0.016,-0.002] within -0.010 [-0.022,+0.003] | minus_ctrl pooled +0.003 [-0.005,+0.012] within +0.009 [-0.007,+0.025]
+[  2386s] reselect|ctrl@0        pooled 0.874  within 0.729 | minus_clean pooled -0.009 [-0.016,-0.002] within -0.022 [-0.037,-0.007]
+[  2386s] refit|ctrl@0           pooled 0.874  within 0.734 | minus_clean pooled -0.009 [-0.015,-0.003] within -0.018 [-0.030,-0.006]
+[  2386s] transfer|ctrl@0        pooled 0.866  within 0.736 | minus_clean pooled -0.017 [-0.023,-0.010] within -0.015 [-0.026,-0.004]
+[  2386s] resid|ctrl@0           pooled 0.855  within 0.715 | minus_clean pooled -0.012 [-0.017,-0.007] within -0.019 [-0.029,-0.008]
+[  2386s] reselect|lastNoS@18 - reselect|noQ@18: within [-0.026403098488069765, -0.04838127351538099, -0.004847210094916112]
+[  2386s] PK_EVAL_DONE
+-rw-r--r-- 1 root root 702297666 Nov 19 01:38 pk_aime5.compact.npz
+-rw-r--r-- 1 root root     29549 Nov 19 01:48 pk_aime5.json
+-rw-r--r-- 1 root root   1428322 Nov 19 01:38 pk_aime5.scores.npz
+-rw-r--r-- 1 root root 271640186 Nov 18 23:07 pk_fresh5.compact.npz
+-rw-r--r-- 1 root root     28894 Nov 18 23:12 pk_fresh5.json
+-rw-r--r-- 1 root root    422082 Nov 18 23:07 pk_fresh5.scores.npz
+18G	out
+PK_ALL_DONE
+RC 0

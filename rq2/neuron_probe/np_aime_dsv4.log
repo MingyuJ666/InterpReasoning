@@ -1,0 +1,29 @@
+[     9s] aime_dsv4_s1 aime_dsv4_s2 aime_dsv4_s3 aime_dsv4_s4 aime_dsv4_s5: 4665 solutions of 933 problems, 0.354 wrong, 36 layers x 12288 neurons = 442368, 1152 heads
+[   189s] fold 0 done; best single neuron on training rows 0.783; layer picked 1
+[   356s] fold 1 done; best single neuron on training rows 0.777; layer picked 25
+[   532s] fold 2 done; best single neuron on training rows 0.777; layer picked 24
+[   702s] fold 3 done; best single neuron on training rows 0.781; layer picked 22
+[   877s] fold 4 done; best single neuron on training rows 0.786; layer picked 21
+[   906s] resid            pooled 0.867 [0.852,0.883]  within 0.733 [0.706,0.760]  problem 0.898 [0.877,0.917]
+[   934s] head20           pooled 0.883 [0.868,0.898]  within 0.749 [0.723,0.776]  problem 0.911 [0.892,0.930]
+[   963s] headrand20       pooled 0.870 [0.854,0.886]  within 0.716 [0.687,0.744]  problem 0.895 [0.874,0.915]
+[   991s] neuron20         pooled 0.849 [0.833,0.865]  within 0.668 [0.641,0.696]  problem 0.897 [0.877,0.917]
+[  1020s] neuron128        pooled 0.872 [0.857,0.886]  within 0.707 [0.681,0.733]  problem 0.906 [0.886,0.924]
+[  1048s] neuron512        pooled 0.885 [0.871,0.899]  within 0.731 [0.705,0.758]  problem 0.917 [0.899,0.933]
+[  1077s] neuron2560       pooled 0.881 [0.867,0.896]  within 0.732 [0.705,0.758]  problem 0.916 [0.897,0.933]
+[  1105s] neuronrand2560   pooled 0.874 [0.859,0.890]  within 0.733 [0.707,0.760]  problem 0.904 [0.884,0.923]
+[  1134s] neuronlayer_best pooled 0.864 [0.848,0.881]  within 0.711 [0.685,0.738]  problem 0.904 [0.885,0.924]
+[  1191s] diff neuron20 - head20: pooled -0.034 [-0.046,-0.022]  within -0.082 [-0.108,-0.056]  problem -0.014 [-0.029,+0.001]
+[  1247s] diff neuron128 - head20: pooled -0.011 [-0.021,-0.001]  within -0.042 [-0.064,-0.019]  problem -0.005 [-0.018,+0.007]
+[  1304s] diff neuron512 - head20: pooled +0.002 [-0.007,+0.010]  within -0.018 [-0.037,+0.001]  problem +0.006 [-0.005,+0.017]
+[  1360s] diff neuron2560 - head20: pooled -0.002 [-0.010,+0.006]  within -0.017 [-0.034,-0.000]  problem +0.005 [-0.004,+0.015]
+[  1417s] diff neuronlayer_best - head20: pooled -0.019 [-0.028,-0.009]  within -0.038 [-0.057,-0.020]  problem -0.006 [-0.019,+0.006]
+[  1473s] diff neuron2560 - neuronrand2560: pooled +0.007 [+0.000,+0.014]  within -0.002 [-0.017,+0.014]  problem +0.013 [+0.004,+0.021]
+[  1530s] diff head20 - headrand20: pooled +0.013 [+0.004,+0.022]  within +0.033 [+0.015,+0.052]  problem +0.015 [+0.004,+0.027]
+[  1586s] diff neuron2560 - resid: pooled +0.014 [+0.006,+0.022]  within -0.001 [-0.017,+0.014]  problem +0.019 [+0.009,+0.028]
+[  1642s] diff head20 - resid: pooled +0.016 [+0.007,+0.026]  within +0.017 [-0.001,+0.034]  problem +0.013 [+0.001,+0.024]
+[  1642s] single neuron, held-out AUROC: max 0.780, top 0.1% 0.720, top 1% 0.676, median 0.548; share above 0.6: 0.1513, above 0.7: 0.00302
+[  1642s] best neuron per layer 0.74 0.76 0.77 0.78 0.73 0.73 0.72 0.72 0.72 0.77 0.74 0.72 0.72 0.72 0.74 0.74 0.73 0.73 0.75 0.78 0.77 0.76 0.76 0.77 0.77 0.75 0.77 0.74 0.74 0.75 0.74 0.72 0.71 0.72 0.74 0.73
+[  1642s] layers of the 20 selected neurons (mean count per fold) 0 0 1 11 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 2 1 0 1 1 0 1 0 0 0 0 0 0 0 0 0
+[  1642s] layers of the 2560 selected neurons (mean count per fold) 22 126 56 477 27 37 14 8 24 20 17 15 10 12 15 24 32 32 57 148 175 157 172 183 147 112 83 79 73 42 41 31 29 18 19 29
+[  1642s] NEURON_PROBE_DONE

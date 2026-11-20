@@ -1,0 +1,15 @@
+== lexam: 4696 solutions; right 2378, knowledge 1431, reasoning 601, other 286, unlabelled wrong 0
+   probe        knowledge  reasoning
+   head20       0.811      0.844
+   head5        0.795      0.848
+   resid        0.803      0.840
+   neuron20     0.723      0.804
+   neuron128    0.751      0.824
+   neuron512    0.776      0.841
+   neuron2560   0.795      0.845
+   neuron5120   0.795      0.838
+   head20 - neuron20    on knowledge +0.088 [+0.073,+0.103]  on reasoning +0.039 [+0.021,+0.058]  reasoning minus knowledge -0.049 [-0.070,-0.028]
+   head20 - neuron128   on knowledge +0.059 [+0.046,+0.073]  on reasoning +0.019 [+0.002,+0.036]  reasoning minus knowledge -0.040 [-0.060,-0.021]
+   head20 - neuron512   on knowledge +0.034 [+0.023,+0.045]  on reasoning +0.002 [-0.013,+0.018]  reasoning minus knowledge -0.032 [-0.049,-0.015]
+   head20 - neuron2560  on knowledge +0.016 [+0.006,+0.025]  on reasoning -0.002 [-0.015,+0.011]  reasoning minus knowledge -0.017 [-0.032,-0.003]
+   head20 - neuron5120  on knowledge +0.015 [+0.006,+0.024]  on reasoning +0.005 [-0.008,+0.018]  reasoning minus knowledge -0.010 [-0.024,+0.004]

@@ -1,0 +1,39 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<02:19,  3.06it/s]Loading weights:  10%|▉         | 41/427 [00:00<00:03, 121.74it/s]Loading weights:  18%|█▊        | 76/427 [00:00<00:01, 186.92it/s]Loading weights:  24%|██▍       | 104/427 [00:00<00:01, 210.49it/s]Loading weights:  33%|███▎      | 143/427 [00:00<00:01, 261.23it/s]Loading weights:  41%|████      | 174/427 [00:00<00:00, 268.85it/s]Loading weights:  48%|████▊     | 207/427 [00:00<00:00, 284.63it/s]Loading weights:  59%|█████▉    | 253/427 [00:01<00:00, 320.73it/s]Loading weights:  68%|██████▊   | 292/427 [00:01<00:00, 338.71it/s]Loading weights:  77%|███████▋  | 328/427 [00:01<00:00, 341.95it/s]Loading weights:  85%|████████▌ | 364/427 [00:01<00:00, 308.39it/s]Loading weights:  93%|█████████▎| 397/427 [00:01<00:00, 309.90it/s]Loading weights: 100%|██████████| 427/427 [00:01<00:00, 256.80it/s]
+full-attention layers (index j -> model layer): {0: 3, 1: 7, 2: 11, 3: 15, 4: 19, 5: 23, 6: 27, 7: 31}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+fresh_gpt-5.1_none: n=271, 68.6% wrong
+
+best head per layer (CV AUROC):
+L0:0.79  L1:0.80  L2:0.81  L3:0.82  L4:0.84  L5:0.82  L6:0.82  L7:0.82
+
+top 20 heads by CV AUROC
+  L 4 H 0   0.835
+  L 4 H 8   0.835
+  L 4 H10   0.832
+  L 4 H13   0.830
+  L 4 H 9   0.829
+  L 4 H11   0.828
+  L 7 H12   0.825
+  L 3 H 0   0.825
+  L 3 H11   0.823
+  L 3 H 9   0.822
+  L 4 H 2   0.821
+  L 7 H15   0.819
+  L 7 H 4   0.818
+  L 3 H 7   0.818
+  L 3 H15   0.817
+  L 6 H14   0.816
+  L 3 H14   0.815
+  L 5 H10   0.815
+  L 7 H 9   0.812
+  L 3 H10   0.810
+
+top-K heads, 5-fold CV on fresh_gpt-5.1_none (heads picked inside each training fold)
+  K=  1   top 0.799   random 0.775
+  K=  5   top 0.805   random 0.788
+  K= 10   top 0.809   random 0.787
+  K= 20   top 0.812   random 0.795
+  K= 50   top 0.810   random 0.797
+  K=100   top 0.802   random 0.796

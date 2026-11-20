@@ -1,0 +1,16 @@
+[wslx] start 2026-11-03T00:26:50-08:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2285.72it/s]
+DL /home/haoming/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+saved 27107 steps -> out/aime_gpt-5.1_none/prefill_feats.npz
+Q3PREFILLED aime
+saved 6925 steps -> out/fresh_gpt-5.1_none/prefill_feats.npz
+Q3PREFILLED fresh
+saved 25236 steps -> out/omnimath_gpt-5.1_none/prefill_feats.npz
+Q3PREFILLED omnimath
+Q3PROBEDONE
+Q3HEAD1
+Q3HEAD2
+Q3HEAD3
+Q3HEAD4
+Q3ALLDONE
+[wslx] end 2026-11-03T02:29:36-08:00 exit=0

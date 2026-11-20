@@ -1,0 +1,16 @@
+rule: 1900 solutions, 520 wrong (27.4%)
+conclusion: 2180 solutions, 42 wrong (1.9%)
+   probe                rule   conclusion
+   head20              0.676        0.960
+   head5               0.681        0.954
+   resid               0.659        0.951
+   neuron20            0.616        0.943
+   neuron128           0.653        0.952
+   neuron512           0.693        0.962
+   neuron2560          0.686        0.960
+   neuron5120          0.677        0.963
+   head20 - neuron20    rule +0.060 [+0.031,+0.091]  conclusion +0.017 [-0.002,+0.042]  conclusion minus rule -0.043 [-0.078,-0.005]
+   head20 - neuron128   rule +0.023 [-0.004,+0.050]  conclusion +0.008 [-0.008,+0.024]  conclusion minus rule -0.015 [-0.045,+0.018]
+   head20 - neuron512   rule -0.017 [-0.040,+0.006]  conclusion -0.001 [-0.012,+0.008]  conclusion minus rule +0.015 [-0.010,+0.040]
+   head20 - neuron2560  rule -0.009 [-0.029,+0.010]  conclusion +0.000 [-0.010,+0.012]  conclusion minus rule +0.010 [-0.013,+0.032]
+   head20 - neuron5120  rule -0.000 [-0.019,+0.019]  conclusion -0.003 [-0.011,+0.005]  conclusion minus rule -0.003 [-0.023,+0.018]

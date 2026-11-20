@@ -1,0 +1,22 @@
+[     4s] medxpertqa_gpt-5.1_none: 2450 solutions of 2450 problems, 442368 neurons, 1152 heads x 128
+[    86s] fold 0 done
+[   164s] fold 1 done
+[   238s] fold 2 done
+[   302s] fold 3 done
+[   370s] fold 4 done
+[   381s] resid        inputs   4096  pooled 0.683 [0.662,0.704] | vs head20 +0.004 [-0.013,+0.021]
+[   397s] head1        inputs    128  pooled 0.630 [0.607,0.652] | vs head20 -0.050 [-0.072,-0.028] | vs resid -0.054 [-0.077,-0.031]
+[   413s] head2        inputs    256  pooled 0.661 [0.640,0.684] | vs head20 -0.018 [-0.037,+0.000] | vs resid -0.022 [-0.043,-0.001]
+[   429s] head5        inputs    640  pooled 0.682 [0.660,0.703] | vs head20 +0.003 [-0.012,+0.018] | vs resid -0.001 [-0.020,+0.017]
+[   447s] head10       inputs   1280  pooled 0.687 [0.665,0.707] | vs head20 +0.007 [-0.004,+0.018] | vs resid +0.004 [-0.014,+0.021]
+[   457s] head20       inputs   2560  pooled 0.680 [0.660,0.701] | vs resid -0.004 [-0.021,+0.013]
+[   475s] head50       inputs   6400  pooled 0.680 [0.658,0.699] | vs head20 +0.000 [-0.012,+0.012] | vs resid -0.004 [-0.020,+0.013]
+[   491s] head100      inputs  12800  pooled 0.683 [0.661,0.703] | vs head20 +0.003 [-0.010,+0.017] | vs resid -0.001 [-0.017,+0.015]
+[   507s] neuron20     inputs     20  pooled 0.613 [0.590,0.636] | vs head20 -0.067 [-0.090,-0.043] | vs resid -0.070 [-0.095,-0.047]
+[   523s] neuron128    inputs    128  pooled 0.624 [0.603,0.647] | vs head20 -0.055 [-0.077,-0.033] | vs resid -0.059 [-0.081,-0.037]
+[   540s] neuron512    inputs    512  pooled 0.638 [0.615,0.660] | vs head20 -0.042 [-0.063,-0.023] | vs resid -0.046 [-0.064,-0.027]
+[   559s] neuron2560   inputs   2560  pooled 0.654 [0.632,0.676] | vs head20 -0.025 [-0.044,-0.006] | vs resid -0.029 [-0.048,-0.011]
+[   577s] neuron5120   inputs   5120  pooled 0.664 [0.642,0.686] | vs head20 -0.015 [-0.033,+0.003] | vs resid -0.019 [-0.036,-0.002]
+[   593s] neuron10240  inputs  10240  pooled 0.663 [0.641,0.685] | vs head20 -0.016 [-0.034,+0.002] | vs resid -0.020 [-0.036,-0.003]
+[   608s] neuron20480  inputs  20480  pooled 0.663 [0.640,0.684] | vs head20 -0.017 [-0.035,+0.002] | vs resid -0.021 [-0.037,-0.004]
+[   608s] SWEEP_DONE

@@ -1,0 +1,16 @@
+knowledge: 744 solutions, 354 wrong (47.6%)
+reasoning: 800 solutions, 159 wrong (19.9%)
+   probe           knowledge    reasoning
+   head20              0.944        0.851
+   head5               0.945        0.866
+   resid               0.941        0.848
+   neuron20            0.932        0.815
+   neuron128           0.942        0.840
+   neuron512           0.944        0.859
+   neuron2560          0.942        0.861
+   neuron5120          0.941        0.860
+   head20 - neuron20    knowledge +0.012 [+0.002,+0.022]  reasoning +0.036 [+0.006,+0.066]  reasoning minus knowledge +0.024 [-0.008,+0.056]
+   head20 - neuron128   knowledge +0.002 [-0.006,+0.010]  reasoning +0.012 [-0.014,+0.040]  reasoning minus knowledge +0.010 [-0.018,+0.038]
+   head20 - neuron512   knowledge -0.001 [-0.007,+0.007]  reasoning -0.008 [-0.031,+0.015]  reasoning minus knowledge -0.007 [-0.031,+0.017]
+   head20 - neuron2560  knowledge +0.001 [-0.005,+0.008]  reasoning -0.010 [-0.027,+0.008]  reasoning minus knowledge -0.011 [-0.029,+0.007]
+   head20 - neuron5120  knowledge +0.002 [-0.004,+0.009]  reasoning -0.008 [-0.027,+0.009]  reasoning minus knowledge -0.011 [-0.031,+0.008]

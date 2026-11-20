@@ -1,0 +1,26 @@
+== medxpertqa: 2450 solutions; right 1042, knowledge 719, reasoning 544, other 145, unlabelled wrong 0
+   probe        knowledge  reasoning
+   head20       0.657      0.696
+   head5        0.657      0.701
+   resid        0.655      0.708
+   neuron20     0.590      0.633
+   neuron128    0.602      0.642
+   neuron512    0.608      0.659
+   neuron2560   0.628      0.672
+   neuron5120   0.639      0.683
+   head20 - neuron20    on knowledge +0.068 [+0.039,+0.097]  on reasoning +0.062 [+0.031,+0.095]  reasoning minus knowledge -0.006 [-0.040,+0.029]
+   head20 - neuron128   on knowledge +0.056 [+0.030,+0.082]  on reasoning +0.053 [+0.025,+0.083]  reasoning minus knowledge -0.002 [-0.034,+0.029]
+   head20 - neuron512   on knowledge +0.050 [+0.025,+0.075]  on reasoning +0.037 [+0.011,+0.064]  reasoning minus knowledge -0.013 [-0.043,+0.016]
+   head20 - neuron2560  on knowledge +0.030 [+0.007,+0.053]  on reasoning +0.024 [-0.000,+0.048]  reasoning minus knowledge -0.006 [-0.033,+0.021]
+   head20 - neuron5120  on knowledge +0.019 [-0.003,+0.041]  on reasoning +0.013 [-0.012,+0.037]  reasoning minus knowledge -0.006 [-0.031,+0.019]
+   by the dataset's own question type (AUROC wrong vs right inside each type):
+   head20       Understanding 0.713 (n=589)  Reasoning 0.668 (n=1861)
+   resid        Understanding 0.715 (n=589)  Reasoning 0.673 (n=1861)
+   neuron20     Understanding 0.636 (n=589)  Reasoning 0.605 (n=1861)
+   neuron128    Understanding 0.644 (n=589)  Reasoning 0.618 (n=1861)
+   neuron512    Understanding 0.653 (n=589)  Reasoning 0.632 (n=1861)
+   neuron2560   Understanding 0.665 (n=589)  Reasoning 0.651 (n=1861)
+   neuron5120   Understanding 0.689 (n=589)  Reasoning 0.656 (n=1861)
+   head20 - neuron512: Understanding +0.061 [+0.017,+0.104]  Reasoning +0.036 [+0.014,+0.060]  Reasoning minus Understanding -0.024 [-0.076,+0.025]
+   head20 - neuron2560: Understanding +0.049 [+0.010,+0.086]  Reasoning +0.018 [-0.003,+0.040]  Reasoning minus Understanding -0.031 [-0.074,+0.014]
+   head20 - neuron5120: Understanding +0.024 [-0.017,+0.062]  Reasoning +0.012 [-0.009,+0.033]  Reasoning minus Understanding -0.012 [-0.056,+0.034]

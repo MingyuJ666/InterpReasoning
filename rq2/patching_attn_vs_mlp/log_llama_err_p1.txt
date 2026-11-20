@@ -1,0 +1,70 @@
+margins 0 1s
+margins 300 41s
+margins 600 89s
+margins 900 147s
+margins 1200 206s
+llama: 558 of 1203 pairs with delta change >= 1.5 (p1); median delta clean -4.25, planted -2.25
+10 290s
+20 364s
+30 438s
+40 517s
+50 587s
+60 666s
+70 740s
+80 815s
+90 895s
+100 956s
+110 1041s
+120 1104s
+
+== e10_llama_err_p1: 120 pairs, median base -4.25, donor 1.00
+-- denoise edit (120 pairs, median 1 tokens); both blocks, all layers: 0.99
+   attn L0-3 +0.00  L4-7 +0.00  L8-11 +0.02  L12-15 +0.00  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.06
+   mlp  L0-3 +0.95  L4-7 +0.08  L8-11 +0.07  L12-15 +0.00  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.98
+   attn - mlp L0-3: -0.94 [-0.96,-0.93]
+   attn - mlp all: -0.90 [-0.92,-0.83]
+-- denoise local (120 pairs, median 4 tokens); both blocks, all layers: 1.00
+   attn L0-3 +0.00  L4-7 +0.02  L8-11 +0.07  L12-15 +0.03  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.38
+   mlp  L0-3 +0.95  L4-7 +0.09  L8-11 +0.11  L12-15 +0.03  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.99
+   attn - mlp L0-3: -0.96 [-0.96,-0.93]
+   attn - mlp all: -0.57 [-0.74,-0.34]
+-- denoise mid (120 pairs, median 60 tokens); both blocks, all layers: 0.94
+   attn L0-3 +0.00  L4-7 +0.04  L8-11 +0.50  L12-15 +0.50  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.94
+   mlp  L0-3 +0.00  L4-7 +0.00  L8-11 +0.15  L12-15 +0.17  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.50
+   attn - mlp L8-11: +0.24 [+0.14,+0.36]
+   attn - mlp L12-15: +0.29 [+0.26,+0.33]
+   attn - mlp all: +0.31 [+0.26,+0.36]
+-- denoise tail (120 pairs, median 22 tokens); both blocks, all layers: 1.00
+   attn L0-3 +0.00  L4-7 +0.00  L8-11 +0.04  L12-15 +0.96  L16-19 +0.44  L20-23 +0.09  L24-27 +0.29  L28-31 +0.10  all +1.00
+   mlp  L0-3 +0.00  L4-7 +0.00  L8-11 -0.01  L12-15 +0.53  L16-19 +0.67  L20-23 +0.32  L24-27 +0.05  L28-31 +0.42  all +1.00
+   attn - mlp L12-15: +0.43 [+0.42,+0.44]
+   attn - mlp L16-19: -0.22 [-0.24,-0.21]
+   attn - mlp L20-23: -0.25 [-0.26,-0.22]
+   attn - mlp L24-27: +0.25 [+0.24,+0.26]
+   attn - mlp L28-31: -0.33 [-0.34,-0.31]
+   attn - mlp all: +0.00 [-0.01,+0.00]
+-- noise edit (120 pairs, median 1 tokens); both blocks, all layers: 1.00
+   attn L0-3 +0.00  L4-7 +0.00  L8-11 +0.01  L12-15 +0.00  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.04
+   mlp  L0-3 +1.00  L4-7 +0.26  L8-11 +0.09  L12-15 +0.01  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +1.00
+   attn - mlp L0-3: -0.99 [-1.00,-0.98]
+   attn - mlp L4-7: -0.21 [-0.26,-0.16]
+   attn - mlp all: -0.95 [-0.97,-0.89]
+-- noise local (120 pairs, median 4 tokens); both blocks, all layers: 1.00
+   attn L0-3 +0.04  L4-7 +0.12  L8-11 +0.07  L12-15 +0.03  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.72
+   mlp  L0-3 +1.00  L4-7 +0.25  L8-11 +0.14  L12-15 +0.02  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +1.00
+   attn - mlp L0-3: -0.95 [-0.97,-0.93]
+   attn - mlp all: -0.29 [-0.53,-0.12]
+-- noise mid (120 pairs, median 60 tokens); both blocks, all layers: 0.88
+   attn L0-3 +0.00  L4-7 +0.06  L8-11 +0.55  L12-15 +0.52  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.88
+   mlp  L0-3 +0.00  L4-7 +0.04  L8-11 +0.48  L12-15 +0.45  L16-19 +0.00  L20-23 +0.00  L24-27 +0.00  L28-31 +0.00  all +0.76
+   attn - mlp all: +0.09 [+0.06,+0.12]
+-- noise tail (120 pairs, median 22 tokens); both blocks, all layers: 1.00
+   attn L0-3 +0.00  L4-7 +0.00  L8-11 +0.03  L12-15 +0.94  L16-19 +0.37  L20-23 +0.07  L24-27 +0.23  L28-31 +0.05  all +1.00
+   mlp  L0-3 +0.00  L4-7 +0.00  L8-11 -0.00  L12-15 +0.57  L16-19 +0.61  L20-23 +0.26  L24-27 +0.04  L28-31 +0.38  all +0.97
+   attn - mlp L12-15: +0.37 [+0.35,+0.40]
+   attn - mlp L16-19: -0.25 [-0.27,-0.24]
+   attn - mlp L20-23: -0.18 [-0.19,-0.18]
+   attn - mlp L24-27: +0.19 [+0.18,+0.20]
+   attn - mlp L28-31: -0.33 [-0.35,-0.32]
+   attn - mlp all: +0.03 [+0.02,+0.03]
+E10_DONE 1109s

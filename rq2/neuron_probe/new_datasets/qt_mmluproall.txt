@@ -1,0 +1,18 @@
+answers that could not be parsed (counted wrong): 294 -> excluded below
+subject     n/wrong        head1      head5     head20   neuron20  neuron128  neuron512 neuron2560 neuron5120      resid
+history      370/ 93      0.611      0.681      0.660      0.631      0.649      0.658      0.675      0.656      0.648
+psychology   775/128      0.793      0.822      0.794      0.814      0.838      0.822      0.799      0.801      0.814
+biology      705/ 56      0.798      0.842      0.846      0.829      0.843      0.845      0.856      0.848      0.834
+law         1035/340      0.663      0.679      0.684      0.615      0.647      0.656      0.671      0.667      0.681
+health       798/155      0.746      0.784      0.762      0.694      0.735      0.768      0.790      0.770      0.749
+philosophy   485/ 90      0.705      0.719      0.714      0.696      0.682      0.710      0.690      0.681      0.671
+KNOWLEDGE   4168/862      0.753      0.778      0.766      0.737      0.758      0.768      0.772      0.763      0.761
+math        1275/ 83      0.844      0.860      0.829      0.841      0.837      0.826      0.843      0.833      0.840
+physics     1258/145      0.809      0.843      0.850      0.793      0.801      0.840      0.835      0.829      0.818
+engineering  938/225      0.834      0.870      0.863      0.821      0.855      0.877      0.865      0.862      0.865
+REASONING   3471/453      0.847      0.874      0.867      0.840      0.853      0.869      0.867      0.861      0.861
+head20 - neuron20    knowledge +0.029 [+0.012,+0.047]  reasoning +0.027 [+0.011,+0.043]  reasoning minus knowledge -0.002 [-0.026,+0.020]
+head20 - neuron128   knowledge +0.008 [-0.007,+0.023]  reasoning +0.014 [-0.002,+0.030]  reasoning minus knowledge +0.006 [-0.015,+0.027]
+head20 - neuron512   knowledge -0.002 [-0.016,+0.012]  reasoning -0.002 [-0.015,+0.011]  reasoning minus knowledge +0.000 [-0.018,+0.019]
+head20 - neuron2560  knowledge -0.006 [-0.018,+0.007]  reasoning -0.000 [-0.012,+0.012]  reasoning minus knowledge +0.006 [-0.011,+0.024]
+head20 - neuron5120  knowledge +0.003 [-0.010,+0.015]  reasoning +0.006 [-0.006,+0.017]  reasoning minus knowledge +0.003 [-0.014,+0.021]

@@ -1,0 +1,15 @@
+== aime: 933 solutions; right 486, knowledge 135, reasoning 302, other 10, unlabelled wrong 0
+   probe        knowledge  reasoning
+   head20       0.901      0.877
+   head5        0.908      0.882
+   resid        0.903      0.869
+   neuron20     0.883      0.870
+   neuron128    0.907      0.884
+   neuron512    0.910      0.884
+   neuron2560   0.903      0.880
+   neuron5120   0.899      0.874
+   head20 - neuron20    on knowledge +0.018 [-0.003,+0.041]  on reasoning +0.006 [-0.009,+0.022]  reasoning minus knowledge -0.012 [-0.039,+0.012]
+   head20 - neuron128   on knowledge -0.006 [-0.024,+0.013]  on reasoning -0.008 [-0.022,+0.007]  reasoning minus knowledge -0.002 [-0.023,+0.019]
+   head20 - neuron512   on knowledge -0.009 [-0.029,+0.010]  on reasoning -0.007 [-0.021,+0.006]  reasoning minus knowledge +0.001 [-0.020,+0.024]
+   head20 - neuron2560  on knowledge -0.001 [-0.025,+0.024]  on reasoning -0.003 [-0.015,+0.009]  reasoning minus knowledge -0.002 [-0.028,+0.023]
+   head20 - neuron5120  on knowledge +0.002 [-0.020,+0.026]  on reasoning +0.003 [-0.009,+0.015]  reasoning minus knowledge +0.001 [-0.024,+0.024]

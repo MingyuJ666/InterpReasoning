@@ -1,0 +1,13 @@
+aime_gpt-5.1_none [probe_head_step]: K=5, n=933
+  0.0  top 0.705  resid(C=.01) 0.664  resid(best C=0.001) 0.711  | resid by C: 0.711 0.688 0.664 0.649 0.640
+  0.1  top 0.679  resid(C=.01) 0.652  resid(best C=0.001) 0.662  | resid by C: 0.662 0.658 0.652 0.647 0.644
+  0.2  top 0.677  resid(C=.01) 0.629  resid(best C=0.001) 0.653  | resid by C: 0.653 0.641 0.629 0.622 0.617
+  0.3  top 0.702  resid(C=.01) 0.653  resid(best C=0.001) 0.669  | resid by C: 0.669 0.664 0.653 0.645 0.638
+  0.4  top 0.702  resid(C=.01) 0.665  resid(best C=0.001) 0.684  | resid by C: 0.684 0.673 0.665 0.660 0.657
+  0.5  top 0.722  resid(C=.01) 0.734  resid(best C=0.001) 0.748  | resid by C: 0.748 0.742 0.734 0.728 0.725
+  0.6  top 0.751  resid(C=.01) 0.755  resid(best C=0.001) 0.767  | resid by C: 0.767 0.761 0.755 0.750 0.747
+  0.7  top 0.750  resid(C=.01) 0.761  resid(best C=0.001) 0.781  | resid by C: 0.781 0.771 0.761 0.754 0.750
+  0.8  top 0.777  resid(C=.01) 0.803  resid(best C=0.001) 0.808  | resid by C: 0.808 0.807 0.803 0.799 0.796
+  0.9  top 0.820  resid(C=.01) 0.815  resid(best C=0.001) 0.831  | resid by C: 0.831 0.824 0.815 0.809 0.804
+POOLED mean over 0.0-0.9, top-K vs resid C=0.01: +0.015 [+0.006,+0.025] *   (points >0: 6/10)
+POOLED mean over 0.0-0.9, top-K vs resid hindsight-best C: -0.003 [-0.013,+0.006]   (points >0: 4/10)

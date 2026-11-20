@@ -1,0 +1,50 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<00:56,  7.50it/s]Loading weights:   0%|          | 2/427 [00:00<01:05,  6.46it/s]Loading weights:  10%|▉         | 41/427 [00:00<00:02, 140.26it/s]Loading weights:  17%|█▋        | 74/427 [00:00<00:01, 203.10it/s]Loading weights:  25%|██▌       | 107/427 [00:00<00:01, 242.28it/s]Loading weights:  35%|███▍      | 148/427 [00:00<00:00, 288.90it/s]Loading weights:  44%|████▎     | 186/427 [00:00<00:00, 314.82it/s]Loading weights:  52%|█████▏    | 224/427 [00:00<00:00, 333.09it/s]Loading weights:  61%|██████    | 259/427 [00:01<00:00, 321.92it/s]Loading weights:  71%|███████   | 303/427 [00:01<00:00, 352.15it/s]Loading weights:  80%|███████▉  | 340/427 [00:01<00:00, 354.63it/s]Loading weights:  88%|████████▊ | 376/427 [00:01<00:00, 351.06it/s]Loading weights:  97%|█████████▋| 413/427 [00:01<00:00, 345.54it/s]Loading weights: 100%|██████████| 427/427 [00:01<00:00, 285.98it/s]
+full-attention layers (index j -> model layer): {0: 3, 1: 7, 2: 11, 3: 15, 4: 19, 5: 23, 6: 27, 7: 31}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+aime_gpt-5.1_none: n=933, 47.9% wrong
+
+best head per layer (CV AUROC):
+L0:0.85  L1:0.86  L2:0.86  L3:0.90  L4:0.91  L5:0.90  L6:0.90  L7:0.90
+
+top 20 heads by CV AUROC
+  L 4 H 8   0.907
+  L 4 H 9   0.906
+  L 4 H13   0.905
+  L 7 H 9   0.904
+  L 3 H11   0.904
+  L 5 H 8   0.904
+  L 4 H11   0.903
+  L 4 H10   0.901
+  L 4 H 7   0.899
+  L 7 H14   0.899
+  L 6 H 2   0.899
+  L 7 H15   0.898
+  L 5 H10   0.897
+  L 7 H10   0.895
+  L 4 H 2   0.895
+  L 7 H12   0.895
+  L 4 H 0   0.895
+  L 3 H14   0.895
+  L 7 H 8   0.894
+  L 7 H 6   0.894
+
+top-K heads, 5-fold CV on aime_gpt-5.1_none (heads picked inside each training fold)
+  K=  1   top 0.899   random 0.871
+  K=  5   top 0.909   random 0.889
+  K= 10   top 0.901   random 0.885
+  K= 20   top 0.897   random 0.889
+  K= 50   top 0.894   random 0.887
+  K=100   top 0.892   random 0.888
+
+omnimath_gpt-5.1_none: n=1000, 48.3% wrong
+same heads matter on both sets? corr over 1024 heads = 0.752
+
+top-K heads, train aime_gpt-5.1_none -> test omnimath_gpt-5.1_none
+  K=  1   top 0.897   random 0.845
+  K=  5   top 0.872   random 0.841
+  K= 10   top 0.867   random 0.850
+  K= 20   top 0.854   random 0.840
+  K= 50   top 0.859   random 0.851
+  K=100   top 0.855   random 0.850

@@ -1,0 +1,37 @@
+
+== trajectory-level CV on omnimath_gpt-5.1_none: 1000 rows, 483 wrong (48.3%), 1000 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+answer-invalid rule                -    0.552  0.511  1.000
+n_steps (raw score)                -    0.572  0.557  0.890
+nll_mean@final (raw score)         -    0.490  0.491  0.959
+ent_mean@final (raw score)         -    0.726  0.740  0.878
+nll_mean@avg (raw score)           -    0.690  0.670  0.867
+ent_mean@avg (raw score)           -    0.811  0.777  0.656
+hidden_last@final L0             0.507  0.515  0.498  0.986
+hidden_last@final L4             0.754  0.824  0.793  0.576
+hidden_last@final L8             0.758  0.841  0.825  0.561
+hidden_last@final L12            0.766  0.845  0.830  0.611
+hidden_last@final L16            0.766  0.841  0.829  0.613
+hidden_last@final L20            0.795  0.870  0.865  0.553
+hidden_last@final L24            0.809  0.881  0.872  0.507
+hidden_last@final L28            0.790  0.876  0.868  0.538
+hidden_last@final L32            0.778  0.868  0.860  0.571
+hidden_last@final L36            0.778  0.860  0.848  0.586
+
+== step-level CV on omnimath_gpt-5.1_none: 25236 rows, 13666 wrong (54.2%), 1000 problems ==
+features                         ACC    AUROC  AUPR   FPR@95
+rel_pos (raw score)                -    0.500  0.537  0.945
+nll_mean (raw score)               -    0.583  0.602  0.935
+nll_max (raw score)                -    0.541  0.559  0.935
+ent_mean (raw score)               -    0.633  0.671  0.915
+nll+ent+pos (LR)                 0.598  0.643  0.675  0.916
+hidden_last L0                   0.530  0.538  0.589  0.958
+hidden_last L4                   0.631  0.669  0.678  0.890
+hidden_last L8                   0.617  0.657  0.668  0.883
+hidden_last L12                  0.616  0.656  0.664  0.849
+hidden_last L16                  0.614  0.660  0.669  0.837
+hidden_last L20                  0.635  0.682  0.690  0.822
+hidden_last L24                  0.646  0.695  0.704  0.800
+hidden_last L28                  0.646  0.700  0.711  0.798
+hidden_last L32                  0.638  0.689  0.698  0.809
+hidden_last L36                  0.643  0.696  0.707  0.792
