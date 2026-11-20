@@ -1,0 +1,32 @@
+labels replaced from lab/raw/fresh.jsonl: 0 differ
+[     0s] fresh_gpt-5.1_none: 271 solutions of 271 problems, 442368 neurons, 1152 heads x 128
+[    11s] fold 0 done
+[    26s] fold 1 done
+[    40s] fold 2 done
+[    60s] fold 3 done
+[    75s] fold 4 done
+[    84s] resid        inputs   4096  pooled 0.772 [0.714,0.830] | vs head20 -0.041 [-0.094,+0.009]
+[   100s] head1        inputs    128  pooled 0.810 [0.749,0.867] | vs head20 -0.004 [-0.040,+0.030] | vs resid +0.038 [-0.024,+0.099]
+[   115s] head2        inputs    256  pooled 0.796 [0.736,0.856] | vs head20 -0.017 [-0.045,+0.010] | vs resid +0.024 [-0.033,+0.082]
+[   133s] head5        inputs    640  pooled 0.799 [0.743,0.855] | vs head20 -0.014 [-0.041,+0.012] | vs resid +0.027 [-0.024,+0.078]
+[   144s] head10       inputs   1280  pooled 0.806 [0.749,0.861] | vs head20 -0.008 [-0.027,+0.011] | vs resid +0.033 [-0.017,+0.084]
+[   149s] head20       inputs   2560  pooled 0.813 [0.756,0.870] | vs resid +0.041 [-0.009,+0.094]
+[   161s] head50       inputs   6400  pooled 0.818 [0.763,0.872] | vs head20 +0.005 [-0.012,+0.021] | vs resid +0.046 [+0.001,+0.092]
+[   172s] head100      inputs  12800  pooled 0.810 [0.754,0.864] | vs head20 -0.004 [-0.024,+0.016] | vs resid +0.038 [-0.006,+0.082]
+[   186s] neuron20     inputs     20  pooled 0.779 [0.716,0.836] | vs head20 -0.035 [-0.076,+0.003] | vs resid +0.007 [-0.042,+0.055]
+[   199s] neuron128    inputs    128  pooled 0.794 [0.735,0.853] | vs head20 -0.019 [-0.055,+0.015] | vs resid +0.022 [-0.019,+0.066]
+[   210s] neuron512    inputs    512  pooled 0.797 [0.739,0.854] | vs head20 -0.016 [-0.053,+0.016] | vs resid +0.025 [-0.013,+0.065]
+[   219s] neuron2560   inputs   2560  pooled 0.801 [0.743,0.856] | vs head20 -0.012 [-0.052,+0.024] | vs resid +0.029 [-0.007,+0.064]
+[   232s] neuron5120   inputs   5120  pooled 0.807 [0.748,0.860] | vs head20 -0.007 [-0.048,+0.030] | vs resid +0.034 [-0.001,+0.070]
+[   243s] neuron10240  inputs  10240  pooled 0.807 [0.748,0.861] | vs head20 -0.006 [-0.049,+0.029] | vs resid +0.035 [-0.000,+0.070]
+[   252s] neuron20480  inputs  20480  pooled 0.809 [0.750,0.862] | vs head20 -0.005 [-0.048,+0.031] | vs resid +0.037 [+0.002,+0.071]
+[   264s] headrand20   inputs   2560  pooled 0.799 [0.744,0.854] | vs head20 -0.014 [-0.054,+0.025] | vs resid +0.027 [-0.017,+0.073]
+[   275s] head20b      inputs   2560  pooled 0.807 [0.753,0.861] | vs head20 -0.006 [-0.036,+0.021] | vs resid +0.035 [-0.007,+0.078]
+[   289s] neuronrand2560 inputs   2560  pooled 0.804 [0.746,0.857] | vs head20 -0.010 [-0.052,+0.029] | vs resid +0.031 [-0.006,+0.068]
+[   303s] head20+neuron2560 inputs   5120  pooled 0.814 [0.756,0.868] | vs head20 +0.000 [-0.029,+0.027] | vs resid +0.041 [+0.004,+0.080]
+[   308s] head20 - headrand20: +0.014 [-0.025,+0.054]
+[   312s] neuron2560 - neuronrand2560: -0.002 [-0.023,+0.018]
+[   315s] head20+neuron2560 - head20: +0.000 [-0.029,+0.027]
+[   319s] neuron2560 - resid: +0.029 [-0.007,+0.064]
+[   319s] within-class correlation: {'head20~neuron2560': 0.8449176300021364, 'head20~head20b': 0.8909122561234117}
+[   319s] SWEEP_DONE

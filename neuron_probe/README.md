@@ -5,6 +5,10 @@ Probe on MLP neurons, built the same way as the head probe, so the two can be co
 A neuron is one hidden unit of an MLP block (one input coordinate of `down_proj`). It is read at the last token of the
 trajectory, the same position the head probe and the residual probe use.
 
+**Known issues (2026-11-20):** this script splits LEXam folds by row, its "best single neuron (held-out)" value is
+selected on test rows, and it uses the labels stored in the feature file. See "Known issues" in `rq2/README.md`;
+`rq2/unified_rerun/unit_sweep2.py` has `--raw` and `--group_key` for the first and last point.
+
 ## Files
 
 - `extract_neurons.py`: one forward pass per solution. Saves the neuron activations of every layer, plus the per-head
