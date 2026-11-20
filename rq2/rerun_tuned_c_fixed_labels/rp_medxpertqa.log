@@ -1,0 +1,21 @@
+labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/medxpertqa.jsonl: 19 differ
+[     2s] /home/haoming/experiments/tts_data/gpt/medxpertqa_gpt-5.1_none.npz: 2450 solutions, 0.567 wrong, layer 24, 1152 heads
+[    66s] fold 0 done; ICA iterations 56
+[   120s] fold 1 done; ICA iterations 95
+[   188s] fold 2 done; ICA iterations 43
+[   239s] fold 3 done; ICA iterations 47
+[   294s] fold 4 done; ICA iterations 152
+[   307s] resid           AUROC 0.662 [0.641,0.682]  vs head20 -0.015 [-0.033,+0.002]
+[   321s] head20          AUROC 0.677 [0.656,0.698]  vs resid +0.015 [-0.002,+0.033]
+[   344s] rand20          AUROC 0.631 [0.609,0.654]  vs resid -0.030 [-0.052,-0.007]  vs head20 -0.046 [-0.068,-0.024]
+[   367s] resid_all       AUROC 0.647 [0.626,0.669]  vs resid -0.015 [-0.031,+0.001]  vs head20 -0.030 [-0.049,-0.010]
+[   386s] resid+head20    AUROC 0.672 [0.651,0.693]  vs resid +0.010 [-0.001,+0.021]  vs head20 -0.005 [-0.016,+0.006]
+[   403s] pca16           AUROC 0.589 [0.567,0.612]  vs resid -0.072 [-0.099,-0.046]  vs head20 -0.088 [-0.113,-0.062]
+[   417s] pca64           AUROC 0.629 [0.607,0.651]  vs resid -0.033 [-0.054,-0.010]  vs head20 -0.048 [-0.070,-0.024]
+[   434s] pca256          AUROC 0.663 [0.642,0.684]  vs resid +0.001 [-0.015,+0.016]  vs head20 -0.014 [-0.034,+0.005]
+[   452s] pca256_sup20    AUROC 0.626 [0.605,0.648]  vs resid -0.036 [-0.058,-0.014]  vs head20 -0.051 [-0.074,-0.028]
+[   469s] ica256_sup20    AUROC 0.586 [0.563,0.608]  vs resid -0.076 [-0.099,-0.053]  vs head20 -0.091 [-0.118,-0.067]
+[   484s] ica256_kurt20   AUROC 0.541 [0.518,0.564]  vs resid -0.121 [-0.151,-0.091]  vs head20 -0.137 [-0.166,-0.107]
+[   501s] ica256_gauss20  AUROC 0.537 [0.513,0.559]  vs resid -0.125 [-0.154,-0.096]  vs head20 -0.140 [-0.168,-0.112]
+[   501s] kurtosis vs signal (Spearman, mean of folds): ICA 0.003, PCA -0.019; median |kurtosis| ICA 12.32, PCA 0.61
+[   501s] PARTS_DONE

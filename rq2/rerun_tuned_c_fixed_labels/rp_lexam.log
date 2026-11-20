@@ -1,0 +1,21 @@
+labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/lexam.jsonl: 205 differ
+[     4s] /home/haoming/experiments/tts_data/gpt/lexam_gpt-5.1_none.npz: 4696 solutions, 0.450 wrong, layer 36, 1152 heads
+[   131s] fold 0 done; ICA iterations 114
+[   239s] fold 1 done; ICA iterations 126
+[   342s] fold 2 done; ICA iterations 52
+[   420s] fold 3 done; ICA iterations 74
+[   494s] fold 4 done; ICA iterations 72
+[   506s] resid           AUROC 0.752 [0.738,0.765]  vs head20 -0.019 [-0.030,-0.008]
+[   517s] head20          AUROC 0.771 [0.757,0.784]  vs resid +0.019 [+0.008,+0.030]
+[   536s] rand20          AUROC 0.755 [0.741,0.768]  vs resid +0.003 [-0.008,+0.013]  vs head20 -0.016 [-0.027,-0.005]
+[   555s] resid_all       AUROC 0.747 [0.733,0.760]  vs resid -0.004 [-0.015,+0.004]  vs head20 -0.023 [-0.035,-0.012]
+[   576s] resid+head20    AUROC 0.770 [0.756,0.783]  vs resid +0.018 [+0.010,+0.026]  vs head20 -0.001 [-0.007,+0.005]
+[   598s] pca16           AUROC 0.712 [0.697,0.727]  vs resid -0.040 [-0.053,-0.027]  vs head20 -0.059 [-0.073,-0.045]
+[   617s] pca64           AUROC 0.733 [0.719,0.748]  vs resid -0.018 [-0.029,-0.008]  vs head20 -0.037 [-0.050,-0.025]
+[   639s] pca256          AUROC 0.739 [0.725,0.753]  vs resid -0.013 [-0.021,-0.005]  vs head20 -0.032 [-0.044,-0.020]
+[   661s] pca256_sup20    AUROC 0.727 [0.713,0.742]  vs resid -0.024 [-0.036,-0.013]  vs head20 -0.043 [-0.056,-0.030]
+[   679s] ica256_sup20    AUROC 0.607 [0.590,0.623]  vs resid -0.145 [-0.161,-0.129]  vs head20 -0.164 [-0.181,-0.147]
+[   698s] ica256_kurt20   AUROC 0.539 [0.523,0.556]  vs resid -0.213 [-0.233,-0.192]  vs head20 -0.232 [-0.252,-0.211]
+[   715s] ica256_gauss20  AUROC 0.539 [0.523,0.555]  vs resid -0.213 [-0.233,-0.194]  vs head20 -0.232 [-0.253,-0.212]
+[   715s] kurtosis vs signal (Spearman, mean of folds): ICA -0.012, PCA 0.032; median |kurtosis| ICA 12.32, PCA 1.11
+[   715s] PARTS_DONE

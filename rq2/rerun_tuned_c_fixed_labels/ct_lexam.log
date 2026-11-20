@@ -1,0 +1,27 @@
+[    48s] ['/home/haoming/experiments/unit_sweep/out/lexam_gpt-5.1_none']: 4696 solutions of 1847 problems, 0.450 wrong, 205 labels differ from the feature file
+[   370s] fold 0 done; C picked resid=0.001 head20=0.003 headrand20=0.001 neuron2560=0.001
+[   596s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
+[   810s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
+[   999s] fold 3 done; C picked resid=0.001 head20=0.003 headrand20=0.001 neuron2560=0.003
+[  1181s] fold 4 done; C picked resid=0.001 head20=0.003 headrand20=0.001 neuron2560=0.003
+[  1285s] resid_fixed        0.749 [0.734,0.765]
+[  1285s] resid_tuned        0.756 [0.741,0.771]
+[  1285s] head20_fixed       0.772 [0.757,0.787]
+[  1285s] head20_tuned       0.779 [0.764,0.794]
+[  1285s] headrand20_fixed   0.751 [0.735,0.766]
+[  1285s] headrand20_tuned   0.759 [0.744,0.774]
+[  1285s] neuron2560_fixed   0.747 [0.731,0.763]
+[  1285s] neuron2560_tuned   0.753 [0.737,0.769]
+[  1285s] resid: tuned - fixed             +0.007 [-0.000,+0.013]
+[  1285s] head20: tuned - fixed            +0.007 [+0.002,+0.012]
+[  1285s] headrand20: tuned - fixed        +0.008 [+0.002,+0.015]
+[  1285s] neuron2560: tuned - fixed        +0.006 [+0.001,+0.010]
+[  1285s] head20 - resid (fixed)           +0.023 [+0.011,+0.034]
+[  1285s] headrand20 - resid (fixed)       +0.001 [-0.010,+0.012]
+[  1285s] neuron2560 - resid (fixed)       -0.002 [-0.012,+0.007]
+[  1285s] head20 - headrand20 (fixed)      +0.022 [+0.010,+0.033]
+[  1285s] head20 - resid (tuned)           +0.023 [+0.014,+0.032]
+[  1285s] headrand20 - resid (tuned)       +0.003 [-0.005,+0.010]
+[  1285s] neuron2560 - resid (tuned)       -0.003 [-0.009,+0.003]
+[  1285s] head20 - headrand20 (tuned)      +0.020 [+0.012,+0.029]
+[  1285s] DONE

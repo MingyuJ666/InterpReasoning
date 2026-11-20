@@ -31,7 +31,7 @@ logs and result files of one comparison. Notes inside the subfolders (`results.m
 ## Known issues in the older runs (added 2026-11-20)
 
 Read this before reusing the scripts or the numbers above. `unified_rerun/` fixes items 1 and 6 for the head / neuron /
-residual comparison on Qwen3-8B; nothing else has been rerun.
+residual comparison on Qwen3-8B; `rerun_tuned_c_fixed_labels/` covers item 4 and the other LEXam / MedXpertQA analyses.
 
 1. **LEXam folds leak questions.** LEXam has 4,696 rows but 1,847 distinct `dataset_id`; rows of one `dataset_id` are the
    same question with a different number of options. `neuron_probe.py`, `unit_sweep.py`, `head_neuron.py`,
@@ -56,6 +56,21 @@ residual comparison on Qwen3-8B; nothing else has been rerun.
    the parser fix (commit `6b99539`): 205 LEXam and 19 MedXpertQA labels differ from the current
    `out/<dataset>_gpt-5.1_none/raw.jsonl`. All LEXam / MedXpertQA numbers outside `unified_rerun/` use the old labels.
    If you extract features for another reader, take the labels from the current `raw.jsonl`.
+
+## `rerun_tuned_c_fixed_labels/`: follow-up to items 1, 4 and 6 (2026-11-20)
+
+Qwen3-8B, current labels, LEXam folds grouped by `dataset_id`, seed 0, single run, CPU. `criteria.md` was written before
+the run; `results.md` has the full tables (both in Chinese).
+
+- **Item 4, tuning C** (`c_tune.py`, C picked inside each training fold from 1e-5 … 1): the picked C is 0.001 or 0.003
+  almost everywhere, the gain is at most 0.017, and it is the same for heads and the residual. Head − residual after
+  tuning: AIME +0.007, Fresh +0.033, Omni +0.004, MedXpertQA +0.005 (all intervals include 0), LEXam +0.023
+  [+0.014, +0.032]. The comparison does not change.
+- **Items 1 and 6, LEXam / MedXpertQA rerun** of `head_neuron.py`, `source_probe.py`, `resid_parts.py` (copies with
+  `--raw` / `--group_key`) and `errtype_eval.py`: every earlier conclusion holds. On LEXam the text baseline is now
+  further ahead of the heads (0.829 vs 0.772).
+- **Not rerun:** `attn_vs_mlp_blocks/` on LEXam / MedXpertQA; its feature files (`parts_feats.npz`) no longer exist and
+  need a GPU extraction. Items 2, 3 and 5 are unchanged. Only Qwen3-8B was tuned, not the other readers.
 
 ## `unified_rerun/`: head / neuron / residual on Qwen3-8B, fixed
 

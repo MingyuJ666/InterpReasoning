@@ -1,0 +1,27 @@
+[     2s] ['/home/haoming/experiments/unit_sweep/out/omnimath_gpt-5.1_none']: 1000 solutions of 1000 problems, 0.483 wrong, 0 labels differ from the feature file
+[    76s] fold 0 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
+[   129s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
+[   190s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.001
+[   237s] fold 3 done; C picked resid=0.001 head20=0.0003 headrand20=0.003 neuron2560=0.001
+[   285s] fold 4 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
+[   393s] resid_fixed        0.882 [0.860,0.902]
+[   393s] resid_tuned        0.884 [0.862,0.903]
+[   393s] head20_fixed       0.881 [0.859,0.901]
+[   393s] head20_tuned       0.888 [0.867,0.907]
+[   393s] headrand20_fixed   0.870 [0.848,0.891]
+[   393s] headrand20_tuned   0.875 [0.853,0.897]
+[   393s] neuron2560_fixed   0.880 [0.859,0.900]
+[   393s] neuron2560_tuned   0.882 [0.860,0.901]
+[   393s] resid: tuned - fixed             +0.002 [-0.005,+0.008]
+[   393s] head20: tuned - fixed            +0.007 [-0.001,+0.014]
+[   393s] headrand20: tuned - fixed        +0.005 [-0.002,+0.012]
+[   393s] neuron2560: tuned - fixed        +0.002 [-0.003,+0.007]
+[   393s] head20 - resid (fixed)           -0.001 [-0.011,+0.009]
+[   393s] headrand20 - resid (fixed)       -0.012 [-0.024,+0.000]
+[   393s] neuron2560 - resid (fixed)       -0.002 [-0.011,+0.006]
+[   393s] head20 - headrand20 (fixed)      +0.011 [-0.002,+0.024]
+[   393s] head20 - resid (tuned)           +0.004 [-0.002,+0.011]
+[   393s] headrand20 - resid (tuned)       -0.008 [-0.018,+0.001]
+[   393s] neuron2560 - resid (tuned)       -0.002 [-0.007,+0.003]
+[   393s] head20 - headrand20 (tuned)      +0.013 [+0.003,+0.023]
+[   393s] DONE

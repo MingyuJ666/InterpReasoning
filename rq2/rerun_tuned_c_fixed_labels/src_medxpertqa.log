@@ -1,0 +1,40 @@
+labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/medxpertqa.jsonl: 19 differ
+[    12s] medxpertqa_gpt-5.1_none: 2450 solutions of 2450 groups, 0.567 wrong, text matched
+[   126s] fold 0 done
+[   232s] fold 1 done
+[   329s] fold 2 done
+[   415s] fold 3 done
+[   489s] fold 4 done
+[   496s] resid              pooled 0.658 [0.636,0.679]
+[   501s] head20             pooled 0.654 [0.633,0.676]
+[   505s] headL0             pooled 0.573 [0.549,0.596]
+[   509s] neuronL0           pooled 0.564 [0.540,0.587]
+[   513s] text_qr            pooled 0.591 [0.568,0.614]
+[   517s] text_q             pooled 0.547 [0.524,0.569]
+[   520s] text_r             pooled 0.597 [0.574,0.620]
+[   524s] length             pooled 0.564 [0.541,0.587]
+[   529s] head20&text_qr     pooled 0.656 [0.635,0.678]
+[   532s] head20&headL0      pooled 0.658 [0.637,0.680]
+[   536s] headL0&text_qr     pooled 0.589 [0.566,0.612]
+[   540s] text_q&text_r      pooled 0.593 [0.571,0.616]
+[   548s] diff head20 - text_qr: pooled +0.064 [+0.038,+0.090]
+[   556s] diff head20&text_qr - head20: pooled +0.002 [-0.003,+0.007]
+[   564s] diff head20&text_qr - text_qr: pooled +0.065 [+0.043,+0.089]
+[   573s] diff head20 - headL0: pooled +0.082 [+0.053,+0.111]
+[   582s] diff head20&headL0 - head20: pooled +0.004 [-0.003,+0.010]
+[   592s] diff headL0 - text_qr: pooled -0.018 [-0.045,+0.009]
+[   600s] diff headL0&text_qr - headL0: pooled +0.016 [+0.005,+0.028]
+[   608s] diff text_r - text_q: pooled +0.051 [+0.025,+0.076]
+[   616s] diff text_qr - text_q: pooled +0.044 [+0.026,+0.061]
+[   624s] diff head20 - text_r: pooled +0.057 [+0.031,+0.083]
+[   634s] diff head20 - length: pooled +0.090 [+0.061,+0.118]
+[   634s] within-class Spearman head20 ~ text_qr: 0.26
+[   634s] within-class Spearman head20 ~ headL0: 0.18
+[   634s] within-class Spearman headL0 ~ text_qr: 0.31
+[   634s] within-class Spearman head20 ~ text_q: 0.15
+[   634s] within-class Spearman head20 ~ text_r: 0.29
+[   634s] within-class Spearman head20 ~ resid: 0.60
+[   634s] curve pooled heads of layer 0..35: 0.57 0.57 0.58 0.59 0.57 0.59 0.59 0.58 0.60 0.61 0.60 0.61 0.60 0.62 0.64 0.62 0.65 0.66 0.66 0.64 0.64 0.68 0.66 0.67 0.64 0.67 0.64 0.64 0.64 0.62 0.61 0.60 0.60 0.63 0.58 0.61
+[   634s] curve pooled neurons of layers [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 35]: 0.56 0.55 0.58 0.59 0.59 0.59 0.63 0.63 0.64 0.65 0.61 0.61
+[   634s] first layer whose heads are within 0.01 of head20 (0.654): 16
+[   634s] SOURCE_DONE

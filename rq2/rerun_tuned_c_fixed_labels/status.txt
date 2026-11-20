@@ -1,0 +1,12 @@
+ct_fresh exit=0
+ct_aime exit=0
+ct_omnimath exit=0
+rp_medxpertqa exit=0
+src_medxpertqa exit=0
+rp_lexam exit=0
+ct_medxpertqa exit=0
+src_lexam exit=0
+hn_medxpertqa exit=0
+ct_lexam exit=0
+hn_lexam exit=0
+ALL_DONE

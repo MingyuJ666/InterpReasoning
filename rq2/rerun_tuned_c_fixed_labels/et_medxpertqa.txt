@@ -1,0 +1,15 @@
+== medxpertqa: 2450 solutions; right 1061, knowledge 718, reasoning 544, other 127, unlabelled wrong 0
+   probe        knowledge  reasoning
+   head20       0.630      0.675
+   head5        0.637      0.703
+   resid        0.632      0.689
+   neuron20     0.596      0.632
+   neuron128    0.608      0.653
+   neuron512    0.610      0.662
+   neuron2560   0.609      0.667
+   neuron5120   0.609      0.657
+   head20 - neuron20    on knowledge +0.035 [+0.005,+0.065]  on reasoning +0.044 [+0.013,+0.077]  reasoning minus knowledge +0.009 [-0.024,+0.044]
+   head20 - neuron128   on knowledge +0.023 [-0.004,+0.050]  on reasoning +0.023 [-0.007,+0.053]  reasoning minus knowledge +0.000 [-0.031,+0.032]
+   head20 - neuron512   on knowledge +0.021 [-0.003,+0.046]  on reasoning +0.013 [-0.014,+0.041]  reasoning minus knowledge -0.007 [-0.037,+0.023]
+   head20 - neuron2560  on knowledge +0.022 [-0.001,+0.045]  on reasoning +0.009 [-0.018,+0.033]  reasoning minus knowledge -0.013 [-0.041,+0.013]
+   head20 - neuron5120  on knowledge +0.022 [-0.002,+0.045]  on reasoning +0.018 [-0.009,+0.044]  reasoning minus knowledge -0.003 [-0.032,+0.024]
