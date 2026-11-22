@@ -72,3 +72,32 @@ identify rows, not independent underlying questions.
 CUDA_VISIBLE_DEVICES=2 python -m extract.extract_prefill --out_dir out/lexam_gpt-5.1_none
 python train_probe.py out/aime_gpt-5.1_none out/lexam_gpt-5.1_none
 ```
+
+## Five samples per problem from other generators (for test-time scaling)
+
+Three other models solved our problems five times each, independently, with the same system prompts as the
+GPT-5.1 runs. Each sample is one directory with a `raw.jsonl` in the same format as `out/<dataset>_gpt-5.1_none/raw.jsonl`;
+sample `k` of a set is the directory with `s<k>` in its name, and ids are the same in all five samples.
+
+| generator | dataset | problems | directories | accuracy of samples 1–5 (%) | at least one of 5 right (%) | problems with both right and wrong samples |
+|---|---|---|---|---|---|---|
+| DeepSeek | AIME | 933 | `out/aime_dsv4s{1..5}_none` | 63.7 / 65.4 / 64.0 / 63.8 / 66.0 | 85.2 | 408 |
+| DeepSeek | Fresh | 271 | `out/fresh_dsv4s{1..5}_none` | 39.1 / 34.3 / 35.8 / 39.9 / 36.9 | 57.6 | 111 |
+| DeepSeek | LEXam | 500 | `out/lexam500_dsv4s{1..5}_none` | 51.6 / 51.0 / 52.0 / 50.4 / 52.6 | 74.4 | 222 |
+| DeepSeek | MedXpertQA | 500 | `out/medxpertqa500_dsv4s{1..5}_none` | 37.8 / 36.8 / 36.4 / 37.6 / 37.8 | 55.8 | 179 |
+| GLM | Fresh | 271 | `out/fresh_glmfp4s{1..5}_low` | 65.7 / 69.0 / 63.1 / 69.4 / 63.5 | 93.4 | 180 |
+| Claude Sonnet 5.5 | Fresh | 271 | `out/fresh_sonnet55s{1..5}_high` | 82.3 / 83.4 / 82.7 / 83.4 / 84.5 | 91.5 | 55 |
+
+- **Settings.** DeepSeek: `deepseek-v4-pro`, thinking disabled, so the reasoning is in `response`. Claude Sonnet 5.5:
+  thinking off, effort high, reasoning in `response`. GLM: always thinks (`reasoning_effort=low`); its thinking text
+  is in the separate field `reasoning` and is not part of the solution a reader sees.
+- **Ids.** AIME and Fresh use the same problems and ids as `out/<dataset>_gpt-5.1_none`. The LEXam and MedXpertQA
+  sets are 500-problem subsets of the GPT-5.1 sets with the same ids. On LEXam several rows can share one exam
+  question (`dataset_id`), so split folds by `dataset_id`.
+- **Fields.** `id`, `question`, `gold`, `response`, `pred` (parsed answer), `correct`, `finish_reason`, `usage`
+  (prompt / completion tokens), plus the dataset's own metadata. LEXam and MedXpertQA are graded with the current
+  parsers in `extract/gen_traj.py`; the math sets with math-verify, as for GPT-5.1.
+- **Known gaps.** GLM has 20 empty responses over the five Fresh samples (the model spent its token limit on
+  thinking); they have `pred` null and `correct` false. DeepSeek and Sonnet have none. Everything is a single run
+  at the provider's default temperature.
+- No GPT-5.1 multi-sample data: these three models were used because we had access to them.
