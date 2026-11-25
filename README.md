@@ -101,3 +101,25 @@ sample `k` of a set is the directory with `s<k>` in its name, and ids are the sa
   thinking); they have `pred` null and `correct` false. DeepSeek and Sonnet have none. Everything is a single run
   at the provider's default temperature.
 - No GPT-5.1 multi-sample data: these three models were used because we had access to them.
+
+### First wrong step of every wrong solution (labelled by Claude Opus 5.5)
+
+Each sample directory above also has a `first_error.jsonl`, one line per wrong, non-empty solution (5,950 in all):
+`id`, `first_error_part`, `n_parts`, `error_type`, `reason`.
+
+- **Parts.** The solution is split with `parse_cot_steps` in `extract/process_cot_steps.py` (the same split as the
+  reader's step features). `first_error_part` is the 1-based number of the first part that holds the mistake behind
+  the wrong final answer; 0 means the labeller could not tell (48 solutions).
+- **Labeller.** Claude Opus 5.5, given the problem, the reference answer and the numbered parts, with the
+  instructions in `out/first_error_labelling_instructions.md`. It saw no other labels. Because it sees the reference
+  answer, this is a label made in hindsight, not something a verifier could compute.
+- **How far to trust `first_error_part`.** On the math sets, a blind check of 20 solutions where Opus and an
+  older DeepSeek labelling disagreed sided with Opus in 19 and with DeepSeek in none; Opus agrees with itself on 87%
+  of 31 solutions labelled twice. On LEXam and MedXpertQA, a blind check of 30 solutions (15 each) matched Opus on
+  the exact part in 26 and found no clear Opus error in the other 4. Both checks were done by another Claude model,
+  not by a human, and are small.
+- **`error_type`** (`knowledge` / `reasoning` / `other`) is a rough label. It separates the subjects (LEXam 94%
+  knowledge, MedXpertQA 80%, math sets 82–84% reasoning for DeepSeek), but on math two labellers agreed little beyond
+  chance (kappa 0.13 on 60 AIME solutions), so do not use it to compare single solutions.
+- **Flawed questions.** A few questions are themselves defective (missing context, or two options that mean the
+  same thing); for those the label has no real meaning. They are usually marked `other`.
