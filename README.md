@@ -1,125 +1,132 @@
-# gpt51_crv
+# Glassbox
 
-Can an open model's hidden states tell when a closed model's reasoning will end wrong?
-GPT-5.1 writes step-by-step solutions; Llama-3.1-8B-Instruct prefills question + trajectory
-(CRV's chat template); linear probes on Llama's residual stream predict whether GPT's final answer is wrong.
+Code and data for *Can a Single Neuron Tell When an LLM Goes Wrong*.
 
-## Pipeline (run from this directory, conda env `crv`)
+Can a smaller model tell when another model's written solution ends in a wrong answer? Glassbox gives a frozen open-weight **reader** the question and the **generator**'s written solution. A logistic regression probe reads selected attention-head outputs or MLP neuron activations at the final input token and estimates the probability that the answer is wrong. At inference time, it needs only the text and the reader's activations.
 
-Layout expected by the code: a `.env` next to this repo with `OPENAI_API_KEYS` (comma-separated) /
-`OPENAI_BASE_URL`, i.e. `parent/{.env, gpt51_crv}`. `out/` is not tracked. The one file we need from CRV
-(`extract/process_cot_steps.py`) is copied in from facebookresearch/CRV.
+## Results
 
-`extract/` produces the files in `out/`; `train_probe.py` only reads them.
+### RQ1 · Can the reader detect an incorrect final answer?
 
-| step | script | writes |
-|---|---|---|
-| 1. generate trajectories (OpenAI API, key in `../.env`) | `python -m extract.gen_traj --dataset aime --n 933 --reasoning_effort none` | `out/<dataset>_<model>_<effort>/raw.jsonl` |
-| 2. Llama prefill features | `CUDA_VISIBLE_DEVICES=2 python -m extract.extract_prefill --out_dir out/aime_gpt-5.1_none` | `prefill_feats.npz` |
-| 3. probes (prints only) | `python train_probe.py out/aime_gpt-5.1_none [second_dir_for_transfer]` | — |
+GPT-5.1 wrote one solution per example with reasoning effort set to `none`. The table shows AUROC for detecting wrong final answers when Qwen3.5-9B reads the complete solution, including the answer. Probes use five-fold cross-validation within each dataset, with all versions of a source question in the same fold. The prompted judge uses the same reader without dataset-specific fitting.
 
-All probes read each trajectory at its last token, with the final answer included.
+| Benchmark | GPT-5.1 examples | Head probe | Neuron probe | Prompted judge |
+| --- | ---: | ---: | ---: | ---: |
+| AIME (1983–2024) | 933 | 0.908 | 0.910 | 0.897 |
+| Fresh-2025 | 271 | 0.817 | 0.818 | 0.881 |
+| Omni-MATH | 1,000 | 0.899 | 0.901 | 0.886 |
+| LEXam | 4,696 | 0.793 | 0.770 | 0.702 |
+| MedXpertQA-Text | 2,450 | 0.703 | 0.680 | 0.578 |
+| **Mean across benchmarks** | | **0.824** | **0.816** | **0.789** |
 
-## Results so far (AIME 1983–2024, GPT-5.1 reasoning=none, 933 problems, acc 52.1%; trajectory-level AUROC, 5-fold CV grouped by problem)
+Each dataset AUROC pools held-out predictions from all five folds. The mean gives each benchmark equal weight. See Tables 1–2. Figure 3 reports a separate experiment that scores partial solutions before the designated final-answer step.
 
-| features | AUROC |
-|---|---|
-| answer-invalid rule (pred 0 / non-integer / >999) | 0.628 |
-| question only, Llama hidden (best layer) | 0.684 |
-| Llama entropy, mean over steps | 0.764 |
-| **question + trajectory incl. answer, Llama hidden** | **0.861** |
+### RQ2 · Does a single neuron's signal transfer?
 
+Select a Qwen3.5-9B MLP neuron on AIME, fix which direction of its activation indicates an error, and score Omni-MATH with that same rule. This single neuron reaches **0.829 AUROC**. With Llama-3.1-8B-Instruct, a probe fitted on the five strongest AIME neurons reaches **0.765 AUROC** on Omni-MATH without retraining (Figure 2). Transfer beyond mathematics is weaker. Among the AIME-trained head and residual probes in Table 3, the best AUROCs are 0.659 on LEXam and 0.568 on MedXpertQA.
 
-## experiments/ (side studies; run as `python -m experiments.<name>`)
+### RQ3 · Can probe scores help choose among sampled answers?
 
-- `probe_question_vs_full.py` — question-only vs question+trajectory control (table above).
+For each candidate answer, sum the predicted probabilities of correctness, `1 − p(wrong)`, over solutions that give that answer. The adaptive version stops when the lead over the runner-up reaches a preset margin, or after five solutions. The probes are fitted on DeepSeek training folds, with all solutions to each problem kept together.
 
-## MedXpertQA-Text transfer
+| Voting experiment on AIME | Result with the Qwen3.5-9B head probe |
+| --- | --- |
+| Fixed budget, same three DeepSeek-V4-Pro solutions | Accuracy rises from **69.5%** with majority voting to **73.7%** with weighted voting. |
+| Adaptive budget, offline replay of five available solutions | Matches the five-solution majority vote's **73.8%** accuracy using **2.0 solutions per problem** on average. |
 
-Official source: https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA
-Uses only `Text/test.jsonl` (2,450 questions, ten options A–J); dev and multimodal data are excluded.
-The question already contains options. Medical trajectories use a medical prompt and an explicit
-final boxed option; grading compares that option directly with the gold label. Missing or malformed
-final choices count as incorrect. `raw.jsonl` retains `dataset_id`, `medical_task`, `body_system`,
-and `question_type` for subgroup evaluation. The answer-invalid baseline checks A–J on this dataset.
-These are generated step-by-step explanations in message content, not internal model reasoning.
+The adaptive result measures generator samples. Each scored solution also takes one reader forward pass. See Section 5.3 and Figure 8.
+
+## Quickstart
+
+Run these commands from the repository root.
+
+### Replay the voting results from saved scores
+
+The repository includes the sampled solutions and out-of-fold scores. This is the shortest route from a fresh clone to a paper result. The replay runs on CPU and requires NumPy and SciPy.
 
 ```bash
+python -m pip install numpy scipy
+python rq3/replay.py nsel
+python rq3/table.py nsel
+```
+
+The first script writes `rq3/results/replay_nsel.json`. The second prints the Table 5 rows. The saved scores cover majority voting, probe-weighted voting, agreement-only stopping, adaptive probe voting, and the Qwen3.5-9B judge. Reproducing the stated-confidence and Qwen3-8B judge cells requires additional scores. See the [RQ3 reproduction notes](rq3/README.md).
+
+### Run the Llama residual probe on AIME
+
+Start with the tracked [AIME solutions](out/aime_gpt-5.1_none/raw.jsonl). Feature extraction requires a CUDA GPU and access to the Llama-3.1-8B-Instruct weights. The extraction and training scripts use PyTorch, Transformers, Accelerate, NumPy, scikit-learn, OpenAI's Python package, and math-verify.
+
+```bash
+python -m extract.extract_prefill --out_dir out/aime_gpt-5.1_none
+python train_probe.py out/aime_gpt-5.1_none
+```
+
+The first command writes `prefill_feats.npz` beside `raw.jsonl`. The second prints the probe metrics. This example uses Llama's residual stream. For experiments on attention heads and MLP neurons, see the [reader comparisons](rq2/README.md) and [neuron extraction code](experiments/neuron_probe/).
+
+<details>
+<summary>Generate GPT-5.1 solutions or evaluate transfer to law and medicine</summary>
+
+Generation reads `OPENAI_API_KEYS` (comma-separated) or `OPENAI_API_KEY` from the environment or a `.env` file one directory above the repository. Set `OPENAI_BASE_URL` if your endpoint requires it. The dataset loaders use Hugging Face Datasets. The generator resumes by problem ID in an existing output directory.
+
+```bash
+python -m extract.gen_traj --dataset aime --n 933 --reasoning_effort none
+python -m extract.gen_traj --dataset lexam --n 4696 --reasoning_effort none
 python -m extract.gen_traj --dataset medxpertqa --n 2450 --reasoning_effort none
-CUDA_VISIBLE_DEVICES=2 python -m extract.extract_prefill --out_dir out/medxpertqa_gpt-5.1_none
+```
+
+With AIME features already extracted, run the same reader on each target dataset. Pass AIME first to train on AIME and evaluate on the second directory.
+
+```bash
+python -m extract.extract_prefill --out_dir out/lexam_gpt-5.1_none
+python train_probe.py out/aime_gpt-5.1_none out/lexam_gpt-5.1_none
+
+python -m extract.extract_prefill --out_dir out/medxpertqa_gpt-5.1_none
 python train_probe.py out/aime_gpt-5.1_none out/medxpertqa_gpt-5.1_none
 ```
 
-Generation resumes by problem ID when rerun. Keep `reasoning_effort none` to match existing AIME runs.
+</details>
 
-## LEXam multiple-choice transfer
+## Repository guide
 
-Source: https://huggingface.co/datasets/LEXam-Benchmark/LEXam
-`lexam` concatenates the official test subsets in this order: `mcq_4_choices` (1655),
-`mcq_8_choices` (1463), `mcq_16_choices` (1028), `mcq_32_choices` (550).
-All 4696 rows retain both English and German questions. Open questions are excluded.
-Choices are rendered with zero-based numbers matching `gold`; only an explicit final
-in-range option is accepted. Legal prompts request an explanation in the question's language.
-Metadata includes source ID, subset, option count, language, course, area, jurisdiction,
-year, statement count, none-option flag, and negative-question flag. Use source ID to
-group related questions across subsets in any later within-LEXam split; generation IDs
-identify rows, not independent underlying questions.
+| Path | What to find there |
+| --- | --- |
+| [extract/](extract/) | GPT-5.1 generation, answer parsing, CRV step splitting, and Llama prefill feature extraction. The step splitter comes from [facebookresearch/CRV](https://github.com/facebookresearch/CRV). |
+| [train_probe.py](train_probe.py) | Residual-probe training, cross-validation, and transfer to a second dataset. |
+| [baseline/](baseline/) | Prompted-judge and process reward model scoring scripts. |
+| [experiments/](experiments/) | Head, residual, and neuron probe experiments, including [MLP neuron extraction](experiments/neuron_probe/). |
+| [rq2/](rq2/README.md) | Reader comparisons, unit sweeps, and controls. The notes identify older runs with row-level LEXam splits or superseded labels and point to corrected analyses. |
+| [rq3/](rq3/README.md) | Saved probe scores, voting replay, results, and Table 5 reproduction instructions. |
+| [out/](out/) | Tracked generator responses, parsed answers, and selected scores and annotations. Large activation arrays such as `prefill_feats.npz` are generated locally. |
 
-```bash
-./run_lexam_screen.sh
-# attach: screen -r lexam ; detach: Ctrl+A then D
-# log: tail -f out/lexam_gpt-5.1_none/generate.log
-CUDA_VISIBLE_DEVICES=2 python -m extract.extract_prefill --out_dir out/lexam_gpt-5.1_none
-python train_probe.py out/aime_gpt-5.1_none out/lexam_gpt-5.1_none
-```
+## Data and annotations
 
-## Five samples per problem from other generators (for test-time scaling)
+**GPT-5.1 solutions.** Each `out/<dataset>_gpt-5.1_none/raw.jsonl` record contains a question, reference answer (`gold`), written solution (`response`), parsed answer (`pred`), and correctness label (`correct`). For LEXam, the 4,696 multiple-choice rows represent 1,847 source questions with 4, 8, 16, or 32 options. Group by `dataset_id` for within-LEXam evaluation. The parser expects a zero-based option number. MedXpertQA uses the text test split with ten options A–J and counts missing or malformed final choices as incorrect. See the official dataset pages for [LEXam](https://huggingface.co/datasets/LEXam-Benchmark/LEXam) and [MedXpertQA](https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA).
 
-Three other models solved our problems five times each, independently, with the same system prompts as the
-GPT-5.1 runs. Each sample is one directory with a `raw.jsonl` in the same format as `out/<dataset>_gpt-5.1_none/raw.jsonl`;
-sample `k` of a set is the directory with `s<k>` in its name, and ids are the same in all five samples.
+**Five-solution sets.** The main voting experiment uses 11,020 DeepSeek-V4-Pro solutions for 2,204 problems. Five directories per benchmark share the same problem IDs. Replace `<k>` below with a sample index from 1 to 5. Additional GLM and Claude samples cover Fresh-2025.
 
-| generator | dataset | problems | directories | accuracy of samples 1–5 (%) | at least one of 5 right (%) | problems with both right and wrong samples |
-|---|---|---|---|---|---|---|
-| DeepSeek | AIME | 933 | `out/aime_dsv4s{1..5}_none` | 63.7 / 65.4 / 64.0 / 63.8 / 66.0 | 85.2 | 408 |
-| DeepSeek | Fresh | 271 | `out/fresh_dsv4s{1..5}_none` | 39.1 / 34.3 / 35.8 / 39.9 / 36.9 | 57.6 | 111 |
-| DeepSeek | LEXam | 500 | `out/lexam500_dsv4s{1..5}_none` | 51.6 / 51.0 / 52.0 / 50.4 / 52.6 | 74.4 | 222 |
-| DeepSeek | MedXpertQA | 500 | `out/medxpertqa500_dsv4s{1..5}_none` | 37.8 / 36.8 / 36.4 / 37.6 / 37.8 | 55.8 | 179 |
-| GLM | Fresh | 271 | `out/fresh_glmfp4s{1..5}_low` | 65.7 / 69.0 / 63.1 / 69.4 / 63.5 | 93.4 | 180 |
-| Claude Sonnet 5.5 | Fresh | 271 | `out/fresh_sonnet55s{1..5}_high` | 82.3 / 83.4 / 82.7 / 83.4 / 84.5 | 91.5 | 55 |
+<details>
+<summary>Sample directories and accuracy by generator</summary>
 
-- **Settings.** DeepSeek: `deepseek-v4-pro`, thinking disabled, so the reasoning is in `response`. Claude Sonnet 5.5:
-  thinking off, effort high, reasoning in `response`. GLM: always thinks (`reasoning_effort=low`); its thinking text
-  is in the separate field `reasoning` and is not part of the solution a reader sees.
-- **Ids.** AIME and Fresh use the same problems and ids as `out/<dataset>_gpt-5.1_none`. The LEXam and MedXpertQA
-  sets are 500-problem subsets of the GPT-5.1 sets with the same ids. On LEXam several rows can share one exam
-  question (`dataset_id`), so split folds by `dataset_id`.
-- **Fields.** `id`, `question`, `gold`, `response`, `pred` (parsed answer), `correct`, `finish_reason`, `usage`
-  (prompt / completion tokens), plus the dataset's own metadata. LEXam and MedXpertQA are graded with the current
-  parsers in `extract/gen_traj.py`; the math sets with math-verify, as for GPT-5.1.
-- **Known gaps.** GLM has 20 empty responses over the five Fresh samples (the model spent its token limit on
-  thinking); they have `pred` null and `correct` false. DeepSeek and Sonnet have none. Everything is a single run
-  at the provider's default temperature.
-- No GPT-5.1 multi-sample data: these three models were used because we had access to them.
+| Generator | Benchmark | Problems | Directory under out/ | Accuracy of samples 1–5 (%) | At least one correct (%) | Problems with mixed outcomes |
+| --- | --- | ---: | --- | --- | ---: | ---: |
+| DeepSeek-V4-Pro | AIME | 933 | `aime_dsv4s<k>_none` | 63.7 / 65.4 / 64.0 / 63.8 / 66.0 | 85.2 | 408 |
+| DeepSeek-V4-Pro | Fresh-2025 | 271 | `fresh_dsv4s<k>_none` | 39.1 / 34.3 / 35.8 / 39.9 / 36.9 | 57.6 | 111 |
+| DeepSeek-V4-Pro | LEXam | 500 | `lexam500_dsv4s<k>_none` | 51.6 / 51.0 / 52.0 / 50.4 / 52.6 | 74.4 | 222 |
+| DeepSeek-V4-Pro | MedXpertQA | 500 | `medxpertqa500_dsv4s<k>_none` | 37.8 / 36.8 / 36.4 / 37.6 / 37.8 | 55.8 | 179 |
+| GLM | Fresh-2025 | 271 | `fresh_glmfp4s<k>_low` | 65.7 / 69.0 / 63.1 / 69.4 / 63.5 | 93.4 | 180 |
+| Claude Sonnet 5.5 | Fresh-2025 | 271 | `fresh_sonnet55s<k>_high` | 82.3 / 83.4 / 82.7 / 83.4 / 84.5 | 91.5 | 55 |
 
-### First wrong step of every wrong solution (labelled by Claude Opus 5.5)
+DeepSeek runs used thinking disabled. Claude used thinking off and high effort. GLM used low reasoning effort and wrote thinking text to a separate field. Across its five samples, GLM returned 20 empty responses, recorded as `pred = null` and `correct = false`.
 
-Each sample directory above also has a `first_error.jsonl`, one line per wrong, non-empty solution (5,950 in all):
-`id`, `first_error_part`, `n_parts`, `error_type`, `reason`.
+</details>
 
-- **Parts.** The solution is split with `parse_cot_steps` in `extract/process_cot_steps.py` (the same split as the
-  reader's step features). `first_error_part` is the 1-based number of the first part that holds the mistake behind
-  the wrong final answer; 0 means the labeller could not tell (48 solutions).
-- **Labeller.** Claude Opus 5.5, given the problem, the reference answer and the numbered parts, with the
-  instructions in `out/first_error_labelling_instructions.md`. It saw no other labels. Because it sees the reference
-  answer, this is a label made in hindsight, not something a verifier could compute.
-- **How far to trust `first_error_part`.** On the math sets, a blind check of 20 solutions where Opus and an
-  older DeepSeek labelling disagreed sided with Opus in 19 and with DeepSeek in none; Opus agrees with itself on 87%
-  of 31 solutions labelled twice. On LEXam and MedXpertQA, a blind check of 30 solutions (15 each) matched Opus on
-  the exact part in 26 and found no clear Opus error in the other 4. Both checks were done by another Claude model,
-  not by a human, and are small.
-- **`error_type`** (`knowledge` / `reasoning` / `other`) is a rough label. It separates the subjects (LEXam 94%
-  knowledge, MedXpertQA 80%, math sets 82–84% reasoning for DeepSeek), but on math two labellers agreed little beyond
-  chance (kappa 0.13 on 60 AIME solutions), so do not use it to compare single solutions.
-- **Flawed questions.** A few questions are themselves defective (missing context, or two options that mean the
-  same thing); for those the label has no real meaning. They are usually marked `other`.
+**First-error annotations.** Beside the five-sample runs, `first_error.jsonl` records Claude Opus 5.5's retrospective label for each of 5,950 incorrect, non-empty solutions. The labeller saw the reference answer and numbered solution parts. `first_error_part` is one-based, with 0 for the 48 cases it could not localize. The file also includes `id`, `n_parts`, `error_type`, and `reason`.
+
+A second Claude model favored the Opus label on 19 of 20 disputed math solutions and agreed on the exact step for 26 of 30 law and medicine solutions. These were small model-only checks. Ambiguous or defective questions can make the first-error label unreliable. Treat `error_type` as a coarse annotation. Two labellers had low agreement on error type for 60 AIME solutions (κ = 0.13). See the [labelling instructions](out/first_error_labelling_instructions.md).
+
+<details>
+<summary>Earlier AIME control with Llama-3.1-8B-Instruct</summary>
+
+The original 933-problem GPT-5.1 run had 52.1% answer accuracy. In the repository's question-only versus full-solution control, predicting a wrong answer from the question alone gave 0.684 AUROC. Reading the complete solution, including the final answer, gave 0.861. The answer-format rule scored 0.628 and mean reader entropy over steps scored 0.764. These figures describe the earlier AIME control. The cross-benchmark results above use the evaluations reported in Table 2.
+
+</details>
