@@ -19,8 +19,8 @@ selected on test rows, and it uses the labels stored in the feature file. See "K
 ## Run (from the repo root)
 
 ```bash
-python -m neuron_probe.extract_neurons out/aime_gpt-5.1_none --model /path/to/Qwen3-8B
-python neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
+python -m experiments.neuron_probe.extract_neurons out/aime_gpt-5.1_none --model /path/to/Qwen3-8B
+python experiments/neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
 ```
 
 `--layer` is the residual layer used for the reference residual probe. Passing several `--dirs` that hold different

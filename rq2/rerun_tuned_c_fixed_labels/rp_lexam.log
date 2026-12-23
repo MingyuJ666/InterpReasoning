@@ -1,5 +1,5 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/lexam.jsonl: 205 differ
-[     4s] /home/haoming/experiments/tts_data/gpt/lexam_gpt-5.1_none.npz: 4696 solutions, 0.450 wrong, layer 36, 1152 heads
+labels replaced from out/lexam.jsonl: 205 differ
+[     4s] out/lexam_gpt-5.1_none.npz: 4696 solutions, 0.450 wrong, layer 36, 1152 heads
 [   131s] fold 0 done; ICA iterations 114
 [   239s] fold 1 done; ICA iterations 126
 [   342s] fold 2 done; ICA iterations 52

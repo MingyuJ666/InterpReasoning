@@ -12,11 +12,11 @@ Subcommands
   merge           combine shard lenses into one file.
   analyze  (CPU)  reads <out_dir>/head_step_feats.npz (from probe_head_step.py) + the lens; three analyses:
     1 decode : diff-of-means direction mean(h|wrong) - mean(h|right) decoded by J-lens and logit lens
-               -> top tokens pushed toward "wrong" / toward "right", per layer   (jmy/jlens_<ds>_decode.txt)
+               -> top tokens pushed toward "wrong" / toward "right", per layer   (outputs/jlens_<ds>_decode.txt)
     2 errword: zero-parameter detector = lens log-prob mass on error words (" wrong", " mistake", ...);
-               AUROC per layer x progress, J-lens vs logit lens, no training            (jmy/jlens_<ds>_errword.png)
+               AUROC per layer x progress, J-lens vs logit lens, no training            (outputs/jlens_<ds>_errword.png)
     3 split  : 5-fold CV probe AUROC on h, on its J-space component (top-k lens tokens), and on the remainder
-                                                                                         (jmy/jlens_<ds>_split.png)
+                                                                                         (outputs/jlens_<ds>_split.png)
   Cached resid layer l = output of block l (= hidden_states[l+1]); layer 31 in the cache is post-final-norm, and the
   lens only has source layers 0..30, so analyses use layers <= 30.
 

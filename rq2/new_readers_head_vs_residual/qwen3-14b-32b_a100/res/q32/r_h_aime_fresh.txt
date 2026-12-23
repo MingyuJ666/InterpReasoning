@@ -5,13 +5,13 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/workspace/a100/orig_q32/experiments/probe_heads.py", line 66, in <module>
+  File "experiments/probe_heads.py", line 66, in <module>
     Xa, ya = head_feats(sys.argv[1])
              ^^^^^^^^^^^^^^^^^^^^^^^
   File "/venv/main/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/a100/orig_q32/experiments/probe_heads.py", line 47, in head_feats
+  File "experiments/probe_heads.py", line 47, in head_feats
     model.model(tok(text, add_special_tokens=False, return_tensors="pt")["input_ids"].cuda())  # skip lm_head
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/venv/main/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl

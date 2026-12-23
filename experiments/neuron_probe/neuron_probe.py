@@ -10,7 +10,7 @@ Probes (train_probe.clf, 5 folds of problems, seed 0, scores held out):
   neuronlayer_best      all neurons of one layer, the layer picked on the training rows
 Also: single-neuron AUROC distribution, and which layers the selected neurons come from.
 With several solutions per problem also within-problem AUROC and problem-level AUROC .
-Usage (repo root): python neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
+Usage (repo root): python experiments/neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
 """
 import argparse
 import json

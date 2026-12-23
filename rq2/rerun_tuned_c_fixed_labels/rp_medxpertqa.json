@@ -1,5 +1,5 @@
 {
- "feat": "/home/haoming/experiments/tts_data/gpt/medxpertqa_gpt-5.1_none.npz",
+ "feat": "out/medxpertqa_gpt-5.1_none.npz",
  "n": 2450,
  "layer": 24,
  "methods": {

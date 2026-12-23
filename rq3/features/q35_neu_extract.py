@@ -1,6 +1,6 @@
 """Qwen3.5-9B MLP neurons (input of every layer's mlp.down_proj) at the last token of question + full solution.
 Same input text and read position as q35_full_judge.py (the run behind the RQ3 head-probe scores), same neuron hook as
-research_notes/神经元可视化_Qwen/qwen35/extract_neurons.py (the run behind the RQ2 neuron results).
+experiments/neuron_transfer/extract_neurons.py (the run behind the RQ2 neuron results).
 
 For each out dir writes <cache>/<name>.npy (float16 [n, layers, neurons], memmap) and <cache>/<name>_meta.json {ids, y}.
 --check K also saves the head features of the first K solutions (<cache>/<name>_headchk.npz) to compare with the old head run.

@@ -1,4 +1,4 @@
-[     2s] ['/home/haoming/experiments/unit_sweep/out/aime_gpt-5.1_none']: 933 solutions of 933 problems, 0.479 wrong, 0 labels differ from the feature file
+[     2s] ['out/aime_gpt-5.1_none']: 933 solutions of 933 problems, 0.479 wrong, 0 labels differ from the feature file
 [    68s] fold 0 done; C picked resid=0.001 head20=0.001 headrand20=0.003 neuron2560=0.001
 [   119s] fold 1 done; C picked resid=0.001 head20=0.0003 headrand20=0.001 neuron2560=0.001
 [   174s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.0003

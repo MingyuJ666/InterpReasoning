@@ -1,6 +1,6 @@
 {
  "dirs": [
-  "/home/haoming/experiments/unit_sweep/out/fresh_gpt-5.1_none"
+  "out/fresh_gpt-5.1_none"
  ],
  "n": 271,
  "problems": 271,

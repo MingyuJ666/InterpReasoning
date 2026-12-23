@@ -3,7 +3,7 @@ A neuron = one unit of an MLP's hidden layer = one input coordinate of that laye
 Also stores, from the same forward pass, the per-head o_proj inputs and the residual, so all probes see the same run.
 Writes <out_dir>/neuron_feats.npz: N float16 [n, layers, neurons]; XH float16 [n, heads, head_dim]; XR float32 [n, len(LAYERS), d];
 y (1 = wrong), ids, layers.
-Usage (repo root): python -m neuron_probe.extract_neurons out/aime_gpt-5.1_none --model /path/to/Qwen3-8B
+Usage (repo root): python -m experiments.neuron_probe.extract_neurons out/aime_gpt-5.1_none --model /path/to/Qwen3-8B
 """
 import argparse
 import json

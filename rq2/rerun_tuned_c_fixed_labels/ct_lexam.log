@@ -1,4 +1,4 @@
-[    48s] ['/home/haoming/experiments/unit_sweep/out/lexam_gpt-5.1_none']: 4696 solutions of 1847 problems, 0.450 wrong, 205 labels differ from the feature file
+[    48s] ['out/lexam_gpt-5.1_none']: 4696 solutions of 1847 problems, 0.450 wrong, 205 labels differ from the feature file
 [   370s] fold 0 done; C picked resid=0.001 head20=0.003 headrand20=0.001 neuron2560=0.001
 [   596s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
 [   810s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003

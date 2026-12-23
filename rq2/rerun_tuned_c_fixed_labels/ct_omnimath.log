@@ -1,4 +1,4 @@
-[     2s] ['/home/haoming/experiments/unit_sweep/out/omnimath_gpt-5.1_none']: 1000 solutions of 1000 problems, 0.483 wrong, 0 labels differ from the feature file
+[     2s] ['out/omnimath_gpt-5.1_none']: 1000 solutions of 1000 problems, 0.483 wrong, 0 labels differ from the feature file
 [    76s] fold 0 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
 [   129s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.003
 [   190s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.001

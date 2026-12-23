@@ -1,4 +1,4 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/medxpertqa.jsonl: 19 differ
+labels replaced from out/medxpertqa.jsonl: 19 differ
 [    12s] medxpertqa_gpt-5.1_none: 2450 solutions of 2450 problems, 442368 neurons, 1152 heads x 128
 [   232s] fold 0 done; held-out R2 neuron2560|head20 0.71  neuron2560|headrand20 0.73  neuron512|head20 0.72  neuron512|headrand20 0.73  head20|neuron2560 0.67  head20|neuronrand2560 0.68  head20|neuron512 0.55
 [   413s] fold 1 done; held-out R2 neuron2560|head20 0.71  neuron2560|headrand20 0.71  neuron512|head20 0.71  neuron512|headrand20 0.70  head20|neuron2560 0.72  head20|neuronrand2560 0.69  head20|neuron512 0.61

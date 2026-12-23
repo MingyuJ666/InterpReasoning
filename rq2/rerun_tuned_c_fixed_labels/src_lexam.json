@@ -1,6 +1,6 @@
 {
  "dirs": [
-  "/home/haoming/experiments/unit_sweep/out/lexam_gpt-5.1_none"
+  "out/lexam_gpt-5.1_none"
  ],
  "n": 4696,
  "groups": 1847,

@@ -3,7 +3,7 @@
 Only <out_dir>/raw.jsonl is written: one line per problem {id, question, gold, pred, correct, response}.
 CRV-format steps are rebuilt in memory with load_crv(out_dir).
 
-Usage (from gpt51_crv/):
+Usage (from repository root):
   python -m extract.gen_traj --n 20                     # first 20 AIME problems
   python -m extract.gen_traj --dataset aime --start 700 --n 100 --reasoning_effort none
   python -m extract.gen_traj --n 200 --reasoning_effort high --workers 8
@@ -26,7 +26,8 @@ from pathlib import Path
 from math_verify import parse, verify
 from openai import OpenAI
 
-ROOT = Path(__file__).resolve().parents[2]  # RSICODER/ (holds .env)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # optional parent workspace holding .env
 from extract.process_cot_steps import parse_cot_steps  # copied from facebookresearch/CRV
 
 # Hard competition sets; answers are graded with math-verify
@@ -167,7 +168,7 @@ LLAMA_PREFIX = (
 
 
 def load_env():
-    env_path = ROOT / ".env"
+    env_path = (REPO_ROOT / ".env") if (REPO_ROOT / ".env").exists() else (ROOT / ".env")
     if env_path.exists():
         for line in env_path.read_text().splitlines():
             if "=" in line and not line.startswith("#"):
@@ -211,9 +212,13 @@ def load_problems(name):
     for src in COMPOSITES.get(name, [name]):
         repo, q_col, a_col, split = (*HF_DATASETS[src], "train")[:4]
         if src == "medxpertqa":
-            rows = list(load_dataset("json", data_files={"test":
-                "https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA/resolve/main/Text/test.jsonl"},
-                split="test"))
+            from huggingface_hub import hf_hub_download
+            med_file = hf_hub_download(
+                repo_id="TsinghuaC3I/MedXpertQA",
+                filename="Text/test.jsonl",
+                repo_type="dataset",
+            )
+            rows = list(load_dataset("json", data_files={"test": med_file}, split="test"))
         else:
             rows = list(load_dataset(repo, split=split))
         if src in SHUFFLED:

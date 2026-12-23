@@ -1,4 +1,4 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/lexam.jsonl: 205 differ
+labels replaced from out/lexam.jsonl: 205 differ
 [    48s] lexam_gpt-5.1_none: 4696 solutions of 1847 problems, 442368 neurons, 1152 heads x 128
 [   586s] fold 0 done; held-out R2 neuron2560|head20 0.89  neuron2560|headrand20 0.89  neuron512|head20 0.90  neuron512|headrand20 0.89  head20|neuron2560 0.81  head20|neuronrand2560 0.81  head20|neuron512 0.75
 [   962s] fold 1 done; held-out R2 neuron2560|head20 0.88  neuron2560|headrand20 0.88  neuron512|head20 0.89  neuron512|headrand20 0.89  head20|neuron2560 0.77  head20|neuronrand2560 0.78  head20|neuron512 0.70

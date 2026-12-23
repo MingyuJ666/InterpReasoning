@@ -1,4 +1,4 @@
-[    12s] ['/home/haoming/experiments/unit_sweep/out/medxpertqa_gpt-5.1_none']: 2450 solutions of 2450 problems, 0.567 wrong, 19 labels differ from the feature file
+[    12s] ['out/medxpertqa_gpt-5.1_none']: 2450 solutions of 2450 problems, 0.567 wrong, 19 labels differ from the feature file
 [   180s] fold 0 done; C picked resid=0.003 head20=0.003 headrand20=0.001 neuron2560=0.001
 [   313s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.001
 [   440s] fold 2 done; C picked resid=0.001 head20=0.001 headrand20=0.003 neuron2560=0.003

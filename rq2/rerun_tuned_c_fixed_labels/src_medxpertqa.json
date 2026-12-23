@@ -1,6 +1,6 @@
 {
  "dirs": [
-  "/home/haoming/experiments/unit_sweep/out/medxpertqa_gpt-5.1_none"
+  "out/medxpertqa_gpt-5.1_none"
  ],
  "n": 2450,
  "groups": 2450,

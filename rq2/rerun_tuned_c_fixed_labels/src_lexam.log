@@ -1,4 +1,4 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/lexam.jsonl: 205 differ
+labels replaced from out/lexam.jsonl: 205 differ
 [    48s] lexam_gpt-5.1_none: 4696 solutions of 1847 groups, 0.450 wrong, text matched
 [   256s] fold 0 done
 [   442s] fold 1 done

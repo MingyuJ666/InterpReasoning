@@ -1,6 +1,6 @@
 {
  "dirs": [
-  "/home/haoming/experiments/unit_sweep/out/aime_gpt-5.1_none"
+  "out/aime_gpt-5.1_none"
  ],
  "n": 933,
  "problems": 933,

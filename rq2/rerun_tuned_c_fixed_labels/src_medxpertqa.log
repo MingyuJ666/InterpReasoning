@@ -1,4 +1,4 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/medxpertqa.jsonl: 19 differ
+labels replaced from out/medxpertqa.jsonl: 19 differ
 [    12s] medxpertqa_gpt-5.1_none: 2450 solutions of 2450 groups, 0.567 wrong, text matched
 [   126s] fold 0 done
 [   232s] fold 1 done

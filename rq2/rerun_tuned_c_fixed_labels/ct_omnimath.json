@@ -1,6 +1,6 @@
 {
  "dirs": [
-  "/home/haoming/experiments/unit_sweep/out/omnimath_gpt-5.1_none"
+  "out/omnimath_gpt-5.1_none"
  ],
  "n": 1000,
  "problems": 1000,

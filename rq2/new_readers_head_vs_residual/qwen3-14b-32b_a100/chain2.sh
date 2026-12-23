@@ -1,6 +1,6 @@
 source /venv/main/bin/activate
 export OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 MKL_NUM_THREADS=16 TOKENIZERS_PARALLELISM=false OPENAI_API_KEY=unused PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_DISABLE_PROGRESS_BARS=1
-W=/workspace/a100; mkdir -p $W/res
+W=.; mkdir -p $W/res
 ( python -c "from huggingface_hub import snapshot_download as s; print('DL32', s('Qwen/Qwen3-32B', allow_patterns=['*.safetensors','*.json','*.txt'], max_workers=16))" > $W/dl32.log 2>&1 ) &
 run_extract(){ t=$1; M=$2; L=$3; cd $W/orig_$t
   for d in aime fresh omnimath; do [ -s out/${d}_gpt-5.1_none/prefill_feats.npz ] && { echo "SKIP $t $d"; continue; }

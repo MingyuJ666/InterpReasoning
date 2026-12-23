@@ -1,5 +1,5 @@
-labels replaced from /home/haoming/experiments/unit_sweep/lab/raw/medxpertqa.jsonl: 19 differ
-[     2s] /home/haoming/experiments/tts_data/gpt/medxpertqa_gpt-5.1_none.npz: 2450 solutions, 0.567 wrong, layer 24, 1152 heads
+labels replaced from out/medxpertqa.jsonl: 19 differ
+[     2s] out/medxpertqa_gpt-5.1_none.npz: 2450 solutions, 0.567 wrong, layer 24, 1152 heads
 [    66s] fold 0 done; ICA iterations 56
 [   120s] fold 1 done; ICA iterations 95
 [   188s] fold 2 done; ICA iterations 43

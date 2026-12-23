@@ -1,5 +1,5 @@
 """Early-warning curve: how early, before GPT writes its final answer, can Llama's heads / residual stream tell that
-GPT will end wrong? Saves a plot to experiments/jmy/.
+GPT will end wrong? Saves a plot to experiments/outputs/.
 
 Read positions (one Llama forward per problem over question + all steps; causal, so reading at a position never sees
 later text). With n parsed steps, at progress f the probe reads the last token of the first s steps:
@@ -44,7 +44,7 @@ CACHE = "head_step_feats_all896.npz"
 N_RESID = 32  # residual stream read at the output of every decoder layer (linear-attention layers included)
 MODEL = "Qwen/Qwen3.5-9B"
 FRACS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]  # pre-answer points; the answer point is added after
-OUT = Path(__file__).parent / "jmy"
+OUT = Path(__file__).parent / "outputs"
 SELECTED = []  # top-K head indices chosen in each training fold (filled by curve_point)
 CURVES = ["heads top-K", "heads rand-K", "resid", "length"]
 

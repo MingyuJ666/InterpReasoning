@@ -1,5 +1,5 @@
 {
- "feat": "/home/haoming/experiments/tts_data/gpt/lexam_gpt-5.1_none.npz",
+ "feat": "out/lexam_gpt-5.1_none.npz",
  "n": 4696,
  "layer": 36,
  "methods": {

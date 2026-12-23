@@ -1,4 +1,4 @@
-[     1s] ['/home/haoming/experiments/unit_sweep/out/fresh_gpt-5.1_none']: 271 solutions of 271 problems, 0.686 wrong, 0 labels differ from the feature file
+[     1s] ['out/fresh_gpt-5.1_none']: 271 solutions of 271 problems, 0.686 wrong, 0 labels differ from the feature file
 [    34s] fold 0 done; C picked resid=0.001 head20=0.0003 headrand20=0.0003 neuron2560=0.0003
 [    56s] fold 1 done; C picked resid=0.001 head20=0.001 headrand20=0.001 neuron2560=0.0003
 [    82s] fold 2 done; C picked resid=0.003 head20=0.001 headrand20=0.001 neuron2560=0.003
