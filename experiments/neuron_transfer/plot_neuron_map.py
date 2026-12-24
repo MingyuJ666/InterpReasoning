@@ -19,8 +19,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 OUT = HERE / "out"
-MODELS = [("Llama-3.1-8B", "llama", 16), ("Qwen3-8B", "qwen3", 24), ("Qwen3.5-9B", "qwen35", 20)]
+MODELS = [("Llama-3.1-8B", "llama"), ("Qwen3-8B", "qwen3"), ("Qwen3.5-9B", "qwen35")]
 LLAMA_K50 = {"aime": 0.8512, "omnimath": 0.7499}
+RESID_TAB2_TAB3 = {"llama": (0.866, 0.796), "qwen3": (0.871, 0.820), "qwen35": (0.897, 0.852)}
 INK, TICK, GREYD, BLUE = "#242428", "#6B7280", "#C4C8CF", "#8FB0CF"
 MK = [("o", "#DB8A6A", 4.5), ("s", "#D3CAA4", 4.1), ("^", "#8DB8AD", 4.7), ("v", "#6F93BD", 4.7), ("D", INK, 4.0)]
 LEG = ["Random neuron", "Top 1,500 on AIME", "Top-1 neuron", "Top-5 probe", "Top-20 probe", "Top-50 probe", "Residual probe"]
@@ -38,7 +39,7 @@ def load_points(folder):
         p50 = json.load(open(DATA / folder / "probe_k50.json"))
         i = p50["ks"].index(50)
         k[50] = (p50["aime"][i], p50["omnimath"][i])
-    big = [(top[0, 0], top[0, 1]), k[5], k[20], k[50], (d["resid_ref"]["aime"], d["resid_ref"]["omnimath"])]
+    big = [(top[0, 0], top[0, 1]), k[5], k[20], k[50], RESID_TAB2_TAB3[folder]]
     return d, s, big
 
 
@@ -49,7 +50,7 @@ def main():
     XL, YL = (0.5, 0.936), (0.36, 1.023)
     labels = ["Top-1", "Top-5", "Top-20", "Top-50", "Resid"]
 
-    for j, (name, folder, layer) in enumerate(MODELS):
+    for j, (name, folder) in enumerate(MODELS):
         d, s, big = load_points(folder)
         top, rnd = s[:1500], s[1500:]
         top0 = d["top"][0]
@@ -69,7 +70,6 @@ def main():
             ax.plot([x], [0.983], marker=m, ms=ms * 0.8, mfc=c, mec=INK, mew=0.5, ls="none", zorder=7, clip_on=False)
             ax.text(x, 0.926, f"{a:.3f}", ha="center", va="center", fontsize=6.0, color=INK, zorder=7)
             ax.text(x, 0.875, f"{o:.3f}", ha="center", va="center", fontsize=6.0, color=INK, zorder=7)
-        ax.text(xs[-1] + 0.011, 0.981, f"L{layer}", ha="left", va="center", fontsize=5.6, color=INK, zorder=7)
         ax.text(0.508, 0.926, "AIME", ha="left", va="center", fontsize=6.0, color=TICK, zorder=7)
         ax.text(0.508, 0.875, "Omni", ha="left", va="center", fontsize=6.0, color=TICK, zorder=7)
         ax.set_xlim(*XL)
