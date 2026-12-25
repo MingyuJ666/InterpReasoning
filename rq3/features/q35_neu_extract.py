@@ -1,11 +1,8 @@
-"""Qwen3.5-9B MLP neurons (input of every layer's mlp.down_proj) at the last token of question + full solution.
-Same input text and read position as q35_full_judge.py (the run behind the RQ3 head-probe scores), same neuron hook as
-experiments/neuron_transfer/extract_neurons.py (the run behind the RQ2 neuron results).
+"""Extract final-token MLP neuron activations (input to each layer's mlp.down_proj) for five-solution sets.
 
-For each out dir writes <cache>/<name>.npy (float16 [n, layers, neurons], memmap) and <cache>/<name>_meta.json {ids, y}.
---check K also saves the head features of the first K solutions (<cache>/<name>_headchk.npz) to compare with the old head run.
---peak runs only the longest solution of the given dirs and prints token count and peak GPU memory.
-Usage (cwd = code dir): python q35_neu_extract.py aime_dsv4s1_none ... --model <path> --cache /content/cache
+For each out dir, writes <cache>/<name>.npy (float16 [n, layers, neurons], memmap) and <cache>/<name>_meta.json {ids, y}.
+Usage (from repository root):
+  python rq3/features/q35_neu_extract.py out/aime_dsv4s1_none ... --model Qwen/Qwen3.5-9B --cache cache/neurons
 """
 import argparse, json, sys, time
 from pathlib import Path

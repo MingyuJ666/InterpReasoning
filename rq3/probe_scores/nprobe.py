@@ -1,17 +1,15 @@
-"""Out-of-fold neuron-probe scores for the RQ3 replay (DeepSeek, five solutions per problem).
+"""Out-of-fold neuron-probe scores for RQ3 voting replay (five DeepSeek-V4-Pro solutions per problem).
 
-Same outer protocol as the head-probe scores it replaces (glm_gen/q35_ds_probe.py, redo_replay.py answer point):
-five folds of problems, StratifiedKFold(seed 0) on the problem-level majority label, probe = StandardScaler +
-LogisticRegression(C=0.01, balanced), i.e. train_probe.clf. Neurons are ranked on the training rows only by
-|single-neuron AUROC - 0.5| (the paper's neuron probe), and the top N are concatenated.
-
+Uses five problem-grouped folds (StratifiedKFold, seed 0) with StandardScaler + LogisticRegression(C=0.01,
+class_weight="balanced"). Neurons are ranked on training folds by |single-neuron AUROC - 0.5| and the top N are
+concatenated:
   S_n<N>   fixed N
-  S_nsel   N picked inside each outer training fold by an inner five-fold search over --grid (the Table 1 protocol)
+  S_nsel   N selected inside each outer training fold by inner five-fold CV over --grid
 
-Input, one file per sample of the same problems:
-  --fmt npz : neuron_feats npz with N [n, layers, units], y, ids            (Qwen3-8B, local backup)
-  --fmt npy : <name>.npy memmap [n, layers, units] + <name>_meta.json        (Qwen3.5-9B, Colab cache)
-Output <out>.scores.npz (rows sample-major, problems in id order: row k*NPB+i), <out>.json, optional <out>.top.npz.
+Input (one file per sample of the same problems):
+  --fmt npz : neuron_feats npz with N [n, layers, units], y, ids
+  --fmt npy : <name>.npy memmap [n, layers, units] + <name>_meta.json
+Writes <out>.scores.npz (rows sample-major, problems in id order: row k*NPB+i) and <out>.json.
 """
 import argparse, json, time, warnings
 from pathlib import Path

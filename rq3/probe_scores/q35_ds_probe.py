@@ -1,8 +1,8 @@
-"""Full-read top-20 head probe of Qwen3.5-9B (896 heads) on DeepSeek's 5 solutions per problem. Same protocol as the
-answer point of redo_replay.py: 5 folds of problems (seed 0), heads ranked on a grouped 2-way split of the training rows,
-train_probe.clf. Input: <dir>/<ds>_s<k>.npz from q35_full_judge.py (X, y, ids, p_no). Output <out>.scores.npz with
-y, ids (sample-major order, rows k*NPB+i), S_head20, S_rand20, judge (p_no).
-Usage: python q35_ds_probe.py --code <dir with train_probe.py> --dir resA --ds aime --out q35ds_aime"""
+"""Out-of-fold top-K (default K=20) head-probe scores on five DeepSeek-V4-Pro solutions per problem.
+Uses 5 problem-grouped folds (seed 0), ranks heads on an inner 2-way split of each training fold, and fits train_probe.clf.
+Input: <dir>/<ds>_s<k>.npz from q35_full_judge.py (X, y, ids, p_no).
+Output: <out>.scores.npz with y, ids (sample-major order, rows k*NPB+i), S_head20, S_rand20, and judge (p_no).
+Usage: python rq3/probe_scores/q35_ds_probe.py --code . --dir <feat_dir> --ds aime --out rq3/scores/head/q35ds_aime"""
 import argparse, sys, time, warnings
 from pathlib import Path
 import numpy as np

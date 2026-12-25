@@ -111,8 +111,8 @@ python -m extract.gen_traj --dataset medxpertqa --n 2450 --reasoning_effort none
 | [extract/](extract/) | Trajectory generation, answer parsing, CRV step splitting, MedXpertQA prompt hydration, and residual prefill extraction. |
 | [train_probe.py](train_probe.py) | Residual-probe training, cross-validation, PRM-subset evaluation (`--prm_subset`), and dataset transfer. |
 | [baseline/](baseline/) | Prompted-judge (`llama_judge.py`) and process reward model (`prm.py`) baselines. |
-| [experiments/](experiments/) | `extract_heads.py`, `table2_nested_cv.py` (Table 2), `ood_eval.py` (Table 3), `probe_by_year.py` (Table 4), `probe_head_step.py` (Figure 2), [neuron_transfer/](experiments/neuron_transfer/) (Figure 4), and [neuron_probe/](experiments/neuron_probe/). |
-| [rq2/](rq2/README.md) | Supporting representation comparisons, unit sweeps (`unified_rerun/`), regularization checks, and controls. |
+| [experiments/](experiments/) | `extract_heads.py`, `table2_nested_cv.py` (Table 2), `ood_eval.py` (Table 3), `probe_by_year.py` (Table 4), `probe_head_step.py` / `probe_head_step_qwen35.py` (Figure 2), [neuron_transfer/](experiments/neuron_transfer/) (Figure 4), and [neuron_probe/](experiments/neuron_probe/). |
+| [rq2/](rq2/README.md) | Unit-count sweeps (`unit_sweep.py`), lexical controls (`source_probe.py`), regularization checks (`c_tune.py`), and activation patching (`patch_attn_mlp.py`). |
 | [rq3/](rq3/README.md) | Saved out-of-fold probe scores, voting and adaptive-stopping replay (`replay.py`), and Table 5 formatter (`table.py`). |
 | [out/](out/) | Tracked generator outputs, parsed answers, correctness labels, and PRM/error annotations. |
 
@@ -121,5 +121,3 @@ python -m extract.gen_traj --dataset medxpertqa --n 2450 --reasoning_effort none
 **GPT-5.1 solutions.** Each `out/<dataset>_gpt-5.1_none/raw.jsonl` record stores `id`, `gold`, `pred`, `correct`, and (for non-restricted benchmarks) `question` and `response`. For LEXam, the 4,696 multiple-choice rows come from 1,847 source questions (`dataset_id`) with 4, 8, 16, or 32 options; all within-LEXam evaluations group folds by `dataset_id`. MedXpertQA uses the 2,450-item Text test split with ten options A–J (`TsinghuaC3I/MedXpertQA`), with raw item prose redacted in Git and restorable via `python -m extract.hydrate_medxpertqa`.
 
 **Five-solution sets.** The voting experiments evaluate 11,020 DeepSeek-V4-Pro solutions across 2,204 problems (`out/<ds>_dsv4s{1..5}_none/raw.jsonl` for AIME 933, Fresh-2025 271, LEXam 500, and MedXpertQA 500), plus five-sample Fresh-2025 sets from GLM and Claude Sonnet 5.5.
-
-**First-error annotations.** Beside the five-sample runs, `first_error.jsonl` records retrospective step-level localization labels (`id`, `first_error_part`, `n_parts`, `error_type`) across 5,950 incorrect non-empty solutions; see [out/first_error_labelling_instructions.md](out/first_error_labelling_instructions.md).
