@@ -5,7 +5,7 @@ strictly held out (no selection and no fitting on target datasets).
 
 Usage (from repository root):
   NV_REPO=. NV_MODEL=Qwen/Qwen3.5-9B NV_RESID_LAYER=20 NEURON_DS=aime,omnimath,fresh NEURON_OUT=data_math.json \
-      python experiments/neuron_transfer/analyze_neurons.py
+      python rq2/neuron_transfer/analyze_neurons.py
 """
 import json
 import os

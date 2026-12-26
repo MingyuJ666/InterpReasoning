@@ -10,8 +10,8 @@ Protocol (Section 2 & Appendix B.2):
   training fold by |AUROC - 0.5|; inner 5-fold CV selects N in {20, 128, 512, 2560, 5120, 10240, 20480, Full}.
 
 Usage (from repository root):
-  python -m experiments.table2_nested_cv out/aime_gpt-5.1_none --head_file head_feats_all.npz
-  python -m experiments.table2_nested_cv out/lexam_gpt-5.1_none --head_file head_feats_all.npz --group_key dataset_id
+  python -m rq1.table2_nested_cv out/aime_gpt-5.1_none --head_file head_feats_all.npz
+  python -m rq1.table2_nested_cv out/lexam_gpt-5.1_none --head_file head_feats_all.npz --group_key dataset_id
 """
 import argparse
 import json

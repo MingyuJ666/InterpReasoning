@@ -12,6 +12,6 @@ Feature extraction and cross-validated probing for MLP neuron activations (`down
 Run from the repository root:
 
 ```bash
-python -m experiments.neuron_probe.extract_neurons out/aime_gpt-5.1_none --model Qwen/Qwen3-8B
-python experiments/neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
+python -m rq2.neuron_probe.extract_neurons out/aime_gpt-5.1_none --model Qwen/Qwen3-8B
+python rq2/neuron_probe/neuron_probe.py --code . --dirs out/aime_gpt-5.1_none --layer 32 --out neu_aime.json
 ```

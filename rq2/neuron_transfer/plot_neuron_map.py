@@ -5,7 +5,7 @@ top-1 AIME neuron reaching 0.829 AUROC on Omni-MATH and the Llama-3.1-8B top-5 n
 and writes `out/rq2_neuron_map.pdf`.
 
 Usage (from repository root):
-  python experiments/neuron_transfer/plot_neuron_map.py
+  python rq2/neuron_transfer/plot_neuron_map.py
 """
 import json
 from pathlib import Path

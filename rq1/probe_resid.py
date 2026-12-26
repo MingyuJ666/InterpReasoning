@@ -7,8 +7,8 @@ compare directly with its per-head / top-K numbers.
 2. Optional set B: train on A, test on B, per layer.
 
 Usage (from gpt51_crv/):
-  python -m experiments.probe_resid out/omnimath_gpt-5.1_none                          # A only
-  python -m experiments.probe_resid out/aime_gpt-5.1_none out/fresh_gpt-5.1_none  # A -> B
+  python -m rq1.probe_resid out/omnimath_gpt-5.1_none                          # A only
+  python -m rq1.probe_resid out/aime_gpt-5.1_none out/fresh_gpt-5.1_none  # A -> B
 """
 import sys
 from pathlib import Path

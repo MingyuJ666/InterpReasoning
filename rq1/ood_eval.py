@@ -5,7 +5,7 @@ Nothing from the target datasets is used for training or hyperparameter selectio
 - Head Probe: top-K heads ranked on a 2-way split of the source rows, then fitted on all source rows.
 
 Usage (from repository root):
-  python -m experiments.ood_eval --src out/aime_gpt-5.1_none \
+  python -m rq1.ood_eval --src out/aime_gpt-5.1_none \
       --tgt out/fresh_gpt-5.1_none out/omnimath_gpt-5.1_none out/lexam_gpt-5.1_none out/medxpertqa_gpt-5.1_none \
       --head_file head_feats_all.npz --seeds 0 --out ood_aime.json
 """

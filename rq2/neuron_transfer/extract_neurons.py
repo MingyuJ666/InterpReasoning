@@ -4,7 +4,7 @@ Supports both dense (Llama-3.1-8B-Instruct, Qwen3-8B) and hybrid Gated-DeltaNet 
 Writes <cache_dir>/<dataset>.npy (float16 [n, n_layers, intermediate_size], memmap) and <cache_dir>/<dataset>_meta.json.
 
 Usage (from repository root):
-  NV_REPO=. NV_MODEL=Qwen/Qwen3.5-9B python experiments/neuron_transfer/extract_neurons.py aime omnimath fresh
+  NV_REPO=. NV_MODEL=Qwen/Qwen3.5-9B python rq2/neuron_transfer/extract_neurons.py aime omnimath fresh
 """
 import json
 import os

@@ -5,7 +5,7 @@ Reports:
   B. Temporal split: train on years <= cutoff, evaluate on later years (and reverse).
 
 Usage (from repository root):
-  python -m experiments.probe_by_year out/aime_gpt-5.1_none
+  python -m rq1.probe_by_year out/aime_gpt-5.1_none
 """
 import argparse
 from pathlib import Path

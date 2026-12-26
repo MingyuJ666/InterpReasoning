@@ -54,36 +54,36 @@ python rq3/table.py nsel
 
 ### 2. Verify and plot Figure 4 neuron transfer on CPU
 
-Precomputed per-neuron AIME and Omni-MATH summary files for all three gated-MLP readers are in `experiments/neuron_transfer/data/`:
+Precomputed per-neuron AIME and Omni-MATH summary files for all three gated-MLP readers are in `rq2/neuron_transfer/data/`:
 
 ```bash
-python experiments/neuron_transfer/plot_neuron_map.py
+python rq2/neuron_transfer/plot_neuron_map.py
 ```
 
-This prints all Figure 4 markers (including Qwen3.5-9B top-1 neuron `0.829` and Llama-3.1-8B top-5 probe `0.765` on Omni-MATH) and outputs `experiments/neuron_transfer/out/rq2_neuron_map.pdf`.
+This prints all Figure 4 markers (including Qwen3.5-9B top-1 neuron `0.829` and Llama-3.1-8B top-5 probe `0.765` on Omni-MATH) and outputs `rq2/neuron_transfer/out/rq2_neuron_map.pdf`.
 
-### 3. Extract reader activations and run Table 2 / Table 3 / Table 4 probes (GPU + CPU)
+### 3. Extract reader activations and run RQ1 probes (Tables 1, 3, 4; GPU + CPU)
 
 Feature extraction requires a CUDA GPU and access to the open-weight reader checkpoints on Hugging Face:
 
 ```bash
 # Residual-stream prefill features + head outputs (pass --all_heads for hybrid Qwen3.5-9B's 896 heads)
 python -m extract.extract_prefill --out_dir out/aime_gpt-5.1_none
-python -m experiments.extract_heads out/aime_gpt-5.1_none --model Qwen/Qwen3.5-9B --all_heads
+python -m rq1.extract_heads out/aime_gpt-5.1_none --model Qwen/Qwen3.5-9B --all_heads
 
-# Table 2 nested 5-fold CV (pass --group_key dataset_id on LEXam)
-python -m experiments.table2_nested_cv out/aime_gpt-5.1_none --head_file head_feats_all.npz
+# Nested 5-fold CV (pass --group_key dataset_id on LEXam)
+python -m rq1.table2_nested_cv out/aime_gpt-5.1_none --head_file head_feats_all.npz
 
 # Table 3 cross-dataset transfer from AIME
-python -m experiments.ood_eval --src out/aime_gpt-5.1_none \
+python -m rq1.ood_eval --src out/aime_gpt-5.1_none \
     --tgt out/fresh_gpt-5.1_none out/omnimath_gpt-5.1_none out/lexam_gpt-5.1_none out/medxpertqa_gpt-5.1_none \
     --head_file head_feats_all.npz --seeds 0
 
 # Table 4 AIME stratification by contest year and problem number
-python -m experiments.probe_by_year out/aime_gpt-5.1_none
+python -m rq1.probe_by_year out/aime_gpt-5.1_none
 ```
 
-For MLP neuron extraction and Figure 4 re-computation from raw activations, see [experiments/neuron_transfer/README.md](experiments/neuron_transfer/README.md) and [experiments/neuron_probe/README.md](experiments/neuron_probe/README.md).
+For MLP neuron extraction and Figure 4 re-computation from raw activations, see [rq2/neuron_transfer/README.md](rq2/neuron_transfer/README.md) and [rq2/neuron_probe/README.md](rq2/neuron_probe/README.md).
 
 <details>
 <summary>Generate GPT-5.1 solutions or hydrate MedXpertQA prompts</summary>
@@ -111,8 +111,8 @@ python -m extract.gen_traj --dataset medxpertqa --n 2450 --reasoning_effort none
 | [extract/](extract/) | Trajectory generation, answer parsing, CRV step splitting, MedXpertQA prompt hydration, and residual prefill extraction. |
 | [train_probe.py](train_probe.py) | Residual-probe training, cross-validation, PRM-subset evaluation (`--prm_subset`), and dataset transfer. |
 | [baseline/](baseline/) | Prompted-judge (`llama_judge.py`) and process reward model (`prm.py`) baselines. |
-| [experiments/](experiments/) | `extract_heads.py`, `table2_nested_cv.py` (Table 2), `ood_eval.py` (Table 3), `probe_by_year.py` (Table 4), `probe_head_step.py` / `probe_head_step_qwen35.py` (Figure 2), [neuron_transfer/](experiments/neuron_transfer/) (Figure 4), and [neuron_probe/](experiments/neuron_probe/). |
-| [rq2/](rq2/README.md) | Unit-count sweeps (`unit_sweep.py`), lexical controls (`source_probe.py`), regularization checks (`c_tune.py`), and activation patching (`patch_attn_mlp.py`). |
+| [rq1/](rq1/README.md) | Error-detection and generalization scripts: `extract_heads.py`, `table2_nested_cv.py` (Table 1), `ood_eval.py` (Table 3), `probe_by_year.py` (Table 4), `probe_head_step.py` / `probe_head_step_qwen35.py` (Figure 2), `probe_heads.py`, and `probe_resid.py`. |
+| [rq2/](rq2/README.md) | Single-neuron and few-neuron transfer ([neuron_transfer/](rq2/neuron_transfer/), Figure 4), MLP neuron extraction ([neuron_probe/](rq2/neuron_probe/)), unit-count sweeps (`unit_sweep.py`), lexical controls (`source_probe.py`), regularization checks (`c_tune.py`), and activation patching (`patch_attn_mlp.py`). |
 | [rq3/](rq3/README.md) | Saved out-of-fold probe scores, voting and adaptive-stopping replay (`replay.py`), and Table 5 formatter (`table.py`). |
 | [out/](out/) | Tracked generator outputs, parsed answers, correctness labels, and PRM/error annotations. |
 

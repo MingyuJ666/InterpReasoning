@@ -1,5 +1,5 @@
 """Cache every attention head's output at the trajectory's last token (same read position and hooks as
-experiments/probe_heads.py), supporting both dense and hybrid Gated-DeltaNet readers.
+rq1/probe_heads.py), supporting both dense and hybrid Gated-DeltaNet readers.
 
 Dense models (Llama-3.1-8B-Instruct, Qwen3-8B, Gemma-4-E4B): o_proj input of every layer -> X [problems, n_heads, head_dim].
 Hybrid Qwen3.5-9B: full-attention layers only by default (8 layers x 16 heads x 256);
@@ -7,7 +7,7 @@ Hybrid Qwen3.5-9B: full-attention layers only by default (8 layers x 16 heads x 
   yielding 896 heads in layer order -> head_feats_all.npz.
 
 Usage (from repository root):
-  python -m experiments.extract_heads out/aime_gpt-5.1_none --model Qwen/Qwen3.5-9B --all_heads
+  python -m rq1.extract_heads out/aime_gpt-5.1_none --model Qwen/Qwen3.5-9B --all_heads
 """
 import argparse
 import json

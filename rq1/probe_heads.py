@@ -7,8 +7,8 @@
 4. Optional set B: pick the top-K heads on A, train on A, test on B.
 
 Usage (from gpt51_crv/):
-  CUDA_VISIBLE_DEVICES=1 python -m experiments.probe_heads out/omnimath_gpt-5.1_none                          # A only
-  CUDA_VISIBLE_DEVICES=1 python -m experiments.probe_heads out/aime_gpt-5.1_none out/fresh_gpt-5.1_none  # A -> B
+  CUDA_VISIBLE_DEVICES=1 python -m rq1.probe_heads out/omnimath_gpt-5.1_none                          # A only
+  CUDA_VISIBLE_DEVICES=1 python -m rq1.probe_heads out/aime_gpt-5.1_none out/fresh_gpt-5.1_none  # A -> B
 """
 import json
 import sys
